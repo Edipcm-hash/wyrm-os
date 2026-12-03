@@ -382,6 +382,12 @@
     const d = new Date();
     return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
   }
+  const CONTRACT_MODS = {
+    silent: { mul: 0.8, heat: 0, label: 'sessiz' },
+    fast: { mul: 1.2, heat: 8, label: 'hızlı' },
+    loud: { mul: 1.5, heat: 20, label: 'yıkıcı' }
+  };
+
   function contracts() {
     const seed = contractSeed();
     const hosts = Object.keys(NET).filter(ip => !NET[ip].hidden && !NET[ip].self);
@@ -404,22 +410,25 @@
     contracts().forEach((c, i) => {
       ctx.print('  ' + i + ') ' + c.title.padEnd(16) + c.host.padEnd(18) + '₿' + c.reward + '  [' + c.ip + ']');
     });
-    ctx.print('  kabul: contract accept <no>', 'dim');
+    ctx.print('  kabul: contract accept <no> [sessiz|hizli|yikici]', 'dim');
   };
   EXT.contract = ctx => {
-    if (ctx.a0 !== 'accept') { ctx.print('kullanım: contract accept <no>', 'warn'); return; }
+    if (ctx.a0 !== 'accept') { ctx.print('kullanım: contract accept <no> [sessiz|hizli|yikici]', 'warn'); return; }
     const c = contracts()[parseInt(ctx.a1, 10)];
     if (!c) { ctx.print('geçersiz sözleşme', 'err'); return; }
+    const modKey = { sessiz: 'silent', hizli: 'fast', hızlı: 'fast', yikici: 'loud', yıkıcı: 'loud' }[ctx.a2] || 'fast';
+    const mod = CONTRACT_MODS[modKey];
     const H = hackState();
+    const pay = Math.round(c.reward * mod.mul);
     if (c.kind === 0 && H.disc[c.ip]) {
-      S.money += c.reward; S.rep += Math.round(c.reward / 4); save(); renderStatus();
-      ctx.print('[+] sözleşme tamam: ₿' + c.reward, 'ok');
+      S.money += pay; S.rep += Math.round(pay / 4); S.heat = Math.min(100, (S.heat || 0) + mod.heat); save(); renderStatus();
+      ctx.print('[+] sözleşme tamam (' + mod.label + '): ₿' + pay, 'ok');
     } else if (c.kind === 1 && H.paths && H.paths[c.ip]) {
-      S.money += c.reward; S.rep += Math.round(c.reward / 4); save(); renderStatus();
-      ctx.print('[+] sözleşme tamam: ₿' + c.reward, 'ok');
+      S.money += pay; S.rep += Math.round(pay / 4); S.heat = Math.min(100, (S.heat || 0) + mod.heat); save(); renderStatus();
+      ctx.print('[+] sözleşme tamam (' + mod.label + '): ₿' + pay, 'ok');
     } else if (c.kind === 2 && H.shells && H.shells[c.ip]) {
-      S.money += c.reward; S.rep += Math.round(c.reward / 4); save(); renderStatus();
-      ctx.print('[+] sözleşme tamam: ₿' + c.reward, 'ok');
+      S.money += pay; S.rep += Math.round(pay / 4); S.heat = Math.min(100, (S.heat || 0) + mod.heat); save(); renderStatus();
+      ctx.print('[+] sözleşme tamam (' + mod.label + '): ₿' + pay, 'ok');
     } else {
       ctx.print('[!] koşul sağlanmadı: önce ' + c.host + ' üzerinde çalış', 'err');
     }

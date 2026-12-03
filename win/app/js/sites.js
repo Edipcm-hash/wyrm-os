@@ -10,7 +10,7 @@
     html: `<div class="site"><div class="url">https://gov.wyrm</div>
       <div class="gov-head"><div class="gov-logo">e-Devlet</div><div class="gov-sub">Kamu Hizmet Kapısı · v4.2</div></div>
       <p class="muted">Giriş için T.C. kimlik numarası ve şifre gerekir.</p>
-      <form class="bw-form" data-login="gov"><label>T.C. Kimlik No<input name="u" autocomplete="off" placeholder="11 hane" /></label>
+      <form class="bw-form" data-login="gov" data-captcha="1"><label>T.C. Kimlik No<input name="u" autocomplete="off" placeholder="11 hane" /></label>
       <label>Şifre<input name="p" type="password" autocomplete="off" /></label>
       <button class="bw-btn" type="submit">Giriş Yap</button><p class="err" data-err></p></form>
       <p class="muted" style="margin-top:14px">© 2026 T.C. Kamu Hizmetleri · <a data-go="gov.wyrm/robots.txt">robots.txt</a></p></div>`
@@ -68,7 +68,7 @@ Not      : IDOR — oturum sahibi bu belgeyi görmemeli.</pre>
     html: `<div class="site"><div class="url">https://meridyenbank.com</div>
       <h2>Meridyen Bank · İnternet Şubesi</h2>
       <p class="muted">Müşteri girişi · 7/24</p>
-      <form class="bw-form" data-login="bank"><label>Müşteri No<input name="u" autocomplete="off" /></label>
+      <form class="bw-form" data-login="bank" data-captcha="1"><label>Müşteri No<input name="u" autocomplete="off" /></label>
       <label>Parola<input name="p" type="password" autocomplete="off" /></label>
       <button class="bw-btn" type="submit">Giriş</button><p class="err" data-err></p></form>
       <p class="muted" style="margin-top:12px"><a data-go="meridyenbank.com/haber">Duyurular</a> · <a data-go="meridyenbank.com/api?kategori=1">API</a></p></div>`
@@ -148,7 +148,7 @@ Not     : IDOR — hasta numarası sıralı, yetki kontrolü yok.</pre>
     html: `<div class="site"><div class="url">http://coretek.local/admin</div>
       <h2>Coretek Yönetim Paneli</h2>
       <p class="muted">Yüklenen dosyalar: /uploads</p>
-      <form class="bw-form" data-login="coretek"><label>Kullanıcı<input name="u" autocomplete="off" /></label>
+      <form class="bw-form" data-login="coretek" data-captcha="1"><label>Kullanıcı<input name="u" autocomplete="off" /></label>
       <label>Parola<input name="p" type="password" autocomplete="off" /></label>
       <button class="bw-btn" type="submit">Giriş</button><p class="err" data-err></p></form>
       <p class="muted">ipucu: yedek dosyasında admin parolası var (users.db).</p></div>`
@@ -613,9 +613,28 @@ BOLA - sayaç numarası ile yetki kontrolü yok.</pre>
       }));
       view.querySelectorAll('[data-act]').forEach(b => b.addEventListener('click', () => act(b.dataset.act, view, b)));
       const form = view.querySelector('form[data-login]');
+      if (form && form.hasAttribute('data-captcha')) {
+        const code = Math.random().toString(36).slice(2, 6).toUpperCase();
+        form.dataset.code = code;
+        const box = el('div', 'cap');
+        box.innerHTML = 'doğrulama: <b>' + code + '</b>';
+        const ci = el('input');
+        ci.name = 'c'; ci.placeholder = 'kodu yaz';
+        box.appendChild(ci);
+        form.insertBefore(box, form.querySelector('button'));
+      }
       if (form) form.addEventListener('submit', e => {
         e.preventDefault();
         const key = form.dataset.login;
+        const ci = form.querySelector('[name=c]');
+        if (ci && ci.value.trim().toUpperCase() !== form.dataset.code) {
+          const err0 = form.querySelector('[data-err]');
+          if (err0) err0.textContent = 'doğrulama kodu yanlış';
+          const nc = Math.random().toString(36).slice(2, 6).toUpperCase();
+          form.dataset.code = nc;
+          form.querySelector('.cap b').textContent = nc;
+          return;
+        }
         const u = form.querySelector('[name=u]').value.trim();
         const p = form.querySelector('[name=p]').value;
         const c = CREDS[key];

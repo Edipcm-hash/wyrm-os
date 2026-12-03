@@ -752,3 +752,13 @@ pre.raw{background:#040806;border:1px solid #14231b;padding:10px;font-size:11px;
 .bw-tab{border:1px solid #1d3a2c;color:var(--txt-dim);font-size:8.5px;padding:2px 9px}
 .bw-tab.on{color:var(--txt);border-color:var(--txt)}
 .bw-tab.add{color:var(--amber)}
+
+
+/* captcha + wyrm dosya */
+.cap{margin-top:6px;font-size:10px;color:var(--txt-dim);display:flex;align-items:center;gap:6px}
+.cap b{color:var(--amber);letter-spacing:.2em;font-size:12px}
+.cap input{width:90px;background:#040806;border:1px solid #14231b;color:var(--txt);padding:4px;font-size:11px}
+.wy-files{margin-top:6px;border-top:1px solid #12201a;padding-top:5px}
+.wy-file{display:flex;align-items:center;gap:6px;font-size:9.5px;color:var(--txt-dim);padding:2px 0}
+.wy-file span{flex:1;color:var(--txt-soft)}
+.wy-file .mini{margin-left:2px}

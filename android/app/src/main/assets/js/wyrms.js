@@ -5,17 +5,17 @@
   const RIVALS = [
     {
       id: 'hex', name: 'hex', ip: '10.66.0.11', host: 'hex-node', sec: 1, wallet: 900,
-      files: [{ id: 'scanner', name: 'hex-scanner.tool', desc: 'tarama aracı', effect: 'skill' }],
+      files: [{ id: 'scanner', name: 'hex-scanner.tool', desc: 'tarama aracı', effect: 'skill', content: 'module: scan\nthreads: 64\nnot: hedefe 3 kez dokunma' }],
       lines: ['buraya nasıl geldin?', 'iyi iş, ama bedeli var.']
     },
     {
       id: 'nyx', name: 'nyx', ip: '10.66.0.12', host: 'nyx-relay', sec: 2, wallet: 1600,
-      files: [{ id: 'proxy', name: 'nyx-proxy.bin', desc: 'proxy zinciri', effect: 'heat' }],
+      files: [{ id: 'proxy', name: 'nyx-proxy.bin', desc: 'proxy zinciri', effect: 'heat', content: 'chain: 4 hop\nexit: NL\nlog: off' }],
       lines: ['kapıyı açık bıraktım, aptal.', 'bir daha denersen görürsün.']
     },
     {
       id: 'c0re', name: 'c0re', ip: '10.66.0.13', host: 'core-dump', sec: 3, wallet: 3200,
-      files: [{ id: 'miner', name: 'core-miner.py', desc: 'verimli madenci', effect: 'miner' }],
+      files: [{ id: 'miner', name: 'core-miner.py', desc: 'verimli madenci', effect: 'miner', content: '#!/py\n# wrc miner v3\npool: 10.66.0.1\n' }],
       lines: ['beni hacklemek mi? cesur.', 'seni izliyorum.']
     }
   ];
@@ -73,6 +73,20 @@
     return f.name + ' + ₿' + cash;
   }
 
+  function listFiles(r) {
+    const st = state(r.id);
+    if (!st.hacked && !st.backdoor) return null;
+    return r.files.map(f => ({ ...f, taken: st.stolen.includes(f.id) }));
+  }
+
+  function catFile(r, fname) {
+    const st = state(r.id);
+    if (!st.hacked && !st.backdoor) return null;
+    const f = r.files.find(x => x.name === fname) || r.files.find(x => x.id === fname);
+    if (!f) return null;
+    return f.content || '(ikili dosya)';
+  }
+
   function ally(r) {
     const st = state(r.id);
     if (!st.hacked) return tr('wyrm.needAccess');
@@ -126,6 +140,20 @@
         '<button data-a="backdoor"' + (s.hacked && !s.backdoor ? '' : ' disabled') + '>BACKDOOR</button>' +
         '<button data-a="ally"' + (s.hacked && !s.ally ? '' : ' disabled') + '>ALLY</button>' +
         '</div>';
+      if (s.hacked || s.backdoor) {
+        const fl = el('div', 'wy-files');
+        r.files.forEach(f => {
+          const row = el('div', 'wy-file',
+            '<span>' + f.name + (s.stolen.includes(f.id) ? ' ✔' : '') + '</span>');
+          const catB = el('button', 'mini', 'CAT');
+          catB.addEventListener('click', () => toast((catFile(r, f.name) || '').slice(0, 80)));
+          const getB = el('button', 'mini', 'ÇEK');
+          getB.addEventListener('click', () => { toast(steal(r, f.id)); renderWyrms(body); });
+          row.append(catB, getB);
+          fl.appendChild(row);
+        });
+        card.appendChild(fl);
+      }
       wrap.appendChild(card);
       card.querySelectorAll('[data-a]').forEach(b => b.addEventListener('click', () => {
         const a = b.dataset.a;
@@ -188,6 +216,19 @@
       ctx.print('  dosyalar: ' + r.files.map(f => f.name + (s.stolen.includes(f.id) ? ' (alındı)' : '')).join(', '));
       return;
     }
+    if (sub === 'ls') {
+      const list = listFiles(r);
+      if (!list) { ctx.print('[!] ' + tr('wyrm.needAccess'), 'err'); return; }
+      ctx.print('WYRM@' + r.ip + ' ~/files');
+      list.forEach(f => ctx.print('  ' + (f.taken ? '✔' : '·') + ' ' + f.name.padEnd(22) + f.desc));
+      return;
+    }
+    if (sub === 'cat') {
+      const txt = catFile(r, ctx.a2 || '');
+      if (txt == null) { ctx.print('[!] dosya yok veya erişim yok', 'err'); return; }
+      ctx.print(txt);
+      return;
+    }
     if (sub === 'ally') {
       ctx.print('[+] ' + ally(r), 'ok');
       return;
@@ -197,7 +238,7 @@
       ctx.print('[+] ' + out, 'ok');
       return;
     }
-    ctx.print('wyrm scan|hack|steal|backdoor|connect|ally <ip>', 'dim');
+    ctx.print('wyrm scan|hack|steal|backdoor|connect|ally|ls|cat <ip> [dosya]', 'dim');
   };
 
   window.WYRM_RIVALS = { RIVALS, state, hack, steal, backdoor, escapeHtml };
