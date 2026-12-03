@@ -11,7 +11,9 @@
   ];
 
   function sv() {
-    if (!S.srv) S.srv = { connected: false, files: FILES.map(f => f.id), mining: false, pending: 0, total: 0, boost: 0, taken: {} };
+    if (!S.srv) S.srv = { connected: false, files: FILES.map(f => f.id), mining: false, pending: 0, total: 0, boost: 0, taken: {}, wear: 0, folders: { exploits: [], creds: [], docs: [], backups: [] } };
+    if (!S.srv.folders) S.srv.folders = { exploits: [], creds: [], docs: [], backups: [] };
+    if (S.srv.wear == null) S.srv.wear = 0;
     if (!S.srv.taken) S.srv.taken = {};
     return S.srv;
   }
@@ -30,7 +32,9 @@
   function tick() {
     const s = sv();
     if (!s.mining) return;
-    const perSec = rate() / 3600;
+    const wearRate = 0.05 * (1 - Math.min(0.6, (S.srv.folders ? 0 : 0) + (S.hideout ? S.hideout.cooling * 0.15 : 0)));
+    s.wear = Math.min(100, (s.wear || 0) + wearRate);
+    const perSec = (rate() * (s.wear > 80 ? 0.5 : 1)) / 3600;
     s.pending += perSec * 5;
     s.total += perSec * 5;
     S.heat = Math.min(100, (S.heat || 0) + 0.15);
@@ -57,6 +61,9 @@
     if (!f) return tr('srv.noFile');
     if (s.taken[id]) return tr('srv.taken');
     s.taken[id] = true;
+    const folder = f.kind === 'exploit' || f.kind === 'script' ? 'exploits' : f.kind === 'secret' ? 'creds' : f.kind === 'wordlist' ? 'backups' : 'docs';
+    if (!s.folders[folder]) s.folders[folder] = [];
+    s.folders[folder].push(f.name);
     toolsDir().children[f.name] = fsLeaf('WYRM private server · ' + f.name + '\n' + f.desc);
     if (f.effect === 'heat') S.heat = Math.max(0, (S.heat || 0) - 10);
     if (f.effect === 'miner') s.boost = (s.boost || 0) + 1;
@@ -82,6 +89,7 @@
 
     function filesTab() {
       view.innerHTML = '<div class="srv-note">' + tr('srv.note') + '</div>' +
+        Object.keys(s.folders || {}).map(k => '<div class="srv-row"><div><b>' + k + '/</b><span>' + ((s.folders[k] || []).join(', ') || 'boş') + '</span></div></div>').join('') +
         FILES.map(f => {
           const taken = s.taken[f.id];
           return '<div class="srv-row' + (taken ? ' done' : '') + '">' +
@@ -102,12 +110,17 @@
         '  <div class="srv-mrow"><span>' + tr('srv.rate') + '</span><b>' + rate().toFixed(2) + ' WRC/h</b></div>' +
         '  <div class="srv-mrow"><span>' + tr('srv.pending') + '</span><b>' + Math.floor(s.pending) + ' WRC</b></div>' +
         '  <div class="srv-mrow"><span>' + tr('srv.total') + '</span><b>' + Math.floor(s.total) + ' WRC</b></div>' +
-        '  <div class="srv-btns"><button id="srvToggle">' + (s.mining ? tr('srv.stop') : tr('srv.start')) + '</button>' +
+        '  <div class="srv-mrow"><span>aşınma</span><b>%' + Math.round(s.wear || 0) + '</b></div>' +
+        '  <div class="srv-btns"><button id="srvFix">BAKIM (₿200)</button><button id="srvToggle">' + (s.mining ? tr('srv.stop') : tr('srv.start')) + '</button>' +
         '  <button id="srvClaim">' + tr('srv.claim') + '</button></div>' +
         '  <div class="srv-note">' + tr('srv.mineNote') + '</div>' +
         '</div>';
       view.querySelector('#srvToggle').addEventListener('click', () => {
         s.mining = !s.mining; save(); mineTab(); toast(s.mining ? tr('srv.started') : tr('srv.stopped'));
+      });
+      view.querySelector('#srvFix') && view.querySelector('#srvFix').addEventListener('click', () => {
+        if ((S.money || 0) < 200) { toast('yetersiz bakiye'); return; }
+        S.money -= 200; s.wear = 0; save(); renderStatus(); toast('rig bakımı yapıldı'); mineTab();
       });
       view.querySelector('#srvClaim').addEventListener('click', () => {
         const r = claim();
@@ -134,6 +147,13 @@
 
   const EXT = window.EXT || (window.EXT = {});
   EXT.server = ctx => {
+    if ((ctx.a0 || '') === 'fix') {
+      const s = sv();
+      if ((S.money || 0) < 200) { ctx.print('[!] yetersiz bakiye', 'err'); return; }
+      S.money -= 200; s.wear = 0; save(); renderStatus();
+      ctx.print('[+] rig bakımı: aşınma %0', 'ok');
+      return;
+    }
     const s = sv();
     const sub = ctx.a0 || 'status';
     if (sub === 'connect') { s.connected = true; save(); ctx.print('[+] private node bağlandı: 10.13.99.7', 'ok'); return; }

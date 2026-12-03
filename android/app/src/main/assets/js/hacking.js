@@ -224,7 +224,7 @@ function neofetchBlock() {
 function renderTerminal3(body) {
   body.innerHTML = '';
   const term = el('div', 'term');
-  const out = el('div', 'term-out');
+  let out = el('div', 'term-out');
   const line = el('div', 'term-line');
   const ps1 = el('span', 'ps1', '');
   const inp = el('input');
@@ -233,7 +233,7 @@ function renderTerminal3(body) {
   term.append(out, line);
   body.appendChild(term);
 
-  const sess = { user: S.nick, host: 'wyrm', cwd: '/home/operator', root: FSX, sudo: false, remote: null };
+  let sess = { user: S.nick, host: 'wyrm', cwd: '/home/operator', root: FSX, sudo: false, remote: null };
   const prompt = () => {
     const p = sess.host === 'wyrm' ? sess.cwd.replace('/home/operator', '~') : sess.cwd;
     ps1.textContent = (sess.sudo ? 'root' : sess.user) + '@' + sess.host + ':' + p + (sess.sudo ? ' #' : '$');
@@ -248,7 +248,41 @@ function renderTerminal3(body) {
   print('');
   prompt();
 
-  const hist = []; let hi = -1;
+  const tabBar = el('div', 'term-tabs');
+  term.prepend(tabBar);
+  const tabState = [{ html: out.innerHTML, state: Object.assign({}, sess), hist: [], hi: -1 }];
+  let activeTab = 0;
+  const saveTab = () => {
+    const t = tabState[activeTab];
+    t.html = out.innerHTML; t.state = Object.assign({}, sess);
+    t.hist = hist.slice(); t.hi = hi;
+  };
+  const loadTab = i => {
+    activeTab = i;
+    const t = tabState[i];
+    out.innerHTML = t.html;
+    Object.assign(sess, t.state);
+    hist = t.hist.slice(); hi = t.hi; prompt();
+  };
+  const drawTabs = () => {
+    tabBar.innerHTML = '';
+    tabState.forEach((t, i) => {
+      const b = el('button', 'term-tab' + (i === activeTab ? ' on' : ''), String(i + 1));
+      b.addEventListener('click', () => { saveTab(); loadTab(i); drawTabs(); });
+      tabBar.appendChild(b);
+    });
+    const add = el('button', 'term-tab add', '+');
+    add.addEventListener('click', () => {
+      saveTab();
+      tabState.push({ html: '', state: { user: S.nick, host: 'wyrm', cwd: '/home/operator', root: FSX, sudo: false, remote: null }, hist: [], hi: -1 });
+      loadTab(tabState.length - 1); drawTabs();
+      print('<span class="dim">yeni terminal · help yaz</span>');
+    });
+    tabBar.appendChild(add);
+  };
+  drawTabs();
+
+  let hist = []; let hi = -1;
 
   const remoteLs = () => {
     const h = hostOf(sess.remote);

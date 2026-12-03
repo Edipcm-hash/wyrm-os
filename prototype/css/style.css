@@ -724,3 +724,24 @@ pre.raw{background:#040806;border:1px solid #14231b;padding:10px;font-size:11px;
 .notes textarea{flex:1;min-height:0;background:#040806;border:1px solid #14231b;color:var(--txt);
   font-family:var(--mono);font-size:12px;padding:10px;resize:none;line-height:1.6}
 .nt-foot{font-size:9px;color:var(--txt-dim)}
+
+
+/* 3.0 genişleme: imparatorluk + terminal sekmeleri */
+.emp{display:flex;flex-direction:column;gap:8px;height:100%;overflow:auto}
+.emp-head{display:flex;justify-content:space-between;align-items:baseline;font-size:10px;letter-spacing:.1em}
+.emp-head b{color:var(--amber)}
+.emp-tabs{display:flex;gap:5px;flex-wrap:wrap}
+.emp-tabs button{border:1px solid #24402f;color:var(--txt-dim);font-size:8.5px;padding:4px 8px;letter-spacing:.08em}
+.emp-tabs button.on{color:var(--txt);border-color:var(--txt)}
+.emp-row{display:flex;justify-content:space-between;gap:8px;font-size:10.5px;color:var(--txt-soft);padding:5px 0;border-bottom:1px solid #0d1a14}
+.emp-row b{color:var(--txt);font-weight:400}
+.emp-note{font-size:9px;color:var(--txt-dim);margin-top:4px;line-height:1.5}
+.emp-btn{border:1px solid #2f6b4a;color:var(--txt);font-size:9px;padding:6px 10px;letter-spacing:.1em;margin-top:6px}
+.emp-btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.mini{border:1px solid #24402f;color:var(--txt-dim);font-size:8px;padding:2px 6px;margin-left:4px}
+.bar{height:5px;background:#0d1a14;border:1px solid #14231b}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2f6b4a,#7cffb2)}
+.term-tabs{display:flex;gap:3px;padding:0 0 4px;border-bottom:1px solid #12201a;margin-bottom:4px}
+.term-tab{border:1px solid #1d3a2c;color:var(--txt-dim);font-size:8px;padding:2px 8px}
+.term-tab.on{color:var(--txt);border-color:var(--txt)}
+.term-tab.add{color:var(--amber)}

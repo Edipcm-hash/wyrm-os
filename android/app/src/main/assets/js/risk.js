@@ -56,6 +56,15 @@
     S.level = Math.max(1, S.level - 1);
     S.heat = 0;
     t.caught++;
+    if (!S.police) S.police = { strikes: 0, raids: 0 };
+    S.police.strikes++;
+    if (S.police.strikes >= 3) {
+      S.police.strikes = 0; S.police.raids++;
+      S.money = Math.round((S.money || 0) * 0.85);
+      if (S.economy) S.economy.durability = Math.max(0, (S.economy.durability || 100) - 25);
+      S.rep = Math.max(0, (S.rep || 0) - 200);
+      setTimeout(() => toast('◈ POLİS BASKINI · para −%15 · donanım −25 · rep −200'), 1400);
+    }
     t.active = false; t.until = 0; t.left = 0;
     if (S.ms && S.ms.active) { S.ms.active = null; }
     if (S.hack) S.hack.detect = 0;

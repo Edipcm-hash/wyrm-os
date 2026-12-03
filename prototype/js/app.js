@@ -441,8 +441,14 @@ let jobSeq = 0;
 function startJob(type, target) {
   const spec = JOB_TYPES[type];
   if (!spec) return null;
+  const running = JOBS.filter(j => j.status === 'running').length;
+  const slots = 1 + ((S.upg && S.upg.slots) || 0);
+  if (running >= slots) { window.__jobFull = true; return null; }
+  window.__jobFull = false;
   const id = ++jobSeq;
-  const speed = Math.max(0.35, (1 - (S.level - 1) * 0.02) * (window.hwSpeed ? hwSpeed() : 1));
+  const toolMap = { recon: 'portscope', dirb: 'portscope', handshake: 'hydra', auth: 'hydra', server: 'sqlmap', corp: 'sqlmap' };
+  const tlvl = (S.toolLvl && S.toolLvl[toolMap[type]]) || 1;
+  const speed = Math.max(0.35, (1 - (S.level - 1) * 0.02) * (window.hwSpeed ? hwSpeed() : 1) * (1 - 0.05 * (tlvl - 1)));
   const dur = Math.round(spec.dur * speed * 10) / 10;
   const job = {
     id, type, target: target || '10.20.4.11', label: spec.label, spec,
