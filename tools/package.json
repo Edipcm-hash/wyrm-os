@@ -1,0 +1,9 @@
+{
+  "name": "wyrm-os-tools",
+  "private": true,
+  "version": "0.1.0",
+  "description": "WYRM OS - görsel doğrulama araçları",
+  "devDependencies": {
+    "playwright": "^1.65.2"
+  }
+}

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+<meta name="theme-color" content="#05070a" />
+<title>WYRM OS 2.4 — Kırmızı Çağ</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="crt" class="crt"></div>
+
+  <div id="rotate" class="rotate">
+    <div class="rot-icon">⟳</div>
+    <div class="rot-t" data-i18n="rotate.title">Cihazı yatay çevir</div>
+    <div class="rot-s" data-i18n="rotate.sub">WYRM OS yatay modda çalışır</div>
+  </div>
+
+  <!-- BOOT -->
+  <section id="boot" class="screen boot">
+    <div class="boot-head">
+      <span class="bh-l">WYRM BIOS v2.4.1</span>
+      <span class="bh-c">WyrmOS 2.4 “Kırmızı Çağ”</span>
+      <span class="bh-r" id="bootpct">0%</span>
+    </div>
+    <pre id="bootlog" class="bootlog"></pre>
+    <div class="boot-foot">
+      <div class="boot-bar"><i id="bootbar"></i></div>
+      <div class="boot-meta">
+        <span id="bootstate">initializing…</span>
+        <button id="bootSkip" class="boot-skip" data-i18n="boot.skip">atla (ESC)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUTH -->
+  <section id="auth" class="screen auth hidden">
+    <div class="auth-wrap">
+      <div class="auth-left">
+        <div class="auth-logo">WYRM</div>
+        <div class="auth-ver">OS 2.4 · <span>Kırmızı Çağ</span></div>
+        <pre class="auth-dragon" id="authdragon"></pre>
+        <div class="auth-note" data-i18n="auth.note">çevrimdışı · yerel · iz bırakmaz</div>
+      </div>
+      <div class="auth-right">
+        <div class="auth-sub" id="authSub">Yeni operatör · ilk açılış</div>
+        <label class="field"><span data-i18n="auth.user">operatör adı</span>
+          <input id="nick" autocomplete="off" spellcheck="false" maxlength="16" placeholder="operator" /></label>
+        <label class="field"><span data-i18n="auth.pass">şifre</span>
+          <input id="pass" type="password" autocomplete="off" maxlength="32" placeholder="••••••" /></label>
+        <label class="field" id="pass2wrap"><span data-i18n="auth.pass2">şifre (tekrar)</span>
+          <input id="pass2" type="password" autocomplete="off" maxlength="32" placeholder="••••••" /></label>
+        <button id="authBtn" class="btn" data-i18n="auth.create">Sistemi kur</button>
+        <p class="auth-msg" id="authMsg"></p>
+        <div class="auth-lang">
+          <button id="langBtnAuth" class="lang-btn">TR</button>
+          <span data-i18n="auth.lang">dil</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESKTOP -->
+  <section id="desktop" class="screen desktop hidden">
+    <div class="wall"><pre id="wallart" class="wallart"></pre></div>
+
+    <div class="conky" id="conky">
+      <div class="ck-h">WYRM · SYSTEM</div>
+      <div class="ck-row"><b>CPU</b><span class="ck-bar"><i id="ckCpu"></i></span><em id="ckCpuV">12%</em></div>
+      <div class="ck-row"><b>RAM</b><span class="ck-bar"><i id="ckRam"></i></span><em id="ckRamV">38%</em></div>
+      <div class="ck-row"><b>NET</b><span class="ck-net" id="ckNet">offline</span></div>
+      <div class="ck-row"><b data-i18n="conky.heat">RİSK</b><span class="ck-bar hot"><i id="ckHeat"></i></span><em id="ckHeatV">0%</em></div>
+      <div class="ck-row"><b data-i18n="conky.jobs">İŞ</b><span class="ck-jobs" id="ckJobs">0</span></div>
+    </div>
+
+    <div class="desk-icons" id="deskIcons"></div>
+    <div id="windows" class="windows"></div>
+
+    <div class="taskbar">
+      <button id="startBtn" class="start-btn"><span class="sb-gl">◈</span><span data-i18n="task.start">Başlat</span></button>
+      <div class="tb-sep"></div>
+      <div id="taskItems" class="task-items"></div>
+      <div class="tb-grow"></div>
+      <div class="tray">
+        <button id="tileBtn" class="tray-btn" title="pencereleri düzenle">⧉</button>
+        <button id="jobsBtn" class="tray-btn" title="jobs">▤<b id="jobsBadge" class="badge hidden">0</b></button>
+        <button id="langBtn" class="tray-btn lang">TR</button>
+        <span class="tray-net" id="trayNet">⌁</span>
+        <span class="tray-clock" id="clock">--:--</span>
+        <button id="powerBtn" class="tray-btn power" title="power">⏻</button>
+      </div>
+    </div>
+
+    <div id="startMenu" class="start-menu hidden">
+      <div class="sm-top">
+        <input id="smSearch" class="sm-search" placeholder="uygulama ara…" autocomplete="off" />
+      </div>
+      <div class="sm-user">
+        <span class="sm-avatar">◉</span>
+        <span class="sm-name" id="smName">operator</span>
+        <span class="sm-lvl" id="smLvl">sv 1</span>
+      </div>
+      <div id="smList" class="sm-list"></div>
+      <div class="sm-foot">
+        <button id="smSettings" class="sm-lb" data-i18n="task.settings">Ayarlar</button>
+        <button id="smLogout" class="sm-lb" data-i18n="task.logout">Oturumu kapat</button>
+        <button id="smRestart" class="sm-lb" data-i18n="task.restart">Yeniden başlat</button>
+      </div>
+    </div>
+  </section>
+
+  <template id="tpl-window">
+    <div class="win">
+      <div class="win-bar">
+        <span class="win-title"></span>
+        <span class="win-btns">
+          <button class="wb min" title="min">—</button>
+          <button class="wb max" title="max">▢</button>
+          <button class="wb close" title="close">×</button>
+        </span>
+      </div>
+      <div class="win-body"></div>
+    </div>
+  </template>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/boot.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/systems.js"></script>
+  <script src="js/hacking.js"></script>
+  <script src="js/hacking2.js"></script>
+  <script src="js/os2.js"></script>
+  <script src="js/missions.js"></script>
+  <script src="js/skills.js"></script>
+  <script src="js/sites.js"></script>
+  <script src="js/risk.js"></script>
+  <script src="js/irc.js"></script>
+  <script src="js/guide.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/prestige.js"></script>
+  <script src="js/a11y.js"></script>
+  <script src="js/saveio.js"></script>
+  <script src="js/missionlog.js"></script>
+  <script src="js/defense.js"></script>
+  <script src="js/rival.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/economy.js"></script>
+</body>
+</html>

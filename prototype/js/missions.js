@@ -1,0 +1,481 @@
+/* WYRM OS — çok katmanlı görev sistemi (story + prosedürel sözleşmeler) */
+'use strict';
+
+(function () {
+  /* eski otomatik görev ödüllerini kapat — tek ödeme kaynağı bu dosya */
+  try { HACK_MISSIONS.length = 0; } catch (e) {}
+  window.EXT_CHECK = function () {};
+  try { missionDone = function () {}; } catch (e) {}
+
+  /* k8s kimliği */
+  if (NET['10.20.4.90']) {
+    NET['10.20.4.90'].creds = [{ u: 'admin', p: 'kubeadmin' }];
+    NET['10.20.4.90'].weak = true;
+  }
+
+  const MS = [
+    {
+      id: 'm01', title: 'İlk Kapı', client: 'kurye', tier: 1, req: null,
+      brief: 'Coretek router hâlâ açık. Sadece portlarını görmek istiyorum. Kanıt: port listesi.',
+      steps: [
+        { t: 'scan', ip: '10.20.4.11', label: 'router portlarını çıkar' },
+        { t: 'report', label: 'raporu gönder' }
+      ],
+      reward: { money: 250, rep: 120 }
+    },
+    {
+      id: 'm02', title: 'Sızıntı', client: 'kurye', tier: 1, req: 'm01',
+      brief: 'Web sunucusunda bir yedek klasörü var. İçindeki kullanıcı verisini al ve kanıtla.',
+      steps: [
+        { t: 'scan', ip: '10.20.4.23', label: 'web sunucusunu tara' },
+        { t: 'path', ip: '10.20.4.23', path: '/backup', label: 'gizli dizini bul' },
+        { t: 'hash', label: 'hash kır' },
+        { t: 'shell', ip: '10.20.4.23', label: 'shell al' },
+        { t: 'loot', name: 'leak.txt', label: 'leak.txt exfil' },
+        { t: 'report', label: 'raporu gönder' }
+      ],
+      reward: { money: 900, rep: 300 }
+    },
+    {
+      id: 'm03', title: 'Gözetim', client: 'vera', tier: 2, req: 'm02',
+      brief: 'Bir güvenlik kamerası hâlâ fabrika parolasıyla çalışıyor. Görüntü al, kimseye zarar verme.',
+      steps: [
+        { t: 'scan', ip: '10.20.4.70', label: 'kamerayı tara' },
+        { t: 'flag', key: 'camera', label: 'snapshot al' },
+        { t: 'report', label: 'raporu gönder' }
+      ],
+      reward: { money: 450, rep: 180 }
+    },
+    {
+      id: 'm04', title: 'Posta Kutusu', client: 'kurye', tier: 2, req: 'm03',
+      brief: 'Mail sunucusunda CEO\'nun yazışması var. Kimliği hydra ile bul, mektubu al.',
+      steps: [
+        { t: 'scan', ip: '10.20.4.60', label: 'mail sunucusunu tara' },
+        { t: 'cred', ip: '10.20.4.60', label: 'kimlik bul (hydra)' },
+        { t: 'shell', ip: '10.20.4.60', label: 'mail shell' },
+        { t: 'loot', name: 'ceo.eml', label: 'ceo.eml exfil' },
+        { t: 'report', label: 'raporu gönder' }
+      ],
+      reward: { money: 600, rep: 220 }
+    },
+    {
+      id: 'm05', title: 'Veritabanı', client: 's0bek', tier: 3, req: 'm04',
+      brief: 'Coretek DB zayıf kimlik doğrulaması kullanıyor. Tabloları dök, kanıt olarak getir.',
+      steps: [
+        { t: 'scan', ip: '10.20.4.50', label: 'DB sunucusunu tara' },
+        { t: 'flag', key: 'db', label: 'SQL dump al' },
+        { t: 'report', label: 'raporu gönder' }
+      ],
+      reward: { money: 1200, rep: 420 }
+    },
+    {
+      id: 'm06', title: 'Yedekler', client: 'kurye', tier: 3, req: 'm05',
+      brief: 'NAS açık SMB paylaşımı sunuyor. Yedek arşivini al.',
+      steps: [
+        { t: 'scan', ip: '10.20.4.100', label: 'NAS\'ı tara' },
+        { t: 'smb', ip: '10.20.4.100', label: 'SMB paylaşımlarını listele' },
+        { t: 'shell', ip: '10.20.4.100', label: 'NAS shell' },
+        { t: 'loot', name: 'backup.tar', label: 'backup.tar exfil' },
+        { t: 'report', label: 'raporu gönder' }
+      ],
+      reward: { money: 1500, rep: 520 }
+    },
+    {
+      id: 'm07', title: 'Otel', client: 'vera', tier: 4, req: 'm06',
+      brief: 'Otel PMS\'i eski SMB sürümü kullanıyor. Misafir verisinin açıkta olduğunu kanıtla.',
+      steps: [
+        { t: 'scan', ip: '172.16.5.20', label: 'PMS\'i tara' },
+        { t: 'smb', ip: '172.16.5.20', label: 'PMS paylaşımları' },
+        { t: 'report', label: 'raporu gönder' }
+      ],
+      reward: { money: 1800, rep: 600 }
+    },
+    {
+      id: 'm08', title: 'Küme', client: 's0bek', tier: 4, req: 'm07',
+      brief: 'Kubernetes düğümünde kubelet token\'ı açıkta. Token\'ı al, kümeye giriş yap.',
+      steps: [
+        { t: 'scan', ip: '10.20.4.90', label: 'k8s düğümünü tara' },
+        { t: 'shell', ip: '10.20.4.90', label: 'düğüme gir' },
+        { t: 'flag', key: 'k8s', label: 'token oku' },
+        { t: 'report', label: 'raporu gönder' }
+      ],
+      reward: { money: 2200, rep: 700 }
+    },
+    {
+      id: 'm09', title: 'Yazıcı', client: 'ghostline', tier: 1, req: 'm02',
+      brief: 'Ağdaki yazıcı kimlik doğrulaması istemiyor. Durum sayfasını al — küçük ama önemli bir delil.',
+      steps: [
+        { t: 'scan', ip: '10.20.4.80', label: 'yazıcıyı tara' },
+        { t: 'flag', key: 'printer', label: 'durum sayfasını al' },
+        { t: 'report', label: 'raporu gönder' }
+      ],
+      reward: { money: 300, rep: 100 }
+    },
+    {
+      id: 'm17', title: 'Ağ Haritası', client: 'ghostline', tier: 6, req: 'm16',
+      brief: 'Posta, küme ve NAS aynı omurgada. Üçünü de haritala, topolojiyi çıkar.',
+      steps: [
+        { t: 'scan', ip: '10.20.4.60', label: 'mail sunucusunu tara' },
+        { t: 'scan', ip: '10.20.4.90', label: 'k8s düğümünü tara' },
+        { t: 'scan', ip: '10.20.4.100', label: 'NAS\'ı tara' },
+        { t: 'report', label: 'topoloji raporu' }
+      ],
+      reward: { money: 3200, rep: 900 }
+    },
+    {
+      id: 'm18', title: 'Devlet Kapısı', client: 'vera', tier: 7, req: 'm17',
+      brief: 'e-Devlet yönetim paneli hâlâ varsayılan parolada. Kanıtı al, kapıyı göster.',
+      steps: [
+        { t: 'flag', key: 'gov_admin', label: 'yönetim paneline gir' },
+        { t: 'flag', key: 'gov_login', label: 'vatandaş oturumu' },
+        { t: 'report', label: 'devlet raporu' }
+      ],
+      reward: { money: 3600, rep: 1000 }
+    },
+    {
+      id: 'm19', title: 'Kule', client: 's0bek', tier: 7, req: 'm18',
+      brief: 'Küme tokenı, köprü ve savunma. Üçünü aynı gece kanıtla.',
+      steps: [
+        { t: 'flag', key: 'k8s', label: 'küme tokenı' },
+        { t: 'net', label: 'router köprüsü' },
+        { t: 'defwins', value: 3, label: '3 savunma galibiyeti' },
+        { t: 'report', label: 'kule raporu' }
+      ],
+      reward: { money: 4000, rep: 1100 }
+    },
+    {
+      id: 'm20', title: 'Son Gece', client: 'ghostline', tier: 8, req: 'm19',
+      brief: 'Beş kanıt, tek gece, sıfıra yakın iz. Her şeyi birleştir.',
+      steps: [
+        { t: 'flags', keys: ['camera', 'printer', 'db', 'k8s'], label: 'dört kanıt (kamera, yazıcı, db, k8s)' },
+        { t: 'riskBelow', value: 15, label: 'risk %15 altı' },
+        { t: 'report', label: 'son gece dosyası' }
+      ],
+      reward: { money: 4500, rep: 1300 }
+    },
+    {
+      id: 'm21', title: 'Kanıt Yayını', client: 'vera', tier: 8, req: 'm20', exclusive: true, ending: 'publish',
+      brief: 'FİNAL A: her şeyi yayınla. Saygınlık patlar, ama adın listede kalır.',
+      steps: [
+        { t: 'flag', key: 'gov_admin', label: 'devlet kanıtı' },
+        { t: 'flag', key: 'campus_git', label: 'kampüs sızıntısı' },
+        { t: 'report', label: 'yayınla' }
+      ],
+      reward: { money: 1500, rep: 2200 }
+    },
+    {
+      id: 'm22', title: 'Karanlık Anlaşma', client: 'kurye', tier: 8, req: 'm20', exclusive: true, ending: 'deal',
+      brief: 'FİNAL B: kanıtı sat. Para gelir, saygınlık gider.',
+      steps: [
+        { t: 'flag', key: 'bank_sqli', label: 'banka dump kanıtı' },
+        { t: 'flag', key: 'erp_login', label: 'ERP erişimi' },
+        { t: 'report', label: 'anlaşmayı kapat' }
+      ],
+      reward: { money: 8000, rep: 300 }
+    },
+    {
+      id: 'm23', title: 'Temiz Çıkış', client: 'ghostline', tier: 8, req: 'm20', exclusive: true, ending: 'clean',
+      brief: 'FİNAL C: hiçbir iz bırakmadan çekil. Prestij bonusu kazan.',
+      steps: [
+        { t: 'riskBelow', value: 10, label: 'risk %10 altı' },
+        { t: 'report', label: 'temiz çıkış' }
+      ],
+      reward: { money: 2500, rep: 1800 }
+    },
+    {
+      id: 'm15', title: 'Baskın', client: 'ghostline', tier: 6, req: 'm14',
+      brief: 'Razor peşinde. İzi sıfıra indir ve bir saldırıyı savuştur; sonra rapor ver.',
+      steps: [
+        { t: 'riskBelow', value: 20, label: 'riski %20 altına indir' },
+        { t: 'defwins', value: 1, label: 'en az 1 savunma kazan' },
+        { t: 'report', label: 'baskın raporunu gönder' }
+      ],
+      reward: { money: 3000, rep: 900 }
+    },
+    {
+      id: 'm16', title: 'Kapanış', client: 'kurye', tier: 6, req: 'm15',
+      brief: 'Perde II finali: köprü, kamera ağı ve rakip galibiyetini tek dosyada birleştir.',
+      steps: [
+        { t: 'net', label: 'router köprüsü aktif' },
+        { t: 'flag', key: 'camera', label: 'kamera kanıtı' },
+        { t: 'rivalWins', value: 1, label: 'razor karşısında galibiyet' },
+        { t: 'report', label: 'kapanış dosyasını gönder' }
+      ],
+      reward: { money: 4000, rep: 1200 }
+    },
+    {
+      id: 'm12', title: 'Köprü', client: 'ghostline', tier: 5, req: 'm11',
+      brief: 'Router panelini aç, iç ağa köprü kur. Otel ağına ulaş, kapıyı kanıtla.',
+      steps: [
+        { t: 'net', label: 'router paneline gir (tarayıcı)' },
+        { t: 'scan', ip: '172.16.5.20', label: 'iç ağdaki oteli tara' },
+        { t: 'report', label: 'köprü raporunu gönder' }
+      ],
+      reward: { money: 1800, rep: 600 }
+    },
+    {
+      id: 'm13', title: 'Kamera Ağı', client: 'vera', tier: 5, req: 'm12',
+      brief: 'Kamera ve yazıcı aynı segmentte. İkisini de görüntüle, ağı haritala.',
+      steps: [
+        { t: 'scan', ip: '10.20.4.70', label: 'kamerayı tara' },
+        { t: 'flag', key: 'camera', label: 'kamera görüntüsü' },
+        { t: 'scan', ip: '10.20.4.80', label: 'yazıcıyı tara' },
+        { t: 'flag', key: 'printer', label: 'yazıcı durumu' },
+        { t: 'report', label: 'ağ haritası raporu' }
+      ],
+      reward: { money: 2200, rep: 700 }
+    },
+    {
+      id: 'm14', title: 'Sızıntı Zinciri', client: 's0bek', tier: 6, req: 'm13',
+      brief: 'Üç ayrı sızıntıyı birleştir: kampüs .git, e-Devlet oturumu ve kurumsal kanıt.',
+      steps: [
+        { t: 'flag', key: 'campus_git', label: 'kampüs .git sızıntısı' },
+        { t: 'flag', key: 'gov_login', label: 'e-Devlet oturumu' },
+        { t: 'report', label: 'zincir raporunu gönder' }
+      ],
+      reward: { money: 2600, rep: 800 }
+    },
+    {
+      id: 'm11', title: 'ORACLE', client: '???', tier: 6, req: 'm10',
+      brief: 'Son iş. Matrix kapısı, veritabanı ve küme erişimini birleştir. ORACLE seni bekliyor. Dönüşü yok.',
+      steps: [
+        { t: 'flag', key: 'matrix', label: 'beyaz tavşanı bul' },
+        { t: 'flag', key: 'db', label: 'veritabanı kanıtı' },
+        { t: 'flag', key: 'k8s', label: 'küme tokenı' },
+        { t: 'report', label: 'ORACLE raporunu gönder' }
+      ],
+      reward: { money: 5000, rep: 2000 },
+      final: true
+    },
+    {
+      id: 'm10', title: 'Sessiz Çıkış', client: 'ghostline', tier: 5, req: 'm09',
+      brief: 'Kanıtı olan bir iş bitir ama ağda iz bırakma. Risk %25\'in altında rapor ver.',
+      steps: [
+        { t: 'riskBelow', value: 25, label: 'riski %25 altına indir' },
+        { t: 'doneCount', value: 5, label: 'en az 5 görev tamamla' },
+        { t: 'report', label: 'sessiz raporu gönder' }
+      ],
+      reward: { money: 3000, rep: 1000 }
+    }
+  ];
+
+  function ms() {
+    if (!S.ms) S.ms = { active: null, done: {}, unlocked: ['m01'] };
+    return S.ms;
+  }
+  function byId(id) { return MS.find(m => m.id === id); }
+  function unlocked(m) { return ms().unlocked.includes(m.id); }
+  function done(m) { return !!ms().done[m.id]; }
+
+  function stepDone(step) {
+    const H = hackState();
+    if (!step || step.t === 'report') return true;
+    switch (step.t) {
+      case 'scan': return !!(H.disc && H.disc[step.ip]);
+      case 'path': return !!(H.paths && H.paths[step.ip] && H.paths[step.ip].includes(step.path));
+      case 'hash': return !!(H.cracked && Object.keys(H.cracked).length);
+      case 'shell': return !!(H.shells && H.shells[step.ip]);
+      case 'cred': return !!(H.found && H.found.some(c => c.ip === step.ip)) || !!(H.cracked && Object.keys(H.cracked).length);
+      case 'loot': return !!(H.loot && H.loot.some(l => l.includes(step.name)));
+      case 'flag': return !!(H.flags && H.flags[step.key]);
+      case 'smb': return !!(H.smb && H.smb[step.ip]);
+      case 'net': return !!(S.net && S.net.authed);
+      case 'defwins': return !!((S.defense && S.defense.wins) >= step.value);
+      case 'rivalWins': return !!((S.rival && S.rival.wins) >= step.value);
+      case 'flags': return (step.keys || []).every(k => !!(H.flags && H.flags[k]));
+      case 'riskBelow': return S.heat < step.value;
+      case 'doneCount': return Object.keys(ms().done).length >= step.value;
+      default: return false;
+    }
+  }
+  function progress(m) { return m.steps.map(s => ({ label: s.label, done: stepDone(s) })); }
+  function ready(m) {
+    return m.steps.filter(s => s.t !== 'report').every(stepDone);
+  }
+
+  function acceptMission(id) {
+    const m = byId(id);
+    if (!m) return 'görev yok';
+    if (done(m)) return 'zaten tamam';
+    if (!unlocked(m)) return 'kilitli';
+    if (ms().active && ms().active !== id) return 'önce aktif görevi bitir: ' + ms().active;
+    if (m.exclusive && S.ending) return 'bu perde kapandı: ' + S.ending;
+    ms().active = id; save();
+    return null;
+  }
+
+  function reportMission() {
+    const st = ms();
+    if (!st.active) return { err: 'aktif görev yok · mail/board üzerinden kabul et' };
+    const m = byId(st.active);
+    if (!ready(m)) {
+      const missing = progress(m).filter(p => !p.done).map(p => '· ' + p.label);
+      return { err: 'görev tamamlanmadı:\n' + missing.join('\n') };
+    }
+    st.done[m.id] = Date.now();
+    st.active = null;
+    if (m.exclusive) {
+      S.ending = m.ending;
+      setTimeout(() => toast('FİNAL: ' + m.ending.toUpperCase() + ' · hikâye kapandı'), 900);
+    }
+    MS.forEach(x => { if ((!x.req || st.done[x.req]) && !st.unlocked.includes(x.id)) st.unlocked.push(x.id); });
+    const next = MS.find(x => x.req === m.id && !st.done[x.id]);
+    const mBonus = window.missionBonus ? window.missionBonus() : 0;
+    const rBonus = window.missionRepBonus ? window.missionRepBonus() : 0;
+    const pMul = 1 + 0.10 * (S.prestige || 0);
+    const rMul = 1 + 0.05 * (S.prestige || 0);
+    S.money += Math.round(m.reward.money * (1 + mBonus) * pMul);
+    S.rep += Math.round(m.reward.rep * (1 + rBonus) * rMul);
+    S.missions++;
+    if (window.onMissionComplete) { try { window.onMissionComplete(m); } catch (e) {} }
+    if (m.final) {
+      S.onFbiList = true;
+      try {
+        WIKI.push({ id: 'oracle', cat: 'Sırlar', title: 'ORACLE', body: '<h3>ORACLE</h3><p>Onu buldun. Şimdi listede senin adın var. Yüzsüz poster, altında nickname.</p><p>Bundan sonrası sonsuz sözleşmeler: <code>contracts</code>.</p>' });
+      } catch (e) {}
+    }
+    save(); renderStatus();
+    toast('GÖREV TAMAM: ' + m.title + ' · ₿' + m.reward.money + ' · +' + m.reward.rep + ' rep');
+    if (m.final) setTimeout(() => toast('☠ FBI EN ÇOK ARANANLAR LİSTESİNE GİRDİN'), 1600);
+    if (m.final) setTimeout(() => toast('yeni kimlik için: prestige'), 3400);
+    return { ok: m, next };
+  }
+
+  /* ---------------- komutlar ---------------- */
+  const EXT = window.EXT || (window.EXT = {});
+
+  EXT.mission = ctx => {
+    const st = ms();
+    ctx.print('GÖREVLER  ·  aktif: ' + (st.active || '—'));
+    MS.forEach(m => {
+      const status = done(m) ? '✔' : (st.active === m.id ? '▶' : (unlocked(m) ? '·' : '🔒'));
+      ctx.print('  ' + status + ' ' + m.id + '  ' + m.title.padEnd(16) + '  tier ' + m.tier + '  ₿' + m.reward.money);
+    });
+    if (st.active) {
+      ctx.print('');
+      ctx.print('AKTİF: ' + byId(st.active).title);
+      progress(byId(st.active)).forEach(p => ctx.print('   ' + (p.done ? '[x]' : '[ ]') + ' ' + p.label));
+      ctx.print('   bitince: report');
+    }
+  };
+
+  EXT.accept = ctx => {
+    const id = ctx.a0 || '';
+    const err = acceptMission(id);
+    if (err) ctx.print('[!] ' + err, 'err');
+    else {
+      ctx.print('[+] kabul edildi: ' + byId(id).title, 'ok');
+      progress(byId(id)).forEach(p => ctx.print('   [ ] ' + p.label, 'dim'));
+    }
+  };
+
+  EXT.report = ctx => {
+    const r = reportMission();
+    if (r.err) { ctx.print('[!] ' + r.err, 'err'); return; }
+    ctx.print('[+] rapor gönderildi: ' + r.ok.title, 'ok');
+    ctx.print('    ödeme ₿' + r.ok.reward.money + ' · saygınlık +' + r.ok.reward.rep, 'ok');
+    if (r.next) ctx.print('    yeni görev açıldı: ' + r.next.id + ' · ' + r.next.title, 'warn');
+  };
+
+  /* prosedürel sözleşmeler — günlük 3 iş */
+  function contractSeed() {
+    const d = new Date();
+    return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate();
+  }
+  function contracts() {
+    const seed = contractSeed();
+    const hosts = Object.keys(NET).filter(ip => !NET[ip].hidden && !NET[ip].self);
+    const out = [];
+    for (let i = 0; i < 3; i++) {
+      const ip = hosts[(seed + i * 7) % hosts.length];
+      const h = NET[ip];
+      const kind = i % 3;
+      out.push({
+        id: 'c' + (seed % 1000) + '-' + i,
+        ip, host: h.host, kind,
+        title: kind === 0 ? 'Port raporu' : kind === 1 ? 'Dizin raporu' : 'Erişim kanıtı',
+        reward: 120 + h.risk * 18 + kind * 140
+      });
+    }
+    return out;
+  }
+  EXT.contracts = ctx => {
+    ctx.print('GÜNLÜK SÖZLEŞMELER (3)');
+    contracts().forEach((c, i) => {
+      ctx.print('  ' + i + ') ' + c.title.padEnd(16) + c.host.padEnd(18) + '₿' + c.reward + '  [' + c.ip + ']');
+    });
+    ctx.print('  kabul: contract accept <no>', 'dim');
+  };
+  EXT.contract = ctx => {
+    if (ctx.a0 !== 'accept') { ctx.print('kullanım: contract accept <no>', 'warn'); return; }
+    const c = contracts()[parseInt(ctx.a1, 10)];
+    if (!c) { ctx.print('geçersiz sözleşme', 'err'); return; }
+    const H = hackState();
+    if (c.kind === 0 && H.disc[c.ip]) {
+      S.money += c.reward; S.rep += Math.round(c.reward / 4); save(); renderStatus();
+      ctx.print('[+] sözleşme tamam: ₿' + c.reward, 'ok');
+    } else if (c.kind === 1 && H.paths && H.paths[c.ip]) {
+      S.money += c.reward; S.rep += Math.round(c.reward / 4); save(); renderStatus();
+      ctx.print('[+] sözleşme tamam: ₿' + c.reward, 'ok');
+    } else if (c.kind === 2 && H.shells && H.shells[c.ip]) {
+      S.money += c.reward; S.rep += Math.round(c.reward / 4); save(); renderStatus();
+      ctx.print('[+] sözleşme tamam: ₿' + c.reward, 'ok');
+    } else {
+      ctx.print('[!] koşul sağlanmadı: önce ' + c.host + ' üzerinde çalış', 'err');
+    }
+  };
+
+  /* ---------------- mail / görev panosu ---------------- */
+  function renderMailMissions(body) {
+    body.innerHTML = '';
+    const st = ms();
+    const head = el('div', 'doc', '<h3>Tor Posta · görev panosu</h3>' +
+      '<p class="muted">anonim müşteriler · ödeme emanette · tek aktif görev</p>');
+    body.appendChild(head);
+    MS.forEach(m => {
+      const isDone = done(m), isActive = st.active === m.id, isUnlocked = unlocked(m);
+      const card = el('div', 'msg' + (isActive ? ' active' : ''));
+      const steps = progress(m).map(p => (p.done ? '✔ ' : '○ ') + p.label).join('<br>');
+      card.innerHTML = '<h4>' + (isDone ? '✔ ' : isActive ? '▶ ' : isUnlocked ? '· ' : '🔒 ') + m.id + ' · ' + m.title +
+        '</h4><div class="meta">' + m.client + ' · tier ' + m.tier + ' · ₿' + m.reward.money + ' · +' + m.reward.rep + ' rep</div>' +
+        '<p>' + m.brief + '</p><div class="ms-steps">' + steps + '</div>';
+      if (!isDone && isUnlocked && !isActive) {
+        const b = el('button', 'btn', 'Görevi kabul et');
+        b.style.width = 'auto'; b.style.padding = '8px 14px'; b.style.marginTop = '8px';
+        b.addEventListener('click', () => {
+          const err = acceptMission(m.id);
+          if (err) toast(err); else { toast('kabul: ' + m.title); renderMailMissions(body); }
+        });
+        card.appendChild(b);
+      }
+      if (isActive) {
+        const b = el('button', 'btn', 'Raporu gönder');
+        b.style.width = 'auto'; b.style.padding = '8px 14px'; b.style.marginTop = '8px';
+        b.addEventListener('click', () => {
+          const r = reportMission();
+          if (r.err) { toast(r.err.split('\n')[0]); }
+          else { toast('tamam: ' + r.ok.title); renderMailMissions(body); }
+        });
+        card.appendChild(b);
+      }
+      body.appendChild(card);
+    });
+    if (ms().done.m11) {
+      const fin = el('div', 'msg active');
+      fin.innerHTML = '<h4>☠ ORACLE · son mesaj</h4><div class="meta">anonim · şimdi · tek seferlik</div>' +
+        '<p>Bizi buldun. Artık listedesin: yüzsüz poster, altında senin nickin. Bundan sonrası sonsuz sözleşmeler ve kendi efsanen.</p>' +
+        '<p class="muted">contracts yazarak günlük işleri gör.</p>';
+      body.appendChild(fin);
+    }
+  }
+  RENDERERS.mail = renderMailMissions;
+  RENDERERS['mail'] = renderMailMissions;
+
+  /* ilk açılışta m01 kabul edilebilir */
+  ms();
+  window.MS = MS;
+  window.msState = ms;
+  window.acceptMission = acceptMission;
+  window.reportMission = reportMission;
+  window.MS_API = { list: MS, state: ms, progress, stepDone, report: reportMission, accept: acceptMission };
+})();

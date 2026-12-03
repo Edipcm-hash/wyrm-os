@@ -1,0 +1,55 @@
+plugins {
+    id 'com.android.application'
+}
+
+def localProps = new Properties()
+def lp = rootProject.file('local.properties')
+if (lp.exists()) {
+    lp.withInputStream { localProps.load(it) }
+}
+
+def ksFile = file('../keystore/wyrm-release.jks')
+def hasKeystore = ksFile.exists()
+def storePass = localProps.getProperty('WYRM_STORE_PASS') ?: System.getenv('WYRM_STORE_PASS') ?: ''
+def keyPass = localProps.getProperty('WYRM_KEY_PASS') ?: System.getenv('WYRM_KEY_PASS') ?: ''
+
+android {
+    namespace 'com.wyrm.os'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.wyrm.os'
+        minSdk 24
+        targetSdk 36
+        versionCode 100
+        versionName '1.0.0'
+    }
+
+    signingConfigs {
+        release {
+            if (hasKeystore) {
+                storeFile ksFile
+                storePassword storePass
+                keyAlias 'wyrm'
+                keyPassword keyPass
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            shrinkResources false
+            // keystore yoksa katkıda bulunanlar debug anahtarıyla derleyebilir
+            signingConfig hasKeystore ? signingConfigs.release : signingConfigs.debug
+        }
+        debug {
+            applicationIdSuffix '.debug'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
