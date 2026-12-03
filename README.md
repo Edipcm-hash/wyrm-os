@@ -25,3 +25,4 @@ WYRM OS is a fictional operating system experience: it boots like a real machine
 23 missions · 3 acts · 3 endings · 24 institution sites · 12-branch/33-node skill tree · 24 quizzes · trace system · defense mode · IRC alliances · economy · prestige.
 
 Ayrıntılar / Details: [Türkçe](README.tr.md) · [English](README.en.md)
+Oynanış / How to play: [Nasıl oynanır?](docs/NASIL-OYNANIR.md) · [How to play](docs/HOW-TO-PLAY.md)

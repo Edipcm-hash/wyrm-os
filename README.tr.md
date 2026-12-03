@@ -8,6 +8,8 @@ WYRM OS, kurgusal bir işletim sistemi deneyimidir: gerçek bir makine gibi aç�
 
 ![WYRM OS masaüstü](docs/screenshots/desktop.png)
 
+📖 **[Nasıl oynanır? — detaylı kılavuz](docs/NASIL-OYNANIR.md)**
+
 ## Özellikler
 
 - **23 görev, 3 perde, 3 final** — ilk bitirdiğiniz final hikâyenin sonunu belirler

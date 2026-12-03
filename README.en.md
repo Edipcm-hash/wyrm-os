@@ -8,6 +8,8 @@ WYRM OS is a fictional operating-system experience: it boots like a real machine
 
 ![WYRM OS desktop](docs/screenshots/desktop.png)
 
+📖 **[How to play — detailed guide](docs/HOW-TO-PLAY.md)**
+
 ## Features
 
 - **23 missions, 3 acts, 3 endings** — the first ending you complete shapes the story
