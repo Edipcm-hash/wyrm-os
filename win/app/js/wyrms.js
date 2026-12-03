@@ -1,0 +1,182 @@
+/* WYRM OS 3.0 — rakip WYRM'ler: bağlan, hackle, çal, backdoor bırak */
+'use strict';
+
+(function () {
+  const RIVALS = [
+    {
+      id: 'hex', name: 'hex', ip: '10.66.0.11', host: 'hex-node', sec: 1, wallet: 900,
+      files: [{ id: 'scanner', name: 'hex-scanner.tool', desc: 'tarama aracı', effect: 'skill' }],
+      lines: ['buraya nasıl geldin?', 'iyi iş, ama bedeli var.']
+    },
+    {
+      id: 'nyx', name: 'nyx', ip: '10.66.0.12', host: 'nyx-relay', sec: 2, wallet: 1600,
+      files: [{ id: 'proxy', name: 'nyx-proxy.bin', desc: 'proxy zinciri', effect: 'heat' }],
+      lines: ['kapıyı açık bıraktım, aptal.', 'bir daha denersen görürsün.']
+    },
+    {
+      id: 'c0re', name: 'c0re', ip: '10.66.0.13', host: 'core-dump', sec: 3, wallet: 3200,
+      files: [{ id: 'miner', name: 'core-miner.py', desc: 'verimli madenci', effect: 'miner' }],
+      lines: ['beni hacklemek mi? cesur.', 'seni izliyorum.']
+    }
+  ];
+
+  function ws() {
+    if (!S.wyrms) S.wyrms = {};
+    RIVALS.forEach(r => {
+      if (!S.wyrms[r.id]) S.wyrms[r.id] = { scanned: false, hacked: false, backdoor: false, stolen: [], relation: 0, hits: 0 };
+    });
+    return S.wyrms;
+  }
+  function byIp(ip) { return RIVALS.find(r => r.ip === ip); }
+  function state(id) { return ws()[id]; }
+
+  function escapeHtml(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  function hack(r) {
+    const st = state(r.id);
+    if (st.hacked) return { ok: true, msg: tr('wyrm.already') };
+    if (!st.scanned) return { ok: false, msg: tr('wyrm.scanFirst') };
+    const skill = (S.skills && S.skills.unlocked && S.skills.unlocked['web.injection']) ? 0.15 : 0;
+    const chance = 0.55 + skill - r.sec * 0.08;
+    if (Math.random() < chance) {
+      st.hacked = true; st.hits++;
+      S.rep += 80;
+      save(); renderStatus();
+      if (window.Sfx) Sfx.ok();
+      return { ok: true, msg: tr('wyrm.hacked') };
+    }
+    S.heat = Math.min(100, (S.heat || 0) + 12);
+    st.relation -= 1;
+    save(); renderStatus();
+    if (window.Sfx) Sfx.err();
+    return { ok: false, msg: tr('wyrm.failed') };
+  }
+
+  function steal(r, fileId) {
+    const st = state(r.id);
+    if (!st.hacked && !st.backdoor) return tr('wyrm.needAccess');
+    const f = r.files.find(x => x.id === fileId) || r.files[0];
+    if (st.stolen.includes(f.id)) return tr('wyrm.stolen');
+    st.stolen.push(f.id);
+    const home = FSROOT.children.home.children.operator;
+    if (!home.children.tools) home.children.tools = { type: 'dir', children: {} };
+    home.children.tools.children[f.name] = fsLeaf('stolen from ' + r.name + ' · ' + f.desc);
+    if (f.effect === 'heat') S.heat = Math.max(0, (S.heat || 0) - 12);
+    if (f.effect === 'miner' && window.WYRM_SRV) { const s = WYRM_SRV.sv(); s.boost = (s.boost || 0) + 1; save(); }
+    if (f.effect === 'skill' && S.skills) S.skills.points += 1;
+    const cash = Math.floor(r.wallet * 0.3);
+    r.wallet -= cash; S.money += cash;
+    save(); renderStatus();
+    if (window.Sfx) Sfx.coin();
+    return f.name + ' + ₿' + cash;
+  }
+
+  function backdoor(r) {
+    const st = state(r.id);
+    if (!st.hacked) return tr('wyrm.needAccess');
+    if (st.backdoor) return tr('wyrm.already');
+    st.backdoor = true; save();
+    return tr('wyrm.backdoor');
+  }
+
+  /* karşı saldırı */
+  function retaliate() {
+    const st = ws();
+    RIVALS.forEach(r => {
+      const s = st[r.id];
+      if (s.hacked && !s.backdoor && s.relation < 0 && Math.random() < 0.25) {
+        const loss = Math.max(1, Math.floor((S.money || 0) * 0.05));
+        S.money -= loss;
+        S.heat = Math.min(100, (S.heat || 0) + 10);
+        toast(r.name + ' karşı saldırdı: -₿' + loss);
+        if (window.Sfx) Sfx.alarm();
+        save(); renderStatus();
+      }
+    });
+  }
+  setInterval(retaliate, 90000);
+
+  /* ---------------- uygulama ---------------- */
+  function renderWyrms(body) {
+    body.innerHTML = '';
+    const wrap = el('div', 'wyrm-app');
+    wrap.innerHTML = '<div class="wy-head"><b>RAKİP WYRM\'LER</b><span class="muted">' + tr('wyrm.note') + '</span></div>';
+    RIVALS.forEach(r => {
+      const s = state(r.id);
+      const card = el('div', 'wy-card' + (s.hacked ? ' own' : ''));
+      card.innerHTML =
+        '<div class="wy-top"><b>' + r.name + '</b><span>' + r.ip + ' · ' + r.host + ' · sec ' + r.sec + '</span></div>' +
+        '<div class="wy-status">' + (s.hacked ? (s.backdoor ? tr('wyrm.backdoored') : tr('wyrm.hackedState')) : (s.scanned ? tr('wyrm.scanned') : tr('wyrm.unknown'))) + '</div>' +
+        '<div class="wy-wallet">₿' + r.wallet + '</div>' +
+        '<div class="wy-btns">' +
+        '<button data-a="scan">SCAN</button>' +
+        '<button data-a="hack"' + (s.hacked ? ' disabled' : '') + '>HACK</button>' +
+        '<button data-a="steal"' + ((s.hacked || s.backdoor) ? '' : ' disabled') + '>STEAL</button>' +
+        '<button data-a="backdoor"' + (s.hacked && !s.backdoor ? '' : ' disabled') + '>BACKDOOR</button>' +
+        '</div>';
+      wrap.appendChild(card);
+      card.querySelectorAll('[data-a]').forEach(b => b.addEventListener('click', () => {
+        const a = b.dataset.a;
+        if (a === 'scan') { s.scanned = true; save(); toast(r.ip + ' tarandı'); renderWyrms(body); }
+        if (a === 'hack') { const res = hack(r); toast(res.msg); renderWyrms(body); }
+        if (a === 'steal') { const res = steal(r); toast(res); renderWyrms(body); }
+        if (a === 'backdoor') { toast(backdoor(r)); renderWyrms(body); }
+      }));
+    });
+    body.appendChild(wrap);
+  }
+
+  if (!APPS.find(a => a.id === 'wyrms')) {
+    APPS.splice(10, 0, { id: 'wyrms', icon: '◈', name: 'app.wyrms', sub: 'app.wyrms.s', w: 860, h: 600 });
+    RENDERERS.wyrms = renderWyrms;
+  }
+  if (typeof renderDeskIcons === 'function' && $('#desktop') && !$('#desktop').classList.contains('hidden')) {
+    renderDeskIcons(); renderStartMenu('');
+  }
+
+  const EXT = window.EXT || (window.EXT = {});
+  EXT.wyrm = ctx => {
+    const sub = ctx.a0 || 'list';
+    const ip = ctx.a1 || '';
+    const r = byIp(ip) || RIVALS.find(x => x.id === ip);
+    if (sub === 'list' || sub === 'status') {
+      ctx.print('RAKİP WYRM\'LER');
+      RIVALS.forEach(x => {
+        const s = state(x.id);
+        ctx.print('  ' + x.name.padEnd(5) + x.ip.padEnd(13) + (s.hacked ? (s.backdoor ? 'BACKDOOR' : 'HACKLENDİ') : s.scanned ? 'tarandı' : 'bilinmiyor'));
+      });
+      ctx.print('  wyrm scan <ip> · wyrm hack <ip> · wyrm steal <ip> · wyrm backdoor <ip>', 'dim');
+      return;
+    }
+    if (!r) { ctx.print('[!] bilinmeyen WYRM: ' + ip, 'err'); return; }
+    const s = state(r.id);
+    if (sub === 'scan') {
+      s.scanned = true; save();
+      ctx.print('[+] ' + r.host + ' · ' + r.ip + ' · sec ' + r.sec + ' · cüzdan ₿' + r.wallet, 'ok');
+      ctx.print('    hack için: wyrm hack ' + r.ip, 'dim');
+      return;
+    }
+    if (sub === 'hack') {
+      if (!s.scanned) { ctx.print('[!] ' + tr('wyrm.scanFirst'), 'err'); return; }
+      const res = hack(r);
+      ctx.print((res.ok ? '[+] ' : '[!] ') + res.msg, res.ok ? 'ok' : 'err');
+      if (res.ok) ctx.print('    dosyalar: wyrm steal ' + r.ip + ' · arka kapı: wyrm backdoor ' + r.ip, 'dim');
+      return;
+    }
+    if (sub === 'steal') {
+      const out = steal(r, ctx.a2 || '');
+      ctx.print('[+] ' + out, 'ok');
+      return;
+    }
+    if (sub === 'backdoor') {
+      const out = backdoor(r);
+      ctx.print('[+] ' + out, 'ok');
+      return;
+    }
+    ctx.print('wyrm scan|hack|steal|backdoor <ip>', 'dim');
+  };
+
+  window.WYRM_RIVALS = { RIVALS, state, hack, steal, backdoor, escapeHtml };
+})();

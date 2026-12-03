@@ -567,7 +567,20 @@ BOLA - sayaç numarası ile yetki kontrolü yok.</pre>
       if (u.startsWith('search.wyrm')) return 'search.wyrm';
       return u;
     }
+    function escHtml(x) {
+      return String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
     function paint(key, push) {
+      if (key.indexOf('view-source:') === 0) {
+        const target = key.slice(12);
+        const tsite = resolveSite(target);
+        view.innerHTML = '<div class="site"><div class="url">view-source:' + escHtml(target) + '</div>' +
+          '<h2>SOURCE</h2><pre class="raw">' + escHtml(tsite.html) + '</pre></div>';
+        addr.value = 'view-source:' + target;
+        if (push !== false) { hist.splice(hi + 1); hist.push(key); hi = hist.length - 1; }
+        wire();
+        return;
+      }
       if (push !== false) { hist.splice(hi + 1); hist.push(key); hi = hist.length - 1; }
       const site = resolveSite(key);
       view.innerHTML = site.html;

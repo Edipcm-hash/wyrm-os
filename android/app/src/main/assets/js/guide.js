@@ -117,6 +117,9 @@
     const p = panel();
     const a = nextAction();
     p.dataset.cmd = a.cmd;
+    const man = !!(S.settings && S.settings.manual);
+    const cmdBtn = p.querySelector('#gdCmd');
+    if (cmdBtn) cmdBtn.style.display = man ? 'none' : 'block';
     p.querySelector('#gdTask').textContent = a.text;
     p.querySelector('#gdWhy').textContent = a.why || '';
     p.querySelector('#gdCmd').textContent = '$ ' + a.cmd;

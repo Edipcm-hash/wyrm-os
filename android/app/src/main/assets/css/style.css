@@ -700,3 +700,27 @@ pre.raw{background:#040806;border:1px solid #14231b;padding:10px;font-size:11px;
 .srv-mrow b{color:var(--txt)}
 .srv-btns{display:flex;gap:8px;margin-top:10px}
 .srv-btns button{flex:1;border:1px solid #2f6b4a;color:var(--txt);font-size:9.5px;padding:7px;letter-spacing:.1em}
+
+
+/* 3.0 rakip WYRM'ler */
+.wyrm-app{display:flex;flex-direction:column;gap:8px;height:100%;overflow:auto}
+.wy-head{display:flex;justify-content:space-between;align-items:baseline;font-size:10px;letter-spacing:.08em}
+.wy-head b{color:var(--amber)}
+.wy-card{border:1px solid #14231b;background:#060b0f;padding:9px}
+.wy-card.own{border-color:#2f6b4a}
+.wy-top{display:flex;justify-content:space-between;align-items:baseline}
+.wy-top b{font-size:13px;color:var(--txt)}
+.wy-top span{font-size:9px;color:var(--txt-dim)}
+.wy-status{font-size:9.5px;color:var(--txt-soft);margin-top:4px}
+.wy-wallet{font-size:11px;color:var(--amber);margin-top:2px}
+.wy-btns{display:flex;gap:6px;margin-top:7px}
+.wy-btns button{border:1px solid #24402f;color:var(--txt);font-size:8.5px;padding:5px 8px;letter-spacing:.08em}
+.wy-btns button:disabled{opacity:.4}
+
+/* not defteri */
+.notes{display:flex;flex-direction:column;gap:8px;height:100%}
+.nt-h{display:flex;justify-content:space-between;align-items:baseline;font-size:10px}
+.nt-h b{color:var(--amber);letter-spacing:.12em}
+.notes textarea{flex:1;min-height:0;background:#040806;border:1px solid #14231b;color:var(--txt);
+  font-family:var(--mono);font-size:12px;padding:10px;resize:none;line-height:1.6}
+.nt-foot{font-size:9px;color:var(--txt-dim)}
