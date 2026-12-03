@@ -28,6 +28,13 @@ WYRM OS is a fictional operating-system experience: it boots like a real machine
 | ![Skill tree](docs/screenshots/skills.png) | ![e-Government](docs/screenshots/gov-portal.png) |
 | ![Trace](docs/screenshots/trace.png) | ![IRC](docs/screenshots/irc.png) |
 
+### English screenshots
+
+| | |
+|---|---|
+| ![English desktop](docs/screenshots/en-desktop.png) | ![English mission board](docs/screenshots/en-mail.png) |
+| ![English skill tree](docs/screenshots/en-skills.png) | ![English e-Government](docs/screenshots/en-gov.png) |
+
 ## Download
 
 Packages are on the **Releases** page.
