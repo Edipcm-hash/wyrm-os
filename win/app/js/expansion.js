@@ -28,6 +28,21 @@
     return i;
   }
 
+  /* hideout asenkron baskını */
+  function hideoutAttack() {
+    if (S.defense && S.defense.active) return false;
+    toast('◈ HIDEOUT BASKINI — defense scan → patch');
+    if (window.WYRM_DEFENSE) WYRM_DEFENSE.start(35, true);
+    return true;
+  }
+  setInterval(() => {
+    if (typeof SHOT !== 'undefined' && SHOT) return;
+    const d = document.getElementById('desktop');
+    if (!d || d.classList.contains('hidden')) return;
+    const sec = (S.hideout && S.hideout.security) || 0;
+    if (Math.random() < 0.18 - sec * 0.03) hideoutAttack();
+  }, 150000);
+
   /* ---- tikler ---- */
   setInterval(() => {
     const w = ex().wifi;
@@ -205,7 +220,7 @@
       const h = ex().hide;
       const rows = [
         ['rack', 'iş slotu +1', 2500], ['cooling', 'madencilik aşınması −', 1800],
-        ['security', 'baskın riski −', 2000], ['desk', 'pasif gelir +₿2/dk', 1500]
+        ['security', 'baskın riski −%3', 2000], ['desk', 'pasif gelir +₿2/dk', 1500]
       ];
       v.innerHTML = rows.map(([k, d, c]) =>
         '<div class="emp-row"><span>' + k + ' · ' + d + '</span><b>sv ' + h[k] + ' · ₿' + c + '</b></div>').join('') +
@@ -293,5 +308,5 @@
     ctx.print('  3. yakalanmada baskın: para −%15, donanım −25, rep −200', 'dim');
   };
 
-  window.WYRM_EMP = { ex, hop, order, pickup, phish, rankIdx, upgradeSlots, toolUp, hideoutUp, TARGETS, TEMPLATES };
+  window.WYRM_EMP = { ex, hop, order, pickup, phish, rankIdx, upgradeSlots, toolUp, hideoutUp, hideoutAttack, TARGETS, TEMPLATES };
 })();

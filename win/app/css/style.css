@@ -762,3 +762,6 @@ pre.raw{background:#040806;border:1px solid #14231b;padding:10px;font-size:11px;
 .wy-file{display:flex;align-items:center;gap:6px;font-size:9.5px;color:var(--txt-dim);padding:2px 0}
 .wy-file span{flex:1;color:var(--txt-soft)}
 .wy-file .mini{margin-left:2px}
+
+
+.wy-news{font-size:9px;color:var(--amber);border-left:2px solid #4a3a1d;padding:3px 8px;background:#0c0a06}

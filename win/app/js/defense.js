@@ -48,6 +48,7 @@
     S.money = Math.max(0, Math.round(S.money * 0.9));
     S.rep = Math.max(0, S.rep - 150);
     if (S.sys) S.sys.security = Math.max(0, (S.sys.security || 60) - 10);
+    if (S.hideout && S.hideout.security > 0) S.hideout.security--;
     s.losses++;
     s.log.push('müdahale edilemedi · veri kaybı');
     stop(); save(); renderStatus();

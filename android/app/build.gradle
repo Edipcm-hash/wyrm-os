@@ -21,8 +21,8 @@ android {
         applicationId 'com.wyrm.os'
         minSdk 24
         targetSdk 36
-        versionCode 204
-        versionName '3.0.0-alpha5'
+        versionCode 300
+        versionName '3.0.0-beta1'
     }
 
     signingConfigs {

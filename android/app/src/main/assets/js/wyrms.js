@@ -104,6 +104,26 @@
     return tr('wyrm.backdoor');
   }
 
+  /* rakip WYRM'ler birbirine saldırır */
+  function rivalFight() {
+    const a = RIVALS[Math.floor(Math.random() * RIVALS.length)];
+    let b = a;
+    while (b === a) b = RIVALS[Math.floor(Math.random() * RIVALS.length)];
+    const loser = Math.random() < 0.5 ? a : b;
+    const winner = loser === a ? b : a;
+    loser.wallet = Math.max(0, Math.floor(loser.wallet * 0.7));
+    const st = state(loser.id);
+    st.hacked = false; st.backdoor = false; st.scanned = false;
+    st.relation -= 1;
+    S.rivalNews = S.rivalNews || [];
+    S.rivalNews.unshift(winner.name + ' → ' + loser.name + ' düğümünü düşürdü');
+    S.rivalNews = S.rivalNews.slice(0, 8);
+    save();
+    toast('◈ ' + winner.name + ', ' + loser.name + ' düğümünü düşürdü (fırsat)');
+    return winner.name + '>' + loser.name;
+  }
+  setInterval(() => { if (typeof SHOT !== 'undefined' && SHOT) return; rivalFight(); }, 240000);
+
   /* karşı saldırı */
   function retaliate() {
     const st = ws();
@@ -125,7 +145,8 @@
   function renderWyrms(body) {
     body.innerHTML = '';
     const wrap = el('div', 'wyrm-app');
-    wrap.innerHTML = '<div class="wy-head"><b>RAKİP WYRM\'LER</b><span class="muted">' + tr('wyrm.note') + '</span></div>';
+    wrap.innerHTML = '<div class="wy-head"><b>RAKİP WYRM\'LER</b><span class="muted">' + tr('wyrm.note') + '</span></div>' +
+      ((S.rivalNews && S.rivalNews.length) ? '<div class="wy-news">' + S.rivalNews[0] + '</div>' : '');
     RIVALS.forEach(r => {
       const s = state(r.id);
       const card = el('div', 'wy-card' + (s.hacked ? ' own' : ''));
@@ -189,6 +210,11 @@
       ctx.print('  wyrm scan <ip> · wyrm hack <ip> · wyrm steal <ip> · wyrm backdoor <ip>', 'dim');
       return;
     }
+    if (sub === 'news') {
+      ctx.print('WYRM HABERLERİ');
+      (S.rivalNews || []).forEach(n => ctx.print('  · ' + n));
+      return;
+    }
     if (!r) { ctx.print('[!] bilinmeyen WYRM: ' + ip, 'err'); return; }
     const s = state(r.id);
     if (sub === 'scan') {
@@ -216,6 +242,11 @@
       ctx.print('  dosyalar: ' + r.files.map(f => f.name + (s.stolen.includes(f.id) ? ' (alındı)' : '')).join(', '));
       return;
     }
+    if (sub === 'news') {
+      ctx.print('WYRM HABERLERİ');
+      (S.rivalNews || []).forEach(n => ctx.print('  · ' + n));
+      return;
+    }
     if (sub === 'ls') {
       const list = listFiles(r);
       if (!list) { ctx.print('[!] ' + tr('wyrm.needAccess'), 'err'); return; }
@@ -241,5 +272,5 @@
     ctx.print('wyrm scan|hack|steal|backdoor|connect|ally|ls|cat <ip> [dosya]', 'dim');
   };
 
-  window.WYRM_RIVALS = { RIVALS, state, hack, steal, backdoor, escapeHtml };
+  window.WYRM_RIVALS = { RIVALS, state, hack, steal, backdoor, escapeHtml, rivalFight };
 })();
