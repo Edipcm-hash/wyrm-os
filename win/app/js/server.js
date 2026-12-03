@@ -38,7 +38,7 @@
     s.pending += perSec * 5;
     s.total += perSec * 5;
     S.heat = Math.min(100, (S.heat || 0) + 0.15);
-    save();
+    if (typeof saveSoon === 'function') saveSoon(); else save();
   }
   setInterval(tick, 5000);
 

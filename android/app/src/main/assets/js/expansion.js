@@ -36,7 +36,8 @@
       w.exposure = 0;
       S.heat = Math.min(100, (S.heat || 0) + 15);
       toast('Wi-Fi maruz kaldı: risk +15 · ağ değiştir');
-      save(); renderStatus();
+      if (typeof saveSoon === 'function') saveSoon(); else save();
+      renderStatus();
     }
   }, 10000);
 
@@ -62,7 +63,7 @@
     if (Date.now() - lastPassive >= 60000) {
       lastPassive = Date.now();
       const passive = h.desk * 2 + ex().crew.length * 2;
-      if (passive) { S.money += passive; save(); renderStatus(); }
+      if (passive) { S.money += passive; if (typeof saveSoon === 'function') saveSoon(); else save(); renderStatus(); }
     }
   }, 5000);
 
@@ -277,6 +278,15 @@
     else if (['portscope', 'hydra', 'sqlmap'].includes(ctx.a0)) ctx.print(toolUp(ctx.a0) ? '[+] ' + ctx.a0 + ' seviye ' + S.toolLvl[ctx.a0] : '[!] yetersiz', 'ok');
     else ctx.print('upgrade slots | portscope | hydra | sqlmap', 'dim');
   };
+  EXT.perf = ctx => {
+    const nodes = document.querySelectorAll('*').length;
+    const heap = performance.memory ? Math.round(performance.memory.usedJSHeapSize / 1048576 * 10) / 10 : -1;
+    ctx.print('PERF · düğüm: ' + nodes + ' · heap: ' + heap + ' MB · iş: ' + JOBS.length + ' · dil: ' + window.LANG);
+    let f = 0; const t0 = performance.now();
+    const loop = () => { f++; if (performance.now() - t0 < 500) requestAnimationFrame(loop); else ctx.print('  fps ≈ ' + Math.round(f / ((performance.now() - t0) / 1000))); };
+    requestAnimationFrame(loop);
+  };
+
   EXT.police = ctx => {
     const p = S.police;
     ctx.print('POLİS · yakalanma: ' + p.strikes + '/3 · baskın: ' + p.raids);

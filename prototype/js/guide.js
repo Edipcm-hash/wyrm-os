@@ -112,10 +112,15 @@
     return A;
   }
 
+  let lastSig = '';
   function render() {
     if (!document.getElementById('desktop') || document.getElementById('desktop').classList.contains('hidden')) return;
     const p = panel();
     const a = nextAction();
+    const sig = a.text + '|' + a.cmd + '|' + (a.prog ? a.prog.filter(x => x.done).length : 0) + '|' + !!a.mission + '|' + (S.settings && S.settings.manual);
+    if (sig === lastSig && p.dataset.ready === '1') return;
+    lastSig = sig;
+    p.dataset.ready = '1';
     p.dataset.cmd = a.cmd;
     const man = !!(S.settings && S.settings.manual);
     const cmdBtn = p.querySelector('#gdCmd');
@@ -140,7 +145,7 @@
     if (p.classList.contains('min')) p.classList.add('min');
   }
 
-  setInterval(render, 800);
+  setInterval(render, 1500);
 
   /* ---------------- ilk tur ---------------- */
   function tourState() {

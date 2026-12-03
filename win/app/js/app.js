@@ -59,6 +59,14 @@ let S = (function () {
   } catch (e) { return null; }
 })();
 function save() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch (e) {} }
+let __saveT = 0;
+function saveSoon() {
+  const now = Date.now();
+  if (now - __saveT < 800) return;
+  __saveT = now;
+  save();
+}
+window.addEventListener('pagehide', () => { try { if (S && S.nick) save(); } catch (e) {} });
 
 const params = new URLSearchParams(location.search);
 const SHOT = params.get('shot');
@@ -465,6 +473,13 @@ function startJob(type, target) {
 }
 function tickJobs() {
   let changed = false;
+  if (JOBS.length > 80) {
+    const done = JOBS.filter(j => j.status !== 'running');
+    if (done.length > 40) {
+      const drop = done.slice(0, done.length - 40);
+      drop.forEach(d => { const i = JOBS.indexOf(d); if (i >= 0) JOBS.splice(i, 1); });
+    }
+  }
   JOBS.forEach(j => {
     if (j.status !== 'running') return;
     j.elapsed += 0.25;

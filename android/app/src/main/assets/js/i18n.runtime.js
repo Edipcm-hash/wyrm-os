@@ -81,6 +81,9 @@
     .map(k => [k, MAP[k]]);
 
   const SKIP = new Set(['SCRIPT', 'STYLE', 'TEXTAREA', 'INPUT', 'OPTION']);
+  const CACHE = new Map();
+  const DONE = new WeakMap();
+  let writing = false;
   const ATTRS = ['placeholder', 'title', 'aria-label'];
   const MISS = window.__EN_MISSING = new Set();
 
@@ -140,6 +143,15 @@
 
   function trText(s) {
     if (!s) return s;
+    const cached = CACHE.get(s);
+    if (cached !== undefined) return cached;
+    const res = trTextRaw(s);
+    if (CACHE.size < 4000) CACHE.set(s, res);
+    return res;
+  }
+
+  function trTextRaw(s) {
+    if (!s) return s;
     const key = s.trim();
     if (!key) return s;
     if (MAP[key]) return s.replace(key, MAP[key]);
@@ -160,7 +172,7 @@
       const a = FRAG[i][0];
       if (out.indexOf(a) !== -1) out = out.split(a).join(FRAG[i][1]);
     }
-    if (out === s) {
+    if (out === s && key.length <= 180 && /[çğıöşüÇĞİÖŞÜ ]/.test(key)) {
       for (let i = 0; i < CONTENT.length; i++) {
         const a = CONTENT[i][0];
         if (out.indexOf(a) !== -1) { out = out.split(a).join(CONTENT[i][1]); break; }
@@ -176,10 +188,15 @@
     if (node.nodeType === 3) {
       const p = node.parentNode;
       if (!p || SKIP.has(p.tagName)) return;
+      if (p.closest && p.closest('.wall')) return;
       const raw = node.nodeValue;
+      if (DONE.get(node) === raw) return;
       const whole = raw.trim();
       if (whole && MAP[whole]) {
+        writing = true;
         node.nodeValue = raw.replace(whole, MAP[whole]);
+        writing = false;
+        DONE.set(node, node.nodeValue);
         return;
       }
       let nv;
@@ -188,7 +205,12 @@
       } else {
         nv = trText(raw);
       }
-      if (nv !== node.nodeValue) node.nodeValue = nv;
+      if (nv !== node.nodeValue) {
+        writing = true;
+        node.nodeValue = nv;
+        writing = false;
+      }
+      DONE.set(node, node.nodeValue);
       return;
     }
     if (node.nodeType !== 1) return;
@@ -204,6 +226,7 @@
   }
 
   const obs = new MutationObserver(muts => {
+    if (writing) return;
     for (let i = 0; i < muts.length; i++) {
       const m = muts[i];
       if (m.type === 'childList') {
@@ -218,7 +241,6 @@
     try { document.documentElement.lang = 'en'; } catch (e) {}
     walk(document.body);
     obs.observe(document.body, { childList: true, subtree: true, characterData: true });
-    setInterval(() => walk(document.body), 2500);
     try { document.title = trText(document.title); } catch (e) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
