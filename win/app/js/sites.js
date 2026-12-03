@@ -38,7 +38,7 @@ Disallow: /admin/
     title: 'gov.wyrm · belge 1042',
     html: `<div class="site"><div class="url">https://gov.wyrm/doc/1042</div>
       <h2>Vatandaş Kaydı #1042</h2>
-      <pre class="raw">Ad Soyad : A. Yılmaz
+      <pre class="raw">Ad Soyad : A. Yilmaz
 TC       : 98765432109
 Adres    : ... (gizli)
 Telefon  : 05** *** ** 41
