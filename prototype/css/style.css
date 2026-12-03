@@ -677,3 +677,26 @@ pre.raw{background:#040806;border:1px solid #14231b;padding:10px;font-size:11px;
 .bk-row{display:flex;gap:8px;font-size:10px;color:var(--txt-soft);padding:3px 0;border-bottom:1px solid #0d1a14}
 .bk-row em{font-style:normal;color:var(--txt);margin-left:auto}
 .bk-row i{font-style:normal;color:var(--txt-dim);font-size:8.5px;width:62px;text-align:right}
+
+
+/* özel sunucu */
+.srv{display:flex;flex-direction:column;gap:8px;height:100%;overflow:auto}
+.srv-head{display:flex;justify-content:space-between;align-items:baseline;font-size:11px}
+.srv-head b{letter-spacing:.1em;color:var(--amber);font-size:10px}
+.srv-head .ok{color:var(--txt)}
+.srv-head .dim{color:var(--txt-dim)}
+.srv-tabs{display:flex;gap:6px}
+.srv-tabs button{border:1px solid #24402f;color:var(--txt-dim);font-size:9px;padding:5px 10px;letter-spacing:.1em}
+.srv-tabs button.on{color:var(--txt);border-color:var(--txt)}
+.srv-body{flex:1;min-height:0;overflow:auto}
+.srv-note{font-size:9.5px;color:var(--txt-dim);margin:6px 0;line-height:1.5}
+.srv-row{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid #14231b;background:#060b0f;padding:8px;margin-bottom:6px}
+.srv-row b{display:block;font-size:11px;color:var(--txt)}
+.srv-row span{display:block;font-size:9px;color:var(--txt-dim);margin-top:2px}
+.srv-row button{border:1px solid #2f6b4a;color:var(--txt);font-size:9px;padding:5px 10px;flex:none}
+.srv-row.done{opacity:.55}
+.srv-mine{border:1px solid #14231b;background:#060b0f;padding:10px}
+.srv-mrow{display:flex;justify-content:space-between;font-size:11px;color:var(--txt-soft);padding:5px 0;border-bottom:1px solid #0d1a14}
+.srv-mrow b{color:var(--txt)}
+.srv-btns{display:flex;gap:8px;margin-top:10px}
+.srv-btns button{flex:1;border:1px solid #2f6b4a;color:var(--txt);font-size:9.5px;padding:7px;letter-spacing:.1em}
