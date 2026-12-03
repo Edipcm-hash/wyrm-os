@@ -653,3 +653,27 @@ pre.raw{background:#040806;border:1px solid #14231b;padding:10px;font-size:11px;
 .map-card .mh{font-size:9px;color:var(--txt-dim)}
 .map-card .ms{font-size:8.5px;color:#2c5c45;margin-top:3px}
 .map-legend{font-size:9px;color:var(--txt-dim);margin-top:4px}
+
+
+/* banka */
+.bank{display:flex;flex-direction:column;gap:10px;height:100%;overflow:auto}
+.bk-head{display:flex;justify-content:space-between;align-items:baseline;font-size:11px}
+.bk-head b{letter-spacing:.14em;color:var(--amber)}
+.bk-cards{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bk-card{border:1px solid #14231b;background:#060b0f;padding:10px;display:flex;flex-direction:column;gap:4px}
+.bk-card span{font-size:9px;letter-spacing:.14em;color:var(--txt-dim)}
+.bk-card b{font-size:18px;color:var(--txt)}
+.bk-card.vault{border-color:#2f6b4a}
+.bk-form{border:1px solid #14231b;padding:9px;background:#060b0f}
+.bk-form label{display:flex;align-items:center;gap:8px;font-size:10px;color:var(--txt-dim)}
+.bk-form input{flex:1;background:#040806;border:1px solid #14231b;color:var(--txt);padding:6px;font-size:12px}
+.bk-btns{display:flex;gap:8px;margin-top:8px}
+.bk-btns button{flex:1;border:1px solid #2f6b4a;color:var(--txt);font-size:9.5px;padding:7px;letter-spacing:.12em}
+.bk-quick{display:flex;gap:6px;margin-top:6px}
+.bk-quick button{border:1px solid #24402f;color:var(--txt-dim);font-size:8.5px;padding:3px 8px}
+.bk-note{font-size:9.5px;color:var(--amber);line-height:1.5}
+.bk-log{border-top:1px solid #14231b;padding-top:6px}
+.bk-h{font-size:9px;letter-spacing:.16em;color:var(--txt-dim);margin-bottom:4px}
+.bk-row{display:flex;gap:8px;font-size:10px;color:var(--txt-soft);padding:3px 0;border-bottom:1px solid #0d1a14}
+.bk-row em{font-style:normal;color:var(--txt);margin-left:auto}
+.bk-row i{font-style:normal;color:var(--txt-dim);font-size:8.5px;width:62px;text-align:right}
