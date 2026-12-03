@@ -546,6 +546,7 @@ BOLA - sayaç numarası ile yetki kontrolü yok.</pre>
   function renderBrowser4(body) {
     body.innerHTML = '';
     const wrap = el('div', 'bw');
+    const tabBar = el('div', 'bw-tabs');
     const bar = el('div', 'bw-bar');
     const back = el('button', 'bw-nav', '‹');
     const fwd = el('button', 'bw-nav', '›');
@@ -554,22 +555,38 @@ BOLA - sayaç numarası ile yetki kontrolü yok.</pre>
     const go = el('button', 'bw-go', 'Git');
     bar.append(back, fwd, home, addr, go);
     const view = el('div', 'bw-view');
-    wrap.append(bar, view);
+    wrap.append(tabBar, bar, view);
     body.appendChild(wrap);
 
-    const hist = ['start'];
-    let hi = 0;
+    const tabs = [{ hist: ['start'], hi: 0 }];
+    let active = 0;
+    const cur = () => tabs[active];
 
     function keyOf(raw) {
       let u = (raw || '').trim();
       u = u.replace(/^https?:\/\//, '').replace(/\/+$/, '');
       if (!u || u === 'wyrm://start') return 'start';
-      if (u.startsWith('search.wyrm')) return 'search.wyrm';
+      if (u.startsWith('search.wyrm')) return u;
       return u;
     }
     function escHtml(x) {
       return String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
+    function drawTabs() {
+      tabBar.innerHTML = '';
+      tabs.forEach((t, i) => {
+        const b = el('button', 'bw-tab' + (i === active ? ' on' : ''), String(i + 1));
+        b.addEventListener('click', () => { active = i; paint(cur().hist[cur().hi], false); drawTabs(); });
+        tabBar.appendChild(b);
+      });
+      const add = el('button', 'bw-tab add', '+');
+      add.addEventListener('click', () => {
+        tabs.push({ hist: ['start'], hi: 0 }); active = tabs.length - 1;
+        paint('start', false); drawTabs();
+      });
+      tabBar.appendChild(add);
+    }
+
     function paint(key, push) {
       if (key.indexOf('view-source:') === 0) {
         const target = key.slice(12);
@@ -577,11 +594,13 @@ BOLA - sayaç numarası ile yetki kontrolü yok.</pre>
         view.innerHTML = '<div class="site"><div class="url">view-source:' + escHtml(target) + '</div>' +
           '<h2>SOURCE</h2><pre class="raw">' + escHtml(tsite.html) + '</pre></div>';
         addr.value = 'view-source:' + target;
-        if (push !== false) { hist.splice(hi + 1); hist.push(key); hi = hist.length - 1; }
+        const t = cur();
+      if (push !== false) { t.hist.splice(t.hi + 1); t.hist.push(key); t.hi = t.hist.length - 1; }
         wire();
         return;
       }
-      if (push !== false) { hist.splice(hi + 1); hist.push(key); hi = hist.length - 1; }
+      const t = cur();
+      if (push !== false) { t.hist.splice(t.hi + 1); t.hist.push(key); t.hi = t.hist.length - 1; }
       const site = resolveSite(key);
       view.innerHTML = site.html;
       addr.value = key === 'start' ? 'wyrm://start' : 'http://' + key;
@@ -610,6 +629,12 @@ BOLA - sayaç numarası ile yetki kontrolü yok.</pre>
         } else if (err) {
           err.textContent = 'hatalı kullanıcı veya parola';
         }
+      });
+      const sf = view.querySelector('form[data-search]');
+      if (sf) sf.addEventListener('submit', e => {
+        e.preventDefault();
+        const q = (sf.querySelector('input').value || '').trim();
+        if (q) paint('search.wyrm?q=' + encodeURIComponent(q));
       });
       const admin = view.querySelector('[data-admin]');
       if (admin) admin.addEventListener('submit', e => e.preventDefault());
@@ -669,19 +694,40 @@ BOLA - sayaç numarası ile yetki kontrolü yok.</pre>
 
     go.addEventListener('click', () => paint(keyOf(addr.value)));
     addr.addEventListener('keydown', e => { if (e.key === 'Enter') paint(keyOf(addr.value)); });
-    back.addEventListener('click', () => { if (hi > 0) { hi--; paint(hist[hi], false); } });
-    fwd.addEventListener('click', () => { if (hi < hist.length - 1) { hi++; paint(hist[hi], false); } });
+    back.addEventListener('click', () => { const t = cur(); if (t.hi > 0) { t.hi--; paint(t.hist[t.hi], false); } });
+    fwd.addEventListener('click', () => { const t = cur(); if (t.hi < t.hist.length - 1) { t.hi++; paint(t.hist[t.hi], false); } });
     home.addEventListener('click', () => paint('start'));
+    drawTabs();
     paint('start', false);
   }
 
   /* siteleri kaydet + tarayıcıyı değiştir */
+  SITE['start'] = {
+    title: 'WYRM Start',
+    html: '<div class="site"><div class="url">wyrm://start</div><div class="site-home"><h2>WYRM Start</h2>' +
+      '<p class="muted">çevrimdışı intranet · simüle ağ</p>' +
+      '<form class="bw-form" data-search="1"><label>ara<input placeholder="gov, banka, otel…" autocomplete="off" /></label>' +
+      '<button class="bw-btn" type="submit">ARA</button></form>' +
+      '<p><a data-go="coretek.local">coretek.local — Coretek Lojistik</a></p>' +
+      '<p><a data-go="10.20.4.11">10.20.4.11 — yönetim arayüzü</a></p>' +
+      '<p><a data-go="news.wyrm">news.wyrm — haber</a></p></div></div>'
+  };
   Object.assign(SITES, SITE);
 
   /* büyük/küçük harf duyarsız çözümleme (TR8843 gibi yollar için) */
   const _rsCase = resolveSite;
   resolveSite = function (raw) {
     const k = String(raw || '').trim().toLowerCase().replace(/^https?:\/\//, '').replace(/\/+$/, '');
+    if (k.indexOf('search.wyrm') === 0) {
+      const q = (raw.split('q=')[1] || '').replace(/\+/g, ' ').trim().toLowerCase();
+      const hits = Object.keys(SITES).filter(x => x !== 'start' && x.indexOf(q) !== -1).slice(0, 10);
+      return {
+        title: 'search · ' + q,
+        html: '<div class="site"><div class="url">search.wyrm?q=' + q + '</div><h2>Arama: ' + q + '</h2>' +
+          (hits.length ? hits.map(x => '<p><a data-go="' + x + '">' + x + '</a></p>').join('') : '<p>sonuç yok</p>') +
+          '<p class="muted"><a data-go="start">başlangıç</a></p></div>'
+      };
+    }
     const hit = Object.keys(SITE).find(x => x.toLowerCase() === k);
     if (hit) return SITE[hit];
     return _rsCase(raw);

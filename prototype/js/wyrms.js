@@ -23,7 +23,7 @@
   function ws() {
     if (!S.wyrms) S.wyrms = {};
     RIVALS.forEach(r => {
-      if (!S.wyrms[r.id]) S.wyrms[r.id] = { scanned: false, hacked: false, backdoor: false, stolen: [], relation: 0, hits: 0 };
+      if (!S.wyrms[r.id]) S.wyrms[r.id] = { scanned: false, hacked: false, backdoor: false, stolen: [], relation: 0, hits: 0, ally: false };
     });
     return S.wyrms;
   }
@@ -73,6 +73,15 @@
     return f.name + ' + ₿' + cash;
   }
 
+  function ally(r) {
+    const st = state(r.id);
+    if (!st.hacked) return tr('wyrm.needAccess');
+    if (st.ally) return tr('wyrm.already');
+    st.ally = true; st.relation = 1;
+    S.rep += 60; save(); renderStatus();
+    return tr('wyrm.allyOk');
+  }
+
   function backdoor(r) {
     const st = state(r.id);
     if (!st.hacked) return tr('wyrm.needAccess');
@@ -86,7 +95,7 @@
     const st = ws();
     RIVALS.forEach(r => {
       const s = st[r.id];
-      if (s.hacked && !s.backdoor && s.relation < 0 && Math.random() < 0.25) {
+      if (s.hacked && !s.backdoor && !s.ally && s.relation < 0 && Math.random() < 0.25) {
         const loss = Math.max(1, Math.floor((S.money || 0) * 0.05));
         S.money -= loss;
         S.heat = Math.min(100, (S.heat || 0) + 10);
@@ -115,6 +124,7 @@
         '<button data-a="hack"' + (s.hacked ? ' disabled' : '') + '>HACK</button>' +
         '<button data-a="steal"' + ((s.hacked || s.backdoor) ? '' : ' disabled') + '>STEAL</button>' +
         '<button data-a="backdoor"' + (s.hacked && !s.backdoor ? '' : ' disabled') + '>BACKDOOR</button>' +
+        '<button data-a="ally"' + (s.hacked && !s.ally ? '' : ' disabled') + '>ALLY</button>' +
         '</div>';
       wrap.appendChild(card);
       card.querySelectorAll('[data-a]').forEach(b => b.addEventListener('click', () => {
@@ -123,6 +133,7 @@
         if (a === 'hack') { const res = hack(r); toast(res.msg); renderWyrms(body); }
         if (a === 'steal') { const res = steal(r); toast(res); renderWyrms(body); }
         if (a === 'backdoor') { toast(backdoor(r)); renderWyrms(body); }
+        if (a === 'ally') { toast(ally(r)); renderWyrms(body); }
       }));
     });
     body.appendChild(wrap);
@@ -170,12 +181,23 @@
       ctx.print('[+] ' + out, 'ok');
       return;
     }
+    if (sub === 'connect') {
+      if (!s.hacked && !s.backdoor) { ctx.print('[!] ' + tr('wyrm.needAccess'), 'err'); return; }
+      ctx.print('WYRM@' + r.ip + ' · ' + r.host);
+      ctx.print('  cüzdan: ₿' + r.wallet + ' · savunma: ' + r.sec + ' · ittifak: ' + (s.ally ? 'var' : 'yok'));
+      ctx.print('  dosyalar: ' + r.files.map(f => f.name + (s.stolen.includes(f.id) ? ' (alındı)' : '')).join(', '));
+      return;
+    }
+    if (sub === 'ally') {
+      ctx.print('[+] ' + ally(r), 'ok');
+      return;
+    }
     if (sub === 'backdoor') {
       const out = backdoor(r);
       ctx.print('[+] ' + out, 'ok');
       return;
     }
-    ctx.print('wyrm scan|hack|steal|backdoor <ip>', 'dim');
+    ctx.print('wyrm scan|hack|steal|backdoor|connect|ally <ip>', 'dim');
   };
 
   window.WYRM_RIVALS = { RIVALS, state, hack, steal, backdoor, escapeHtml };
