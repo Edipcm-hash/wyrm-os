@@ -184,7 +184,7 @@ function showAuth() {
   $('#pass2wrap').classList.toggle('hidden', isLogin);
   $('#nick').value = isLogin ? S.nick : '';
   $('#nick').disabled = isLogin;
-  $('#authdragon').innerHTML = dragonArt(64, 18, 2);
+  // auth dragon: marka sigili brand.js tarafindan yerlestirilir
   setTimeout(() => (isLogin ? $('#pass') : $('#nick')).focus(), 120);
 }
 function doAuth() {
