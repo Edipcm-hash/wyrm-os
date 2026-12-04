@@ -12,7 +12,17 @@ WYRM OS, kurgusal bir işletim sistemi deneyimidir: gerçek bir makine gibi aç�
 
 📖 **[Nasıl oynanır? — detaylı kılavuz](docs/NASIL-OYNANIR.md)**
 
-## 3.0 — Yaşayan Ağ
+## 4.0 — Kırmızı Şehir
+
+- **Canlı şehir**: 6 bölge, 40 şirket, 120 NPC; günlük yama/hisse/kesinti.
+- **NPC 2.0**: 10 rakip WYRM, hafıza, ilişki, fraksiyon, 6 yay.
+- **Üs 2.0**: 6×4 ızgara, enerji, oda kurma, baskın.
+- **Ekonomi 3.0**: borsa, müzayede, 5 aşamalı soygun.
+- **Karanlık Ağ**: VPN, onion, forum, pazar.
+- **Script + 0-day**: WYRM Script motoru, mod yükleyici.
+- **43 görev, 5 final**, sezon + NG+ hayaleti, Save v5.
+
+## 3.0 — Yaşayan Ağ (temel)
 
 - **Rakip WYRM'ler**: 3 NPC düğümü; hackle, dosya çal, backdoor bırak, ittifak kur; uzak masaüstünde gez; rakipler birbirini düşürür.
 - **Tarayıcı 3.0**: sekmeler, arama motoru, `view-source:`, CAPTCHA'lı girişler.
@@ -50,10 +60,10 @@ Sürümler ve paketler: **Releases** sayfası.
 
 | Platform | Dosya |
 |---|---|
-| Android | `WYRM-OS-3.0.1.apk` (imzalı) |
-| Android (Play) | `WYRM-OS-3.0.1.aab` |
-| Windows | `WYRM OS Setup 3.0.1.exe` |
-| Windows (kurulumsuz) | `WYRM-OS-3.0.1-win64.zip` |
+| Android | `WYRM-OS-4.0.0.apk` (imzalı) |
+| Android (Play) | `WYRM-OS-4.0.0.aab` |
+| Windows | `WYRM OS Setup 4.0.0.exe` |
+| Windows (kurulumsuz) | `WYRM-OS-4.0.0-win64.zip` |
 
 Android: bilinmeyen kaynak izni → kur → aç. Windows: Setup'ı çalıştır ("bilinmeyen yayıncı" uyarısı imzasızlıktan).
 

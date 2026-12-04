@@ -12,7 +12,17 @@ WYRM OS is a fictional operating-system experience: it boots like a real machine
 
 📖 **[How to play — detailed guide](docs/HOW-TO-PLAY.md)**
 
-## 3.0 — Living Network
+## 4.0 — Red City
+
+- **Living city**: 6 districts, 40 companies, 120 NPCs; daily patches/stocks/outages.
+- **NPC 2.0**: 10 rival WYRMs, memory, relations, factions, 6 arcs.
+- **Base 2.0**: 6×4 grid, power, rooms, raids.
+- **Economy 3.0**: stocks, auction, 5-stage heist.
+- **Dark web**: VPN, onion, forum, market.
+- **Script + 0-day**: WYRM Script engine, mod loader.
+- **43 missions, 5 endings**, seasons + NG+ ghost, Save v5.
+
+## 3.0 — Living Network (base)
 
 - **Rival WYRMs**: 3 NPC nodes; hack, steal files, plant backdoors, form alliances; browse their remote desktop; rivals fight each other.
 - **Browser 3.0**: tabs, search engine, `view-source:`, CAPTCHA-protected logins.
@@ -50,10 +60,10 @@ Packages are on the **Releases** page.
 
 | Platform | File |
 |---|---|
-| Android | `WYRM-OS-3.0.1.apk` (signed) |
-| Android (Play) | `WYRM-OS-3.0.1.aab` |
-| Windows | `WYRM OS Setup 3.0.1.exe` |
-| Windows (portable) | `WYRM-OS-3.0.1-win64.zip` |
+| Android | `WYRM-OS-4.0.0.apk` (signed) |
+| Android (Play) | `WYRM-OS-4.0.0.aab` |
+| Windows | `WYRM OS Setup 4.0.0.exe` |
+| Windows (portable) | `WYRM-OS-4.0.0-win64.zip` |
 
 Android: allow unknown sources → install → open. Windows: run the Setup ("unknown publisher" warning is expected because it is unsigned).
 

@@ -63,6 +63,11 @@
       S.money = Math.round((S.money || 0) * 0.85);
       if (S.economy) S.economy.durability = Math.max(0, (S.economy.durability || 100) - 25);
       S.rep = Math.max(0, (S.rep || 0) - 200);
+      if (S.player && S.player.deadman) {
+        S.rep = Math.max(0, (S.rep || 0) - 300);
+        S.heat = Math.min(100, (S.heat || 0) + 30);
+        setTimeout(() => toast('◈ ÖLÜ ADAM ANAHTARI: kanıtlar yayınlandı · rep −300'), 1800);
+      }
       setTimeout(() => toast('◈ POLİS BASKINI · para −%15 · donanım −25 · rep −200'), 1400);
     }
     t.active = false; t.until = 0; t.left = 0;

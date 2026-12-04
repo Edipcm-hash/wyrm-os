@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-3.0.1-7cffb2?style=flat-square" alt="version">
+  <img src="https://img.shields.io/badge/version-4.0.0-7cffb2?style=flat-square" alt="version">
   <img src="https://img.shields.io/badge/platform-Android%20%7C%20Windows-7cffb2?style=flat-square" alt="platform">
   <img src="https://img.shields.io/badge/offline-no%20permissions-7cffb2?style=flat-square" alt="offline">
   <img src="https://img.shields.io/badge/license-MIT-7cffb2?style=flat-square" alt="license">
@@ -29,33 +29,36 @@ WYRM OS is a fictional operating system experience: it boots like a real machine
 
 ---
 
-## 3.0 — Yaşayan Ağ / Living Network
+## 4.0 — Kırmızı Şehir / Red City
 
 | | |
 |---|---|
-| **Rakip WYRM'ler** | 3 NPC düğümü; hackle, dosya çal, backdoor bırak, ittifak kur; uzak masaüstünde gezin; rakipler birbirini düşürür |
-| **Tarayıcı 3.0** | Sekmeler, arama motoru, `view-source:`, CAPTCHA'lı girişler |
-| **Manuel mod** | Yapıştırma engeli, ipucu modu, komut ustalığı, not defteri |
-| **İmparatorluk** | Wi-Fi exposure, kargo, phishing, hideout + freelancer, rütbe/lisans |
-| **Ekonomi** | Banka kasası, günlük gider, donanım aşınması, WRC madenciliği |
-| **Hikâye** | 23 görev, 3 perde, 3 final, 24 kurum, 12 dal/33 düğüm, 24 sınav |
+| **Canlı Şehir** | 6 bölge, 40 şirket, 120 NPC; günlük yama/hisse/kesinti olayları |
+| **NPC 2.0** | 10 rakip WYRM, hafıza, ilişki, fraksiyon, 6 NPC yayı |
+| **Üs 2.0** | 6×4 ızgara, enerji/soğutma, oda yükseltme, baskın testi |
+| **Ekonomi 3.0** | Borsa, müzayede, 5 aşamalı soygun, fraksiyon bonusları |
+| **Karanlık Ağ** | VPN, onion siteleri, forum, escrow pazarı |
+| **Script + 0-day** | WYRM Script motoru, editör, 6 aşamalı 0-day, mod yükleyici |
+| **Anlatı** | 43 görev, 5 final (publish/deal/clean/faction/savior) |
+| **Sezon** | Dünya tohumu, mutator, NG+ hayaleti, yerel skor tablosu |
+| **Save v5** | v4/v3/v2/v1 otomatik göç |
 
 ## Ekran görüntüleri / Screenshots
 
 | | |
 |---|---|
-| ![Masaüstü](docs/screenshots/desktop.png) | ![İmparatorluk](docs/screenshots/empire.png) |
-| ![Rakip WYRM'ler](docs/screenshots/wyrms.png) | ![Tarayıcı sekmeleri](docs/screenshots/browser.png) |
-| ![CAPTCHA](docs/screenshots/captcha.png) | ![Özel sunucu](docs/screenshots/server.png) |
+| ![Masaüstü](docs/screenshots/desktop.png) | ![Kırmızı Şehir](docs/screenshots/v4-city.png) |
+| ![Karanlık Ağ](docs/screenshots/v4-dark.png) | ![WYRM Script](docs/screenshots/v4-script.png) |
+| ![Üs 2.0](docs/screenshots/v4-base.png) | ![Rakip WYRM'ler](docs/screenshots/wyrms.png) |
 
 ## İndir / Download
 
 | Platform | Dosya | Boyut |
 |---|---|---|
-| Android | [`WYRM-OS-3.0.1.apk`](https://github.com/Edipcm-hash/wyrm-os/releases/latest) | 198.6 KB |
-| Android (Play) | `WYRM-OS-3.0.1.aab` | ~200 KB |
-| Windows | `WYRM OS Setup 3.0.1.exe` | 71.1 MB |
-| Windows (kurulumsuz) | `WYRM-OS-3.0.1-win64.zip` | 113.2 MB |
+| Android | [`WYRM-OS-4.0.0.apk`](https://github.com/Edipcm-hash/wyrm-os/releases/latest) | 218.4 KB |
+| Android (Play) | `WYRM-OS-4.0.0.aab` | ~220 KB |
+| Windows | `WYRM OS Setup 4.0.0.exe` | 71.1 MB |
+| Windows (kurulumsuz) | `WYRM-OS-4.0.0-win64.zip` | 113.2 MB |
 
 **Android:** APK'yı kur → bilinmeyen kaynak izni → aç (yatay). İlk iş: Terminal → `update`.
 **Windows:** Setup'ı çalıştır → SmartScreen "Yine de çalıştır" (imzasız) veya ZIP'i çıkar → `WYRM OS.exe`.
@@ -77,7 +80,7 @@ cd win && pnpm install && pnpm exec electron-builder --win --x64
 
 ## Test
 
-`alpha_bot` 11/11 görev · `fuzz_bot` 0 ihlal · `test_30`, `test_alpha2/4/5`, `test_beta1` · Android 36 cihaz testi · Windows `--smoke`.
+`alpha_bot` 11/11 · `fuzz_bot` 0 ihlal · `test_v4`, `test_v4b`, `test_v4c`, `test_30`, `test_alpha2/4/5`, `test_beta1` · Android 36 cihaz testi · Windows `--smoke`.
 
 ## Yasal / Legal
 

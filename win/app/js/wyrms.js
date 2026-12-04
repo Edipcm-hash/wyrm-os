@@ -42,6 +42,7 @@
     const chance = 0.55 + skill - r.sec * 0.08;
     if (Math.random() < chance) {
       st.hacked = true; st.hits++;
+      try { if (window.WYRM_V4 && WYRM_V4.memory) WYRM_V4.memory(r.id, 'hack'); } catch (e) {}
       S.rep += 80;
       save(); renderStatus();
       if (window.Sfx) Sfx.ok();
@@ -60,6 +61,7 @@
     const f = r.files.find(x => x.id === fileId) || r.files[0];
     if (st.stolen.includes(f.id)) return tr('wyrm.stolen');
     st.stolen.push(f.id);
+    try { if (window.WYRM_V4 && WYRM_V4.memory) WYRM_V4.memory(r.id, 'steal ' + f.name); } catch (e) {}
     const home = FSROOT.children.home.children.operator;
     if (!home.children.tools) home.children.tools = { type: 'dir', children: {} };
     home.children.tools.children[f.name] = fsLeaf('stolen from ' + r.name + ' · ' + f.desc);
@@ -92,6 +94,7 @@
     if (!st.hacked) return tr('wyrm.needAccess');
     if (st.ally) return tr('wyrm.already');
     st.ally = true; st.relation = 1;
+    try { if (window.WYRM_V4 && WYRM_V4.memory) WYRM_V4.memory(r.id, 'ally'); } catch (e) {}
     S.rep += 60; save(); renderStatus();
     return tr('wyrm.allyOk');
   }
@@ -249,6 +252,12 @@
       if (ctx && ctx.print) ctx.print('[+] masaüstü açıldı: ' + r.host, 'ok');
       return;
     }
+    if (sub === 'memory') {
+      const mem = (S.npc2 && S.npc2.memory && S.npc2.memory[r.id]) || [];
+      ctx.print('HAFIZA · ' + r.name + ' · ilişki ' + ((S.npc2 && S.npc2.relations && S.npc2.relations[r.id]) || 0));
+      mem.forEach(m => ctx.print('  · ' + m));
+      return;
+    }
     if (sub === 'news') {
       ctx.print('WYRM HABERLERİ');
       (S.rivalNews || []).forEach(n => ctx.print('  · ' + n));
@@ -284,6 +293,12 @@
     if (sub === 'desktop') {
       viewId = r.id; save(); openApp('wyrms');
       if (ctx && ctx.print) ctx.print('[+] masaüstü açıldı: ' + r.host, 'ok');
+      return;
+    }
+    if (sub === 'memory') {
+      const mem = (S.npc2 && S.npc2.memory && S.npc2.memory[r.id]) || [];
+      ctx.print('HAFIZA · ' + r.name + ' · ilişki ' + ((S.npc2 && S.npc2.relations && S.npc2.relations[r.id]) || 0));
+      mem.forEach(m => ctx.print('  · ' + m));
       return;
     }
     if (sub === 'news') {
