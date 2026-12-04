@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/screenshots/brand.png" width="130" alt="WYRM sigil"></p>
+
 # WYRM OS
 
 [🇬🇧 English](README.en.md) · **🇹🇷 Türkçe**
@@ -6,9 +8,20 @@
 
 WYRM OS, kurgusal bir işletim sistemi deneyimidir: gerçek bir makine gibi açılır, sizi terminali olan bir masaüstüne bırakır ve hayali şirketlere/devlet sistemlerine karşı iş almanızı sağlar. Tamamen çevrimdışıdır; internet izni istemez, hiçbir veri toplamaz.
 
-![WYRM OS masaüstü](docs/screenshots/desktop.png)
+![WYRM OS açılış](docs/screenshots/auth.png)
 
 📖 **[Nasıl oynanır? — detaylı kılavuz](docs/NASIL-OYNANIR.md)**
+
+## 3.0 — Yaşayan Ağ
+
+- **Rakip WYRM'ler**: 3 NPC düğümü; hackle, dosya çal, backdoor bırak, ittifak kur; uzak masaüstünde gez; rakipler birbirini düşürür.
+- **Tarayıcı 3.0**: sekmeler, arama motoru, `view-source:`, CAPTCHA'lı girişler.
+- **Manuel mod**: yapıştırma engeli, ipucu modu, komut ustalığı, not defteri.
+- **İmparatorluk**: Wi-Fi exposure, kargo, phishing, hideout + freelancer, rütbe/lisans.
+- **Ekonomi**: banka kasası, günlük gider, donanım aşınması, WRC madenciliği.
+- **Özel sunucu**: gizli dosya deposu, coin madenciliği.
+- **Sözleşme modifier'ları**: sessiz / hızlı / yıkıcı.
+- **Hideout asenkron baskınları** ve savunma modu entegrasyonu.
 
 ## Özellikler
 
@@ -18,15 +31,18 @@ WYRM OS, kurgusal bir işletim sistemi deneyimidir: gerçek bir makine gibi aç�
 - **İz sürme**: risk %100 → 30 sn geri sayım; yakalanma cezası
 - **Savunma modu**: kendi PC'nize saldırı, `scan → patch` mavi takım akışı
 - **IRC**: 5 NPC, güven, ittifaklar, ittifak görevleri, ortak görev
-- **Rakip AI** `razor`, **ekonomi** (günlük gider, donanım dayanıklılığı), **prestij**
+- **Rakip AI** `razor`, **prestij**, **banka**, **özel sunucu**
 - **Rehber**: canlı "Sıradaki Adım" kartı, ilk tur, başarımlar
-- **Ses/titreşim**, TR/EN, yatay mod, erişilebilirlik (klavye, reduced-motion)
-- Android APK ~141 KB, izin yok; Windows Setup/ZIP
+- **Ses/titreşim**, TR/EN, yatay mod, erişilebilirlik
+- Android APK ~199 KB, izin yok; Windows Setup/ZIP
+
+## Ekran görüntüleri
 
 | | |
 |---|---|
-| ![Yetenek ağacı](docs/screenshots/skills.png) | ![e-Devlet](docs/screenshots/gov-portal.png) |
-| ![İz sürme](docs/screenshots/trace.png) | ![IRC](docs/screenshots/irc.png) |
+| ![Masaüstü](docs/screenshots/desktop.png) | ![İmparatorluk](docs/screenshots/empire.png) |
+| ![Rakip WYRM'ler](docs/screenshots/wyrms.png) | ![Tarayıcı](docs/screenshots/browser.png) |
+| ![CAPTCHA](docs/screenshots/captcha.png) | ![Sunucu](docs/screenshots/server.png) |
 
 ## İndir
 
@@ -34,9 +50,10 @@ Sürümler ve paketler: **Releases** sayfası.
 
 | Platform | Dosya |
 |---|---|
-| Android | `WYRM-OS-1.0.0-stable.apk` (imzalı) |
-| Windows | `WYRM OS Setup 1.0.0.exe` |
-| Windows (kurulumsuz) | `WYRM-OS-1.0.0-stable-win64.zip` |
+| Android | `WYRM-OS-3.0.1.apk` (imzalı) |
+| Android (Play) | `WYRM-OS-3.0.1.aab` |
+| Windows | `WYRM OS Setup 3.0.1.exe` |
+| Windows (kurulumsuz) | `WYRM-OS-3.0.1-win64.zip` |
 
 Android: bilinmeyen kaynak izni → kur → aç. Windows: Setup'ı çalıştır ("bilinmeyen yayıncı" uyarısı imzasızlıktan).
 
@@ -45,32 +62,21 @@ Android: bilinmeyen kaynak izni → kur → aç. Windows: Setup'ı çalıştır 
 ## Kaynaktan derleme
 
 ```
-prototype/          oyunun tamamı (HTML/CSS/JS, bağımlılık yok)
-android/            Android kabuk (WebView, Gradle + AGP)
-win/                Windows kabuk (Electron 33)
-tools/              Playwright testleri ve ekran görüntüsü araçları
-docs/               tasarım/sürüm belgeleri
+prototype/   oyunun tamamı (HTML/CSS/JS, bağımlılık yok)
+android/     Android kabuk (WebView, Gradle + AGP)
+win/         Windows kabuk (Electron 33)
+tools/       Playwright testleri
+docs/        tasarım, sürüm ve oynanış belgeleri
 ```
 
-**Android**
-
 ```bash
-cd android
-# local.properties: sdk.dir=...  (WYRM_STORE_PASS / WYRM_KEY_PASS opsiyonel)
-gradle assembleRelease
-```
-
-**Windows**
-
-```bash
-cd win
-pnpm install
-pnpm exec electron-builder --win --x64
+cd android && gradle assembleRelease
+cd win && pnpm install && pnpm exec electron-builder --win --x64
 ```
 
 ## Test
 
-`tools/` altındaki Playwright botları: `alpha_bot` (11 görev uçtan uca), `fuzz_bot` (70 rastgele komut), `test_v17…test_v20` (kayıt göçü, savunma, Perde II/III, finaller).
+`alpha_bot` 11/11 · `fuzz_bot` 0 ihlal · `test_30`, `test_alpha2/4/5`, `test_beta1` · Android 36 cihaz testi · Windows `--smoke`.
 
 ## Yasal / etik
 
@@ -78,6 +84,6 @@ Bu proje **tamamen kurgusaldır**. Gerçek sistemlere bağlanmaz, gerçek saldı
 
 ## Lisans
 
-Kod: MIT (bkz. [LICENSE](LICENSE)). Oyun içeriği, marka ve metinler: tüm hakları saklıdır; ticari dağıtım için izin gerekir.
+Kod: MIT ([LICENSE](LICENSE)). Oyun içeriği, marka ve metinler: tüm hakları saklıdır.
 
 Gizlilik: [PRIVACY.md](PRIVACY.md) · [English](PRIVACY.en.md)

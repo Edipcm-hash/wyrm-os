@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/screenshots/brand.png" width="130" alt="WYRM sigil"></p>
+
 # WYRM OS
 
 [🇹🇷 Türkçe](README.tr.md) · **🇬🇧 English**
@@ -6,34 +8,41 @@
 
 WYRM OS is a fictional operating-system experience: it boots like a real machine, drops you on a desktop with a terminal, and hands you contracts against imaginary companies and government systems. It is fully offline — no internet permission, no data collection.
 
-![WYRM OS desktop](docs/screenshots/desktop.png)
+![WYRM OS boot](docs/screenshots/auth.png)
 
 📖 **[How to play — detailed guide](docs/HOW-TO-PLAY.md)**
 
+## 3.0 — Living Network
+
+- **Rival WYRMs**: 3 NPC nodes; hack, steal files, plant backdoors, form alliances; browse their remote desktop; rivals fight each other.
+- **Browser 3.0**: tabs, search engine, `view-source:`, CAPTCHA-protected logins.
+- **Manual mode**: paste blocked, hint-only guide, command mastery, notebook.
+- **Empire**: Wi-Fi exposure, cargo deliveries, phishing builder, hideout + freelancers, ranks/licenses.
+- **Economy**: bank vault, daily bills, hardware wear, WRC mining.
+- **Private server**: secret file storage, coin mining.
+- **Contract modifiers**: silent / fast / destructive.
+- **Asynchronous hideout raids** with defense-mode integration.
+
 ## Features
 
-- **23 missions, 3 acts, 3 endings** — the first ending you complete shapes the story
+- **23 missions, 3 acts, 3 endings** — the first ending you finish shapes the story
 - **24 institution sites**: e-Government, bank, hospital, city hall, tax office, notary, insurance, logistics, telecom, utility… (IDOR, BOLA, SQLi, `.env`, `.git`, upload)
 - **12 branches / 33 nodes** skill tree with attack + defense notes, **24 quizzes**
 - **Trace system**: risk 100% → 30-second countdown; capture penalty
 - **Defense mode**: your own PC gets attacked; `scan → patch` blue-team flow
 - **IRC**: 5 NPCs, trust, alliances, alliance jobs, joint jobs
-- **Rival AI** `razor`, **economy** (daily bills, hardware wear), **prestige**
+- **Rival AI** `razor`, **prestige**, **bank**, **private server**
 - **Guide**: live "Next Step" card, first-run tour, achievements
-- **Sound/haptics**, TR/EN, landscape, accessibility (keyboard, reduced motion)
-- Android APK ~141 KB, zero permissions; Windows Setup/ZIP
+- **Sound/haptics**, TR/EN, landscape, accessibility
+- Android APK ~199 KB, zero permissions; Windows Setup/ZIP
+
+## Screenshots
 
 | | |
 |---|---|
-| ![Skill tree](docs/screenshots/skills.png) | ![e-Government](docs/screenshots/gov-portal.png) |
-| ![Trace](docs/screenshots/trace.png) | ![IRC](docs/screenshots/irc.png) |
-
-### English screenshots
-
-| | |
-|---|---|
-| ![English desktop](docs/screenshots/en-desktop.png) | ![English mission board](docs/screenshots/en-mail.png) |
-| ![English skill tree](docs/screenshots/en-skills.png) | ![English e-Government](docs/screenshots/en-gov.png) |
+| ![Desktop](docs/screenshots/desktop.png) | ![Empire](docs/screenshots/empire.png) |
+| ![Rival WYRMs](docs/screenshots/wyrms.png) | ![Browser](docs/screenshots/browser.png) |
+| ![CAPTCHA](docs/screenshots/captcha.png) | ![Server](docs/screenshots/server.png) |
 
 ## Download
 
@@ -41,9 +50,10 @@ Packages are on the **Releases** page.
 
 | Platform | File |
 |---|---|
-| Android | `WYRM-OS-1.0.0-stable.apk` (signed) |
-| Windows | `WYRM OS Setup 1.0.0.exe` |
-| Windows (portable) | `WYRM-OS-1.0.0-stable-win64.zip` |
+| Android | `WYRM-OS-3.0.1.apk` (signed) |
+| Android (Play) | `WYRM-OS-3.0.1.aab` |
+| Windows | `WYRM OS Setup 3.0.1.exe` |
+| Windows (portable) | `WYRM-OS-3.0.1-win64.zip` |
 
 Android: allow unknown sources → install → open. Windows: run the Setup ("unknown publisher" warning is expected because it is unsigned).
 
@@ -52,39 +62,28 @@ First step: Terminal → `update`.
 ## Build from source
 
 ```
-prototype/          the entire game (HTML/CSS/JS, no dependencies)
-android/            Android shell (WebView, Gradle + AGP)
-win/                Windows shell (Electron 33)
-tools/              Playwright tests and screenshot tools
-docs/               design and release documents
+prototype/   the entire game (HTML/CSS/JS, no dependencies)
+android/     Android shell (WebView, Gradle + AGP)
+win/         Windows shell (Electron 33)
+tools/       Playwright tests
+docs/        design, release and how-to-play documents
 ```
 
-**Android**
-
 ```bash
-cd android
-# local.properties: sdk.dir=...  (WYRM_STORE_PASS / WYRM_KEY_PASS optional)
-gradle assembleRelease
-```
-
-**Windows**
-
-```bash
-cd win
-pnpm install
-pnpm exec electron-builder --win --x64
+cd android && gradle assembleRelease
+cd win && pnpm install && pnpm exec electron-builder --win --x64
 ```
 
 ## Tests
 
-Playwright bots under `tools/`: `alpha_bot` (full 11-mission run), `fuzz_bot` (70 random commands), `test_v17…test_v20` (save migration, defense, Act II/III, endings).
+`alpha_bot` 11/11 · `fuzz_bot` 0 invariants · `test_30`, `test_alpha2/4/5`, `test_beta1` · Android 36 device test · Windows `--smoke`.
 
 ## Legal / ethics
 
-This project is **entirely fictional**. It never connects to real systems, never runs real attack tooling and makes no network requests. The goal is to teach hacking culture and defense thinking in a fun way. Unauthorized access to real systems is a crime.
+This project is **entirely fictional**. It never connects to real systems, never runs real attack tooling and makes no network requests. The goal is to teach hacking culture and defense thinking in a fun way.
 
 ## License
 
-Code: MIT (see [LICENSE](LICENSE)). Game content, brand and text: all rights reserved; commercial distribution requires permission.
+Code: MIT ([LICENSE](LICENSE)). Game content, brand and text: all rights reserved.
 
 Privacy: [PRIVACY.en.md](PRIVACY.en.md) · [Türkçe](PRIVACY.md)
