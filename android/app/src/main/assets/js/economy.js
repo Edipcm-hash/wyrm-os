@@ -3,7 +3,12 @@
 
 (function () {
   const RENT = 120, ISP = 60, POWER = 40;
-  const TOTAL = RENT + ISP + POWER;
+  function total() {
+    const h = S.hideout || {};
+    const upg = (h.rack || 0) + (h.cooling || 0) + (h.security || 0) + (h.desk || 0);
+    const crew = (S.crew || []).length;
+    return RENT + ISP + POWER + upg * 40 + crew * 60;
+  }
 
   function eco() {
     if (!S.economy) S.economy = { day: 0, durability: 100, paidDays: 0, missed: 0 };
@@ -18,9 +23,9 @@
     e.day = t;
     if (!S.sys || !S.sys.updated) return 0;
     if (!force && typeof SHOT !== 'undefined' && SHOT) return 0;
-    if ((S.money || 0) >= TOTAL) {
-      S.money -= TOTAL; e.paidDays++;
-      if (!silent) { toast('günlük gider: ₿' + TOTAL + ' (kira+ISP+elektrik)'); }
+    if ((S.money || 0) >= total()) {
+      S.money -= total(); e.paidDays++;
+      if (!silent) { toast('günlük gider: ₿' + total() + ' (kira+ISP+elektrik+bakım)'); }
     } else {
       S.money = 0;
       S.rep = Math.max(0, (S.rep || 0) - 100);
@@ -28,7 +33,7 @@
       if (!silent) { toast('kira ödenemedi · saygınlık -100 · donanım yıprandı'); }
     }
     save(); renderStatus();
-    return TOTAL;
+    return total();
   }
 
   function wear(n) {
@@ -52,18 +57,18 @@
   EXT.economy = ctx => {
     const e = eco();
     const sub = ctx.a0 || 'status';
-    if (sub === 'charge') { charge(false, true); ctx.print('[+] günlük gider işlendi: ₿' + TOTAL, 'ok'); return; }
+    if (sub === 'charge') { charge(false, true); ctx.print('[+] günlük gider işlendi: ₿' + total(), 'ok'); return; }
     if (sub === 'pay') {
-      if ((S.money || 0) < TOTAL) { ctx.print('[!] yetersiz bakiye', 'err'); return; }
-      S.money -= TOTAL; e.paidDays++; save(); renderStatus();
-      ctx.print('[+] günlük gider ödendi: ₿' + TOTAL, 'ok');
+      if ((S.money || 0) < total()) { ctx.print('[!] yetersiz bakiye', 'err'); return; }
+      S.money -= total(); e.paidDays++; save(); renderStatus();
+      ctx.print('[+] günlük gider ödendi: ₿' + total(), 'ok');
       return;
     }
     ctx.print('EKONOMİ');
     ctx.print('  kira      : ₿' + RENT);
     ctx.print('  ISP       : ₿' + ISP);
     ctx.print('  elektrik  : ₿' + POWER);
-    ctx.print('  günlük    : ₿' + TOTAL + ' · ödenen gün: ' + e.paidDays);
+    ctx.print('  günlük    : ₿' + total() + ' · ödenen gün: ' + e.paidDays);
     ctx.print('  donanım   : %' + Math.round(e.durability));
     ctx.print('  kaçırılan : ' + e.missed);
     ctx.print('  tamir: repair · elle öde: economy pay', 'dim');
