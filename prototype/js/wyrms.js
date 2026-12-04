@@ -142,9 +142,41 @@
   setInterval(retaliate, 90000);
 
   /* ---------------- uygulama ---------------- */
+  let viewId = null;
+
   function renderWyrms(body) {
     body.innerHTML = '';
     const wrap = el('div', 'wyrm-app');
+    const rv = viewId ? RIVALS.find(x => x.id === viewId) : null;
+    if (rv) {
+      const s = state(rv.id);
+      const head = el('div', 'wy-head');
+      head.innerHTML = '<b>WYRM@' + rv.ip + '</b><span class="muted">' + rv.host + ' · sec ' + rv.sec + ' · ₿' + rv.wallet + '</span>';
+      wrap.appendChild(head);
+      const back = el('button', 'mini', '← geri');
+      back.addEventListener('click', () => { viewId = null; renderWyrms(body); });
+      wrap.appendChild(back);
+      const desk = el('div', 'wy-desk');
+      desk.innerHTML = '<div class="wy-deskbar">' + (s.ally ? 'ITTIFAK' : 'HEDEF') + ' · ' + (s.backdoor ? 'BACKDOOR' : 'OTURUM') + '</div>';
+      rv.files.forEach(f => {
+        const row = el('div', 'wy-file', '<span>' + f.name + (s.stolen.includes(f.id) ? ' ✔' : '') + '</span>');
+        const catB = el('button', 'mini', 'CAT');
+        catB.addEventListener('click', () => toast((catFile(rv, f.name) || '').slice(0, 100)));
+        const getB = el('button', 'mini', 'ÇEK');
+        getB.addEventListener('click', () => { toast(steal(rv, f.id)); renderWyrms(body); });
+        row.append(catB, getB);
+        desk.appendChild(row);
+      });
+      wrap.appendChild(desk);
+      const acts = el('div', 'wy-btns');
+      acts.innerHTML = '<button id="wvAlly">ALLY</button><button id="wvBd">BACKDOOR</button><button id="wvCmd">TERMİNAL</button>';
+      wrap.appendChild(acts);
+      acts.querySelector('#wvAlly').addEventListener('click', () => { toast(ally(rv)); renderWyrms(body); });
+      acts.querySelector('#wvBd').addEventListener('click', () => { toast(backdoor(rv)); renderWyrms(body); });
+      acts.querySelector('#wvCmd').addEventListener('click', () => { closeApp('wyrms'); openApp('terminal'); if (window.WYRM_GUIDE) WYRM_GUIDE.prefill('wyrm cat ' + rv.ip + ' '); });
+      body.appendChild(wrap);
+      return;
+    }
     wrap.innerHTML = '<div class="wy-head"><b>RAKİP WYRM\'LER</b><span class="muted">' + tr('wyrm.note') + '</span></div>' +
       ((S.rivalNews && S.rivalNews.length) ? '<div class="wy-news">' + S.rivalNews[0] + '</div>' : '');
     RIVALS.forEach(r => {
@@ -175,6 +207,8 @@
         });
         card.appendChild(fl);
       }
+      const top = card.querySelector('.wy-top');
+      if (top) top.addEventListener('click', () => { viewId = r.id; renderWyrms(body); });
       wrap.appendChild(card);
       card.querySelectorAll('[data-a]').forEach(b => b.addEventListener('click', () => {
         const a = b.dataset.a;
@@ -210,6 +244,11 @@
       ctx.print('  wyrm scan <ip> · wyrm hack <ip> · wyrm steal <ip> · wyrm backdoor <ip>', 'dim');
       return;
     }
+    if (sub === 'desktop') {
+      viewId = r.id; save(); openApp('wyrms');
+      if (ctx && ctx.print) ctx.print('[+] masaüstü açıldı: ' + r.host, 'ok');
+      return;
+    }
     if (sub === 'news') {
       ctx.print('WYRM HABERLERİ');
       (S.rivalNews || []).forEach(n => ctx.print('  · ' + n));
@@ -242,6 +281,11 @@
       ctx.print('  dosyalar: ' + r.files.map(f => f.name + (s.stolen.includes(f.id) ? ' (alındı)' : '')).join(', '));
       return;
     }
+    if (sub === 'desktop') {
+      viewId = r.id; save(); openApp('wyrms');
+      if (ctx && ctx.print) ctx.print('[+] masaüstü açıldı: ' + r.host, 'ok');
+      return;
+    }
     if (sub === 'news') {
       ctx.print('WYRM HABERLERİ');
       (S.rivalNews || []).forEach(n => ctx.print('  · ' + n));
@@ -269,7 +313,7 @@
       ctx.print('[+] ' + out, 'ok');
       return;
     }
-    ctx.print('wyrm scan|hack|steal|backdoor|connect|ally|ls|cat <ip> [dosya]', 'dim');
+    ctx.print('wyrm scan|hack|steal|backdoor|connect|ally|ls|cat|desktop <ip> [dosya]', 'dim');
   };
 
   window.WYRM_RIVALS = { RIVALS, state, hack, steal, backdoor, escapeHtml, rivalFight };

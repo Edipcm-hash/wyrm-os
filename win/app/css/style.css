@@ -765,3 +765,8 @@ pre.raw{background:#040806;border:1px solid #14231b;padding:10px;font-size:11px;
 
 
 .wy-news{font-size:9px;color:var(--amber);border-left:2px solid #4a3a1d;padding:3px 8px;background:#0c0a06}
+
+
+/* uzak WYRM masaüstü */
+.wy-desk{margin-top:6px;border:1px solid #14231b;background:#04080a;padding:8px}
+.wy-deskbar{font-size:8.5px;letter-spacing:.14em;color:var(--amber);border-bottom:1px solid #12201a;padding-bottom:4px;margin-bottom:5px}
