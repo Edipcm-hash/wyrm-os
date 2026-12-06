@@ -49,7 +49,7 @@ Hikâyenin altında v4’ün tüm sistemleri duruyor: canlı şehir (40 şirket/
 | | |
 |---|---|
 | ![Açılış](docs/screenshots/v5-open-v5.png) | ![Sıfırıncı Gece](docs/screenshots/v5-story-v5.png) |
-| ![Kırmızı Şehir](docs/screenshots/v4-city.png) | ![Karanlık Ağ](docs/screenshots/v4-dark.png) |
+| ![Kırmızı Şehir](docs/screenshots/city-v5.png) | ![Karanlık Ağ](docs/screenshots/dark-v5.png) |
 
 ## İndir
 

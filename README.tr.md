@@ -58,8 +58,8 @@ WYRM OS, kurgusal bir işletim sistemi deneyimidir: gerçek bir makine gibi aç�
 | | |
 |---|---|
 | ![Masaüstü](docs/screenshots/desktop-v5.png) | ![Giriş](docs/screenshots/auth-v5.png) |
-| ![Sıfırıncı Gece](docs/screenshots/v5-story-v5.png) | ![Kırmızı Şehir](docs/screenshots/v4-city.png) |
-| ![Karanlık Ağ](docs/screenshots/v4-dark.png) | ![Üs 2.0](docs/screenshots/v4-base.png) |
+| ![Sıfırıncı Gece](docs/screenshots/v5-story-v5.png) | ![Kırmızı Şehir](docs/screenshots/city-v5.png) |
+| ![Karanlık Ağ](docs/screenshots/dark-v5.png) | ![Üs 2.0](docs/screenshots/base-v5.png) |
 
 ## İndir
 
