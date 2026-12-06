@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/screenshots/brand.png" width="130" alt="WYRM sigil"></p>
+<p align="center"><img src="docs/screenshots/brand-v5.png" width="130" alt="WYRM sigil"></p>
 
 # WYRM OS
 
@@ -8,7 +8,7 @@
 
 WYRM OS, kurgusal bir işletim sistemi deneyimidir: gerçek bir makine gibi açılır, sizi terminali olan bir masaüstüne bırakır ve hayali şirketlere/devlet sistemlerine karşı iş almanızı sağlar. Tamamen çevrimdışıdır; internet izni istemez, hiçbir veri toplamaz.
 
-![WYRM OS açılış](docs/screenshots/auth.png)
+![WYRM OS açılış](docs/screenshots/auth-v5.png)
 
 📖 **[Nasıl oynanır? — detaylı kılavuz](docs/NASIL-OYNANIR.md)**
 
@@ -57,7 +57,7 @@ WYRM OS, kurgusal bir işletim sistemi deneyimidir: gerçek bir makine gibi aç�
 
 | | |
 |---|---|
-| ![Masaüstü](docs/screenshots/desktop.png) | ![İmparatorluk](docs/screenshots/empire.png) |
+| ![Masaüstü](docs/screenshots/desktop-v5.png) | ![İmparatorluk](docs/screenshots/empire.png) |
 | ![Rakip WYRM'ler](docs/screenshots/wyrms.png) | ![Tarayıcı](docs/screenshots/browser.png) |
 | ![CAPTCHA](docs/screenshots/captcha.png) | ![Sunucu](docs/screenshots/server.png) |
 

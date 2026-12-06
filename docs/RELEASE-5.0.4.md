@@ -24,8 +24,8 @@
 
 ## 5. Yeni arayüz fotoğrafları
 
-- `docs/screenshots/desktop.png`: kırmızı ikonlar + ASCII ejderha duvarı.
-- `docs/screenshots/auth.png`: yeni terminal kartlı giriş ekranı.
+- `docs/screenshots/desktop-v5.png`: kırmızı ikonlar + ASCII ejderha duvarı.
+- `docs/screenshots/auth-v5.png`: yeni terminal kartlı giriş ekranı.
 - README TR/EN/landing güncellendi.
 
 ## Test

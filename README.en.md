@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/screenshots/brand.png" width="130" alt="WYRM sigil"></p>
+<p align="center"><img src="docs/screenshots/brand-v5.png" width="130" alt="WYRM sigil"></p>
 
 # WYRM OS
 
@@ -8,7 +8,7 @@
 
 WYRM OS is a fictional operating-system experience: it boots like a real machine, drops you on a desktop with a terminal, and hands you contracts against imaginary companies and government systems. It is fully offline — no internet permission, no data collection.
 
-![WYRM OS boot](docs/screenshots/auth.png)
+![WYRM OS boot](docs/screenshots/auth-v5.png)
 
 📖 **[How to play — detailed guide](docs/HOW-TO-PLAY.md)**
 
@@ -57,7 +57,7 @@ WYRM OS is a fictional operating-system experience: it boots like a real machine
 
 | | |
 |---|---|
-| ![Desktop](docs/screenshots/desktop.png) | ![Empire](docs/screenshots/empire.png) |
+| ![Desktop](docs/screenshots/desktop-v5.png) | ![Empire](docs/screenshots/empire.png) |
 | ![Rival WYRMs](docs/screenshots/wyrms.png) | ![Browser](docs/screenshots/browser.png) |
 | ![CAPTCHA](docs/screenshots/captcha.png) | ![Server](docs/screenshots/server.png) |
 

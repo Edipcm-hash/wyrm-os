@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/screenshots/brand.png" width="150" alt="WYRM OS sigil">
+  <img src="docs/screenshots/brand-v5.png" width="150" alt="WYRM OS sigil">
 </p>
 
 <h1 align="center">WYRM OS</h1>
@@ -21,7 +21,7 @@
   <img src="https://img.shields.io/badge/license-MIT-7cffb2?style=flat-square" alt="license">
 </p>
 
-![Sıfırıncı Gece — açılış](docs/screenshots/v5-open.png)
+![Sıfırıncı Gece — açılış](docs/screenshots/v5-open-v5.png)
 
 ## 03:33
 
@@ -48,7 +48,7 @@ Hikâyenin altında v4’ün tüm sistemleri duruyor: canlı şehir (40 şirket/
 
 | | |
 |---|---|
-| ![Açılış](docs/screenshots/v5-open.png) | ![Sıfırıncı Gece](docs/screenshots/v5-story.png) |
+| ![Açılış](docs/screenshots/v5-open-v5.png) | ![Sıfırıncı Gece](docs/screenshots/v5-story-v5.png) |
 | ![Kırmızı Şehir](docs/screenshots/v4-city.png) | ![Karanlık Ağ](docs/screenshots/v4-dark.png) |
 
 ## İndir
