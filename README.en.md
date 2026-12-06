@@ -12,6 +12,13 @@ WYRM OS is a fictional operating-system experience: it boots like a real machine
 
 📖 **[How to play — detailed guide](docs/HOW-TO-PLAY.md)**
 
+## 5.0 — Night Zero
+
+- **Cold open**: 03:33, a photo of your desk, 72 hours.
+- **12 episodes**, 3 acts, 3 endings (remember/erase/takeover).
+- **Crew**: Ece, Baran, Naz; loyalty and betrayal.
+- **Choice**: intel → approach → trial → consequence.
+
 ## 4.0 — Red City
 
 - **Living city**: 6 districts, 40 companies, 120 NPCs; daily patches/stocks/outages.
@@ -60,10 +67,10 @@ Packages are on the **Releases** page.
 
 | Platform | File |
 |---|---|
-| Android | `WYRM-OS-4.0.0.apk` (signed) |
-| Android (Play) | `WYRM-OS-4.0.0.aab` |
-| Windows | `WYRM OS Setup 4.0.0.exe` |
-| Windows (portable) | `WYRM-OS-4.0.0-win64.zip` |
+| Android | `WYRM-OS-5.0.0.apk` (signed) |
+| Android (Play) | `WYRM-OS-5.0.0.aab` |
+| Windows | `WYRM OS Setup 5.0.0.exe` |
+| Windows (portable) | `WYRM-OS-5.0.0-win64.zip` |
 
 Android: allow unknown sources → install → open. Windows: run the Setup ("unknown publisher" warning is expected because it is unsigned).
 

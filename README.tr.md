@@ -12,6 +12,13 @@ WYRM OS, kurgusal bir işletim sistemi deneyimidir: gerçek bir makine gibi aç�
 
 📖 **[Nasıl oynanır? — detaylı kılavuz](docs/NASIL-OYNANIR.md)**
 
+## 5.0 — Sıfırıncı Gece
+
+- **Soğuk açılış**: 03:33, kendi masanın fotoğrafı, 72 saat.
+- **12 bölüm**, 3 perde, 3 final (hatırla/sil/devral).
+- **Ekip**: Ece, Baran, Naz; sadakat ve ihanet.
+- **Seçim**: istihbarat → yaklaşım → sınav → sonuç.
+
 ## 4.0 — Kırmızı Şehir
 
 - **Canlı şehir**: 6 bölge, 40 şirket, 120 NPC; günlük yama/hisse/kesinti.
@@ -60,10 +67,10 @@ Sürümler ve paketler: **Releases** sayfası.
 
 | Platform | Dosya |
 |---|---|
-| Android | `WYRM-OS-4.0.0.apk` (imzalı) |
-| Android (Play) | `WYRM-OS-4.0.0.aab` |
-| Windows | `WYRM OS Setup 4.0.0.exe` |
-| Windows (kurulumsuz) | `WYRM-OS-4.0.0-win64.zip` |
+| Android | `WYRM-OS-5.0.0.apk` (imzalı) |
+| Android (Play) | `WYRM-OS-5.0.0.aab` |
+| Windows | `WYRM OS Setup 5.0.0.exe` |
+| Windows (kurulumsuz) | `WYRM-OS-5.0.0-win64.zip` |
 
 Android: bilinmeyen kaynak izni → kur → aç. Windows: Setup'ı çalıştır ("bilinmeyen yayıncı" uyarısı imzasızlıktan).
 

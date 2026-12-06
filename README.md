@@ -4,8 +4,8 @@
 
 <h1 align="center">WYRM OS</h1>
 
-<p align="center"><b>Çevrimdışı hacker simülasyonu — Android ve Windows.</b><br>
-<b>Offline hacker simulation — Android and Windows.</b></p>
+<p align="center"><b>Çevrimdışı hacker simülasyonu — ama bu kez bir hikâyesi var.</b><br>
+<b>Offline hacker simulation — with a story this time.</b></p>
 
 <p align="center">
   <a href="README.tr.md">🇹🇷 Türkçe</a> ·
@@ -15,82 +15,69 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-4.0.0-7cffb2?style=flat-square" alt="version">
+  <img src="https://img.shields.io/badge/version-5.0.0-7cffb2?style=flat-square" alt="version">
   <img src="https://img.shields.io/badge/platform-Android%20%7C%20Windows-7cffb2?style=flat-square" alt="platform">
   <img src="https://img.shields.io/badge/offline-no%20permissions-7cffb2?style=flat-square" alt="offline">
   <img src="https://img.shields.io/badge/license-MIT-7cffb2?style=flat-square" alt="license">
 </p>
 
-![WYRM OS açılış](docs/screenshots/auth.png)
+![Sıfırıncı Gece — açılış](docs/screenshots/v5-open.png)
 
-WYRM OS kurgusal bir işletim sistemi deneyimidir: gerçek bir makine gibi açılır, terminali olan bir masaüstüne bırakır ve hayali şirketlere/devlet sistemlerine karşı iş almanızı sağlar. Tamamen çevrimdışıdır; internet izni istemez, veri toplamaz.
+## 03:33
 
-WYRM OS is a fictional operating system experience: it boots like a real machine, drops you on a desktop with a terminal, and hands you contracts against imaginary companies and government systems. It is fully offline — no internet permission, no data collection.
+Monitör kendi kendine açılır. Ekranda **senin masanın fotoğrafı** vardır — ama sen çekmedin. Altında tek satır:
 
----
+> “72 saatin var. Kim olduğunu unuttuysan, ben hatırlatırım. — SIRÇA”
 
-## 4.0 — Kırmızı Şehir / Red City
+**WYRM OS 5.0 — Sıfırıncı Gece** böyle başlar. 12 bölüm, 3 perde, 3 final; isimli bir düşman (Koro), bir fixer (Sırça) ve bir şehir AI’sı (ORACLE-9).
 
-| | |
-|---|---|
-| **Canlı Şehir** | 6 bölge, 40 şirket, 120 NPC; günlük yama/hisse/kesinti olayları |
-| **NPC 2.0** | 10 rakip WYRM, hafıza, ilişki, fraksiyon, 6 NPC yayı |
-| **Üs 2.0** | 6×4 ızgara, enerji/soğutma, oda yükseltme, baskın testi |
-| **Ekonomi 3.0** | Borsa, müzayede, 5 aşamalı soygun, fraksiyon bonusları |
-| **Karanlık Ağ** | VPN, onion siteleri, forum, escrow pazarı |
-| **Script + 0-day** | WYRM Script motoru, editör, 6 aşamalı 0-day, mod yükleyici |
-| **Anlatı** | 43 görev, 5 final (publish/deal/clean/faction/savior) |
-| **Sezon** | Dünya tohumu, mutator, NG+ hayaleti, yerel skor tablosu |
-| **Save v5** | v4/v3/v2/v1 otomatik göç |
-
-## Ekran görüntüleri / Screenshots
+## 5.0 — Hikâye ve seçim
 
 | | |
 |---|---|
-| ![Masaüstü](docs/screenshots/desktop.png) | ![Kırmızı Şehir](docs/screenshots/v4-city.png) |
-| ![Karanlık Ağ](docs/screenshots/v4-dark.png) | ![WYRM Script](docs/screenshots/v4-script.png) |
-| ![Üs 2.0](docs/screenshots/v4-base.png) | ![Rakip WYRM'ler](docs/screenshots/wyrms.png) |
+| **Soğuk açılış** | 20 saniyede oyuncuyu içine çeken sahne; 2 seçim |
+| **12 bölüm** | İstihbarat → yaklaşım (teknik/sosyal/fiziksel) → sınav → sonuç |
+| **Ekip** | Ece (sosyal), Baran (donanım), Naz (medya); sadakat ve ayrılık |
+| **3 final** | Hatırla · Sil · Devral |
+| **Kalıcı sonuç** | Isı, haber, ipucu, dünya durumu, Koro’nun tepkisi |
+| **27 uygulama** | + Sıfırıncı Gece, Kırmızı Şehir, Karanlık Ağ, Script, Üs 2.0 |
 
-## İndir / Download
+Hikâyenin altında v4’ün tüm sistemleri duruyor: canlı şehir (40 şirket/120 NPC), rakip WYRM’ler, borsa/soygun, karanlık ağ, WYRM Script, üs 2.0, sezonlar.
+
+## Ekran görüntüleri
+
+| | |
+|---|---|
+| ![Açılış](docs/screenshots/v5-open.png) | ![Sıfırıncı Gece](docs/screenshots/v5-story.png) |
+| ![Kırmızı Şehir](docs/screenshots/v4-city.png) | ![Karanlık Ağ](docs/screenshots/v4-dark.png) |
+
+## İndir
 
 | Platform | Dosya | Boyut |
 |---|---|---|
-| Android | [`WYRM-OS-4.0.0.apk`](https://github.com/Edipcm-hash/wyrm-os/releases/latest) | 218.4 KB |
-| Android (Play) | `WYRM-OS-4.0.0.aab` | ~220 KB |
-| Windows | `WYRM OS Setup 4.0.0.exe` | 71.1 MB |
-| Windows (kurulumsuz) | `WYRM-OS-4.0.0-win64.zip` | 113.2 MB |
+| Android | [`WYRM-OS-5.0.0.apk`](https://github.com/Edipcm-hash/wyrm-os/releases/latest) | 224.1 KB |
+| Android (Play) | `WYRM-OS-5.0.0.aab` | ~226 KB |
+| Windows | `WYRM OS Setup 5.0.0.exe` | 71.1 MB |
+| Windows (kurulumsuz) | `WYRM-OS-5.0.0-win64.zip` | 113.2 MB |
 
-**Android:** APK'yı kur → bilinmeyen kaynak izni → aç (yatay). İlk iş: Terminal → `update`.
-**Windows:** Setup'ı çalıştır → SmartScreen "Yine de çalıştır" (imzasız) veya ZIP'i çıkar → `WYRM OS.exe`.
+**Android:** APK’yı kur → bilinmeyen kaynak izni → aç (yatay).
+**Windows:** Setup → SmartScreen “Yine de çalıştır” (imzasız) veya ZIP’i çıkar → `WYRM OS.exe`.
 
-## Kaynaktan derleme / Build
+İlk iş: **Sıfırıncı Gece** açılışını izle, sonra Terminal → `update`.
 
-```
-prototype/   oyunun tamamı (HTML/CSS/JS, bağımlılık yok)
-android/     Android kabuk (WebView, Gradle + AGP)
-win/         Windows kabuk (Electron 33)
-tools/       Playwright testleri
-docs/        tasarım, sürüm ve oynanış belgeleri
-```
+## Kaynaktan derleme
 
 ```bash
-cd android && gradle assembleRelease     # Android
+cd android && gradle assembleRelease
 cd win && pnpm install && pnpm exec electron-builder --win --x64
 ```
 
 ## Test
 
-`alpha_bot` 11/11 · `fuzz_bot` 0 ihlal · `test_v4`, `test_v4b`, `test_v4c`, `test_30`, `test_alpha2/4/5`, `test_beta1` · Android 36 cihaz testi · Windows `--smoke`.
+`test_v5`, `test_v4`, `alpha_bot` 11/11 · `fuzz_bot` 0 ihlal · Android 36 cihaz testi · Windows `--smoke`.
 
 ## Yasal / Legal
 
-Bu proje **tamamen kurgusaldır**. Gerçek sistemlere bağlanmaz, gerçek saldırı aracı çalıştırmaz, hiçbir ağ isteği yapmaz. Amaç hacking kültürünü ve savunma mantığını eğlenceli biçimde öğretmektir.
+Tamamen kurgusaldır. Gerçek sistemlere bağlanmaz, gerçek araç çalıştırmaz, ağ isteği yapmaz.
 
-This project is **entirely fictional**. No real systems, no real attack tooling, no network requests.
-
-## Lisans / License
-
-Kod: MIT ([LICENSE](LICENSE)). Oyun içeriği, marka ve metinler: tüm hakları saklıdır.
-Code: MIT. Game content, brand and text: all rights reserved.
-
-Gizlilik / Privacy: [TR](PRIVACY.md) · [EN](PRIVACY.en.md)
+Kod MIT; oyun içeriği ve marka tüm hakları saklıdır.
