@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-5.0.2-7cffb2?style=flat-square" alt="version">
+  <img src="https://img.shields.io/badge/version-5.0.3-7cffb2?style=flat-square" alt="version">
   <img src="https://img.shields.io/badge/platform-Android%20%7C%20Windows-7cffb2?style=flat-square" alt="platform">
   <img src="https://img.shields.io/badge/offline-no%20permissions-7cffb2?style=flat-square" alt="offline">
   <img src="https://img.shields.io/badge/license-MIT-7cffb2?style=flat-square" alt="license">
@@ -55,10 +55,10 @@ Hikâyenin altında v4’ün tüm sistemleri duruyor: canlı şehir (40 şirket/
 
 | Platform | Dosya | Boyut |
 |---|---|---|
-| Android | [`WYRM-OS-5.0.2.apk`](https://github.com/Edipcm-hash/wyrm-os/releases/latest) | 280.0 KB |
-| Android (Play) | `WYRM-OS-5.0.2.aab` | ~226 KB |
-| Windows | `WYRM OS Setup 5.0.2.exe` | 71.1 MB |
-| Windows (kurulumsuz) | `WYRM-OS-5.0.2-win64.zip` | 113.2 MB |
+| Android | [`WYRM-OS-5.0.3.apk`](https://github.com/Edipcm-hash/wyrm-os/releases/latest) | 280.0 KB |
+| Android (Play) | `WYRM-OS-5.0.3.aab` | ~226 KB |
+| Windows | `WYRM OS Setup 5.0.3.exe` | 71.1 MB |
+| Windows (kurulumsuz) | `WYRM-OS-5.0.3-win64.zip` | 113.2 MB |
 
 **Android:** APK’yı kur → bilinmeyen kaynak izni → aç (yatay).
 **Windows:** Setup → SmartScreen “Yine de çalıştır” (imzasız) veya ZIP’i çıkar → `WYRM OS.exe`.

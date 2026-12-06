@@ -67,10 +67,10 @@ Packages are on the **Releases** page.
 
 | Platform | File |
 |---|---|
-| Android | `WYRM-OS-5.0.2.apk` (signed) |
-| Android (Play) | `WYRM-OS-5.0.2.aab` |
-| Windows | `WYRM OS Setup 5.0.2.exe` |
-| Windows (portable) | `WYRM-OS-5.0.2-win64.zip` |
+| Android | `WYRM-OS-5.0.3.apk` (signed) |
+| Android (Play) | `WYRM-OS-5.0.3.aab` |
+| Windows | `WYRM OS Setup 5.0.3.exe` |
+| Windows (portable) | `WYRM-OS-5.0.3-win64.zip` |
 
 Android: allow unknown sources → install → open. Windows: run the Setup ("unknown publisher" warning is expected because it is unsigned).
 
