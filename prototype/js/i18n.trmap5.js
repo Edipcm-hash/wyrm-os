@@ -58,10 +58,10 @@ Object.assign(window.TR_EN_MAP, {
 "SİNYAL: ilk iş açıldı": "SIGNAL: first job opened",
 "Sıfır": "None",
 "Sıfırıncı Gece": "Zeroth Night",
-"Sırça": "Glass",
-"Sırça seni bekliyor. Bir teklifi var; bedeli var.": "Glass is waiting for you. He has an offer; It has a price.",
-"Sırça, Eski Şehir’de bir antikacı. Parola: \"Ayna\".": "Sırça is an antique dealer in the Old City. Password: \"Mirror\".",
-"Sırça’nın parolası?": "Sırça's password?",
+"Kairos": "Glass",
+"Kairos seni bekliyor. Bir teklifi var; bedeli var.": "Glass is waiting for you. He has an offer; It has a price.",
+"Kairos, Eski Şehir’de bir antikacı. Parola: \"Ayna\".": "Kairos is an antique dealer in the Old City. Password: \"Mirror\".",
+"Kairos’nın parolası?": "Kairos's password?",
 "Yaklaş": "come closer",
 "Yanlış cevap · ısı +8": "Wrong answer · temperature +8",
 "Yedek 03:33’te alınmış · şifre \"nightzero\".": "Backup taken at 03:33 · password is \"nightzero\".",
@@ -98,7 +98,7 @@ Object.assign(window.TR_EN_MAP, {
 "Şehirde planlı karartma.": "Planned blackout in the city.",
 "Şehirde sessizlik.": "Silence in the city.",
 "Şehri korumak": "protect the city",
-"“72 saatin var. Kim olduğunu unuttuysan, ben hatırlatırım. — SIRÇA”": "\"You have 72 hours. If you forget who you are, I will remind you. — SIRÇA\"",
+"“72 saatin var. Kim olduğunu unuttuysan, ben hatırlatırım. — KAIROS”": "\"You have 72 hours. If you forget who you are, I will remind you. — KAIROS\"",
 "◈ ÖLÜ ADAM ANAHTARI: kanıtlar yayınlandı · rep −300": "◈ DEAD MAN KEY: evidence released · rep −300"
 });
 

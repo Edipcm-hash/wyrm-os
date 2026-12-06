@@ -11,7 +11,7 @@ Oyun masaüstüne düşmeden önce:
 Monitör kendi kendine açıldı.
 Ekranda bir fotoğraf: senin masan. Senin ellerin.
 Ama sen çekmedin.
-"72 saatin var. Kim olduğunu unuttuysan, ben hatırlatırım. — SIRÇA"
+"72 saatin var. Kim olduğunu unuttuysan, ben hatırlatırım. — KAIROS"
 [Fotoğrafı incele] [Mesajı sil]
 ```
 
@@ -23,7 +23,7 @@ Ama sen çekmedin.
 | Perde | Bölümler | Tema |
 |---|---|---|
 | I | 1–4 | Fotoğraf, eski ekip, Koro, KULE |
-| II | 5–8 | Sırça, bellek, ihanet, karartma |
+| II | 5–8 | Kairos, bellek, ihanet, karartma |
 | III | 9–12 | ORACLE-9, hesaplaşma, son gece, final |
 
 Her bölüm: **istihbarat → yaklaşım (teknik/sosyal/fiziksel) → sınav → sonuç**.

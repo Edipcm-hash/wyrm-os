@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-5.0.3-7cffb2?style=flat-square" alt="version">
+  <img src="https://img.shields.io/badge/version-5.0.4-7cffb2?style=flat-square" alt="version">
   <img src="https://img.shields.io/badge/platform-Android%20%7C%20Windows-7cffb2?style=flat-square" alt="platform">
   <img src="https://img.shields.io/badge/offline-no%20permissions-7cffb2?style=flat-square" alt="offline">
   <img src="https://img.shields.io/badge/license-MIT-7cffb2?style=flat-square" alt="license">
@@ -27,9 +27,9 @@
 
 Monitör kendi kendine açılır. Ekranda **senin masanın fotoğrafı** vardır — ama sen çekmedin. Altında tek satır:
 
-> “72 saatin var. Kim olduğunu unuttuysan, ben hatırlatırım. — SIRÇA”
+> “72 saatin var. Kim olduğunu unuttuysan, ben hatırlatırım. — KAIROS”
 
-**WYRM OS 5.0 — Sıfırıncı Gece** böyle başlar. 12 bölüm, 3 perde, 3 final; isimli bir düşman (Koro), bir fixer (Sırça) ve bir şehir AI’sı (ORACLE-9).
+**WYRM OS 5.0 — Sıfırıncı Gece** böyle başlar. 12 bölüm, 3 perde, 3 final; isimli bir düşman (Koro), bir fixer (Kairos) ve bir şehir AI’sı (ORACLE-9).
 
 ## 5.0 — Hikâye ve seçim
 
@@ -55,10 +55,10 @@ Hikâyenin altında v4’ün tüm sistemleri duruyor: canlı şehir (40 şirket/
 
 | Platform | Dosya | Boyut |
 |---|---|---|
-| Android | [`WYRM-OS-5.0.3.apk`](https://github.com/Edipcm-hash/wyrm-os/releases/latest) | 280.0 KB |
-| Android (Play) | `WYRM-OS-5.0.3.aab` | ~226 KB |
-| Windows | `WYRM OS Setup 5.0.3.exe` | 71.1 MB |
-| Windows (kurulumsuz) | `WYRM-OS-5.0.3-win64.zip` | 113.2 MB |
+| Android | [`WYRM-OS-5.0.4.apk`](https://github.com/Edipcm-hash/wyrm-os/releases/latest) | 280.0 KB |
+| Android (Play) | `WYRM-OS-5.0.4.aab` | ~226 KB |
+| Windows | `WYRM OS Setup 5.0.4.exe` | 71.1 MB |
+| Windows (kurulumsuz) | `WYRM-OS-5.0.4-win64.zip` | 113.2 MB |
 
 **Android:** APK’yı kur → bilinmeyen kaynak izni → aç (yatay).
 **Windows:** Setup → SmartScreen “Yine de çalıştır” (imzasız) veya ZIP’i çıkar → `WYRM OS.exe`.
@@ -71,6 +71,11 @@ Hikâyenin altında v4’ün tüm sistemleri duruyor: canlı şehir (40 şirket/
 cd android && gradle assembleRelease
 cd win && pnpm install && pnpm exec electron-builder --win --x64
 ```
+
+
+## Geliştirme
+
+Mimari, modüller, save şeması, test matrisi ve derleme: **[docs/GELISTIRME.md](docs/GELISTIRME.md)**.
 
 ## Test
 

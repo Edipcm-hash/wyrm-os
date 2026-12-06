@@ -11,7 +11,7 @@
 
 | Test | Sonuç |
 |---|---|
-| EN açılış | tamamı İngilizce (yalnızca “SIRÇA” özel adı) |
+| EN açılış | tamamı İngilizce (yalnızca “KAIROS” özel adı) |
 | EN hikâye ekranı | tamamı İngilizce |
 | TR açılış/hikâye | değişmedi |
 | `alpha_bot` / `fuzz_bot` | 11/11 · 0 ihlal |

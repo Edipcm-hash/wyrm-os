@@ -15,7 +15,7 @@ Monitör kendi kendine açıldı.
 Ekranda bir fotoğraf: senin masan. Senin ellerin.
 Ama sen çekmedin.
 Altında tek satır:
-"72 saatin var. Kim olduğunu unuttuysan, ben hatırlatırım. — SIRÇA"
+"72 saatin var. Kim olduğunu unuttuysan, ben hatırlatırım. — KAIROS"
 [Fotoğrafı incele] [Mesajı sil]
 ```
 
@@ -29,7 +29,7 @@ Altında tek satır:
 Sen, üç günlük hafıza kaybı olan bir operatörsün. Kendi evindeki kamera, senin fotoğrafını çekmiş. Eski ekibin dağılmış; KULE adlı şehir gözetim sistemi her yerde.
 
 ### Perde II — İhanet (5–8)
-Sırça seni bir teklifle bulur. Ekip yeniden kurulur ama içlerinden biri Koro için çalışıyor. Şehir karartmaya gidiyor; KULE kapanacak.
+Kairos seni bir teklifle bulur. Ekip yeniden kurulur ama içlerinden biri Koro için çalışıyor. Şehir karartmaya gidiyor; KULE kapanacak.
 
 ### Perde III — Sıfır (9–12)
 KULE’nin arkasında ORACLE-9 var: şehri korumak için tasarlanmış bir savunma AI’sı. Koro ile hesaplaşma ve son karar: hatırla, sil, devral.
@@ -38,7 +38,7 @@ KULE’nin arkasında ORACLE-9 var: şehri korumak için tasarlanmış bir savun
 
 | İsim | Rol | İşlev |
 |---|---|---|
-| **SIRÇA** | Fixer | Seni yönlendirir; geçmişini bilir; güvenilmez |
+| **KAIROS** | Fixer | Seni yönlendirir; geçmişini bilir; güvenilmez |
 | **KORO** | Nemesis | Eski ekip arkadaşın; seni sattı; seni izler |
 | **ECE** | Sosyal mühendis | Kapılar, insanlar, yalanlar; sadakat |
 | **BARAN** | Donanım | Fiziksel erişim, kamera, USB; sadakat |
@@ -47,7 +47,7 @@ KULE’nin arkasında ORACLE-9 var: şehri korumak için tasarlanmış bir savun
 
 ### İpuçları (12)
 
-`clue1` kamera katı · `clue2` Ece’nin kodu · `clue3` Koro’nun SMB açığı · `clue4` sahte sertifika · `clue5` Sırça’nın parolası · `clue6` bellek yedeği · `clue7` ihanetin imzası · `clue8` karartma saati · `clue9` ORACLE’ın amacı · `clue10` Koro’nun yeri · `clue11` üç yol · `clue12` son seçim.
+`clue1` kamera katı · `clue2` Ece’nin kodu · `clue3` Koro’nun SMB açığı · `clue4` sahte sertifika · `clue5` Kairos’nın parolası · `clue6` bellek yedeği · `clue7` ihanetin imzası · `clue8` karartma saati · `clue9` ORACLE’ın amacı · `clue10` Koro’nun yeri · `clue11` üç yol · `clue12` son seçim.
 
 ### Finaller (3)
 
@@ -63,7 +63,7 @@ KULE’nin arkasında ORACLE-9 var: şehri korumak için tasarlanmış bir savun
 | 2 | Eski Ekip | Ece’nin kodu? | 33 | Ece katılır |
 | 3 | Koro | Açık servis? | SMB | Baran katılır, Koro tehdit |
 | 4 | Kule | Sahte sertifika katmanı? | Kimlik | Isı +14 |
-| 5 | Sırça | Parola? | Ayna | Naz katılır |
+| 5 | Kairos | Parola? | Ayna | Naz katılır |
 | 6 | Bellek | Yedek saati? | 03:33 | İpucu |
 | 7 | İhanet | Kim sattı? | Baran | Baran ayrılır, Koro |
 | 8 | Karartma | Saat? | 21:00 | Şehir olayı |

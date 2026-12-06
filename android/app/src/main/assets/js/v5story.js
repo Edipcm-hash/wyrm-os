@@ -34,10 +34,10 @@
       heat: 14, news: 'KULE’de kısa bir kesinti.', clue: 'clue4', crew: null
     },
     {
-      id: 'e05', act: 2, title: 'Sırça',
-      brief: 'Sırça seni bekliyor. Bir teklifi var; bedeli var.',
-      intel: 'Sırça, Eski Şehir’de bir antikacı. Parola: "Ayna".',
-      q: 'Sırça’nın parolası?', opts: ['Ayna', 'Kule', 'Sıfır'], c: 0,
+      id: 'e05', act: 2, title: 'Kairos',
+      brief: 'Kairos seni bekliyor. Bir teklifi var; bedeli var.',
+      intel: 'Kairos, Eski Şehir’de bir antikacı. Parola: "Ayna".',
+      q: 'Kairos’nın parolası?', opts: ['Ayna', 'Kule', 'Sıfır'], c: 0,
       heat: 6, news: 'Eski Şehir’de bir buluşma.', clue: 'clue5', crew: 'naz'
     },
     {
@@ -159,7 +159,7 @@
       'Ekranda bir fotoğraf: senin masan. Senin ellerin.',
       'Ama sen çekmedin.',
       'Altında tek satır:',
-      '“72 saatin var. Kim olduğunu unuttuysan, ben hatırlatırım. — SIRÇA”'
+      '“72 saatin var. Kim olduğunu unuttuysan, ben hatırlatırım. — KAIROS”'
     ];
     let i = 0;
     const timer = setInterval(() => {

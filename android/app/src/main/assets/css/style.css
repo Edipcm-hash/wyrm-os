@@ -113,10 +113,10 @@ body.no-crt .crt{opacity:0}
 .desk-icons{position:absolute;left:14px;top:14px;bottom:calc(var(--tb) + 10px);display:flex;flex-direction:column;
   flex-wrap:wrap;gap:4px;width:190px;z-index:5;align-content:flex-start}
 .dicon{width:86px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;gap:6px;border:1px solid transparent;border-radius:3px}
-.dicon:hover{border-color:rgba(124,255,178,.25);background:rgba(124,255,178,.05)}
-.dicon .g{font-size:24px;line-height:1;color:var(--txt);text-shadow:0 0 12px rgba(124,255,178,.5)}
-.dicon .l{font-size:10px;color:var(--txt-soft);text-align:center;letter-spacing:.02em}
-.dicon.folder .g{color:var(--amber)}
+.dicon:hover{border-color:rgba(210,74,74,.35);background:rgba(210,74,74,.06)}
+.dicon .g{font-size:24px;line-height:1;color:#d24a4a;text-shadow:0 0 12px rgba(210,74,74,.55)}
+.dicon .l{font-size:10px;color:#c9a0a0;text-align:center;letter-spacing:.02em}
+.dicon.folder .g{color:#e06060}
 
 .conky{position:absolute;right:16px;top:44px;width:230px;z-index:5;border:1px solid #16301f;
   background:rgba(6,12,9,.72);padding:10px 12px;backdrop-filter:blur(3px);font-size:10px;color:var(--txt-dim)}
