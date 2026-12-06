@@ -5,7 +5,7 @@
 - Tüm masaüstü ikonları ve etiketleri oyunun yeni kırmızı paletine geçti (`#d24a4a` / `#c9a0a0`).
 - Klasör ikonu `#e06060`; hover ve odak kırmızı tonlu.
 
-## 2. İsim değişikliği: SIRÇA → KAIROS
+## 2. Gizemli fixer: KAIROS
 
 - Gizemli fixer artık **KAIROS**.
 - Açılış mesajı, 12 bölüm, sonlar, README ve tasarım belgeleri güncellendi.

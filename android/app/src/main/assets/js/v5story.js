@@ -110,6 +110,7 @@
         flags: {}, crew: {}, log: [], ending: null, koro: 0
       };
     }
+    if (Array.isArray(S.story.log)) S.story.log = S.story.log.map(x => String(x).replace(/SIRÇA|Sırça/g, 'KAIROS'));
     return S.story;
   }
   function cur() { const s = st(); return EPS[s.ep] || null; }
