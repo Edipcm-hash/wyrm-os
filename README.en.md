@@ -57,9 +57,9 @@ WYRM OS is a fictional operating-system experience: it boots like a real machine
 
 | | |
 |---|---|
-| ![Desktop](docs/screenshots/desktop-v5.png) | ![Empire](docs/screenshots/empire.png) |
-| ![Rival WYRMs](docs/screenshots/wyrms.png) | ![Browser](docs/screenshots/browser.png) |
-| ![CAPTCHA](docs/screenshots/captcha.png) | ![Server](docs/screenshots/server.png) |
+| ![Desktop](docs/screenshots/desktop-v5.png) | ![Login](docs/screenshots/auth-v5.png) |
+| ![Night Zero](docs/screenshots/v5-story-v5.png) | ![Red City](docs/screenshots/v4-city.png) |
+| ![Dark Web](docs/screenshots/v4-dark.png) | ![Base 2.0](docs/screenshots/v4-base.png) |
 
 ## Download
 
