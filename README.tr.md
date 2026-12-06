@@ -67,10 +67,10 @@ Sürümler ve paketler: **Releases** sayfası.
 
 | Platform | Dosya |
 |---|---|
-| Android | `WYRM-OS-5.0.1.apk` (imzalı) |
-| Android (Play) | `WYRM-OS-5.0.1.aab` |
-| Windows | `WYRM OS Setup 5.0.1.exe` |
-| Windows (kurulumsuz) | `WYRM-OS-5.0.1-win64.zip` |
+| Android | `WYRM-OS-5.0.2.apk` (imzalı) |
+| Android (Play) | `WYRM-OS-5.0.2.aab` |
+| Windows | `WYRM OS Setup 5.0.2.exe` |
+| Windows (kurulumsuz) | `WYRM-OS-5.0.2-win64.zip` |
 
 Android: bilinmeyen kaynak izni → kur → aç. Windows: Setup'ı çalıştır ("bilinmeyen yayıncı" uyarısı imzasızlıktan).
 

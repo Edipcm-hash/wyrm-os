@@ -92,61 +92,8 @@ function mulberry32(a) {
     return ((t ^ t >>> 14) >>> 0) / 4294967296;
   };
 }
-function dragonArt(cols, rows, tier) {
-  const g = Array.from({ length: rows }, () => new Array(cols).fill(' '));
-  const eyes = new Set();
-  const rnd = mulberry32(90210 + tier);
-  const put = (x, y, ch) => {
-    x = Math.round(x); y = Math.round(y);
-    if (x >= 0 && x < cols && y >= 0 && y < rows) g[y][x] = ch;
-  };
-  const amp = cols * 0.235;
-  const drawDragon = (phase, dir, y0f, y1f, detail) => {
-    const N = 300, y0 = rows * y0f, y1 = rows * y1f;
-    for (let i = 0; i <= N; i++) {
-      const t = i / N;
-      const taper = Math.pow(Math.sin(Math.PI * Math.pow(t, 0.8)), 0.75);
-      const x = cols * 0.5 + Math.sin(t * 5.2 + phase) * amp * taper * dir;
-      const y = y0 + t * (y1 - y0);
-      const w = 1.4 + 5.2 * Math.pow(Math.sin(Math.PI * Math.min(1, t * 1.05)), 0.62);
-      for (let k = -w; k <= w; k += 1) {
-        const d = 1 - Math.abs(k) / (w + 0.001);
-        const ch = d > 0.86 ? '@' : d > 0.58 ? '#' : d > 0.26 ? '+' : '~';
-        put(x + k * 1.45 + Math.cos(t * 13 + phase) * 0.5, y + Math.sin(k * 0.8) * 0.3, ch);
-      }
-      if (detail && i % 4 === 0) { put(x - w * 0.55, y + 0.6, '+'); put(x + w * 0.55, y + 0.6, '+'); }
-      if (t > 0.14 && t < 0.32 && i % 2 === 0) {
-        const wl = 12 * Math.sin((t - 0.14) / 0.18 * Math.PI);
-        for (let q = 1; q <= wl; q++) {
-          put(x - dir * q * 1.15, y - q * 0.62, q > wl * 0.72 ? '~' : '-');
-          put(x + dir * q * 0.75, y - q * 0.30, q > wl * 0.72 ? '~' : '=');
-        }
-      }
-      if (t > 0.94) {
-        for (let dy = -3; dy <= 3; dy++) for (let dx = -5; dx <= 5; dx++) {
-          if ((dx * dx) / 22 + (dy * dy) / 10 <= 1) put(x + dx, y + dy, '@');
-        }
-      }
-    }
-    const hx = Math.round(cols * 0.5 + Math.sin(5.2 + phase) * amp * 0.12 * dir);
-    const hy = Math.round(y1 - 2);
-    eyes.add(hy + ',' + (hx - 2)); eyes.add(hy + ',' + (hx + 2));
-    put(hx - 4, hy - 5, '/'); put(hx + 4, hy - 5, '\\');
-    put(hx - 1, hy + 4, 'v'); put(hx, hy + 4, 'v'); put(hx + 1, hy + 4, 'v');
-  };
-  const cfg = tier >= 4 ? 3 : tier >= 3 ? 2 : tier >= 2 ? 1 : 0;
-  if (cfg === 0) drawDragon(1.1, 1, 0.05, 0.94, false);
-  else {
-    drawDragon(0.2, 1, 0.02, 0.52, cfg >= 2);
-    drawDragon(2.0, -1, 0.10, 0.62, cfg >= 2);
-  }
-  for (let i = 0; i < cols * rows * 0.012; i++) {
-    const x = Math.floor(rnd() * cols), y = Math.floor(rnd() * rows);
-    if (g[y][x] === ' ') g[y][x] = rnd() > 0.72 ? '·' : '.';
-  }
-  const esc = s2 => s2.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  return g.map((row, y) => row.map((ch, x) =>
-    eyes.has(y + ',' + x) ? '<span style="color:#ff6b5d">◉</span>' : esc(ch)).join('')).join('\n');
+function dragonArt() {
+  return (window.WALL_LOGO || []).join('\n');
 }
 function wallpaperTier() {
   return S.rep >= 100000 ? 5 : S.rep >= 40000 ? 4 : S.rep >= 15000 ? 3 : S.rep >= 1000 ? 2 : 1;
@@ -155,9 +102,11 @@ function renderWall() {
   const art = $('#wallart');
   if (!art) return;
   const w = window.innerWidth, h = window.innerHeight;
-  const cols = Math.max(70, Math.floor(w / 9.2));
-  const rows = Math.max(40, Math.floor(h / 10.8));
-  art.innerHTML = dragonArt(cols, rows, wallpaperTier());
+  const rows = Math.max(1, (window.WALL_LOGO || []).length);
+  const cols = (window.WALL_LOGO && window.WALL_LOGO[0]) ? window.WALL_LOGO[0].length : 120;
+  const font = Math.max(4, Math.min((w * 0.98) / (cols * 0.62), (h * 0.92) / (rows * 1.04), 24));
+  art.style.fontSize = font.toFixed(2) + 'px';
+  art.innerHTML = dragonArt();
 }
 
 /* ------------------------------------------------------------------ boot */

@@ -28,7 +28,7 @@
     /* Başlat düğmesi: sadece sigil */
     const start = document.querySelector('.start-btn');
     if (start) {
-      start.innerHTML = '<span class="brand-mark">' + SIG + '</span>';
+      start.innerHTML = '<span class="brand-mark"><img class="brand-img" src="img/logo.png" alt=""></span>';
       start.setAttribute('aria-label', tr('task.start'));
       start.classList.add('icon-only');
     }
@@ -37,14 +37,14 @@
     const logo = document.querySelector('.auth-logo');
     if (logo && !logo.dataset.brand) {
       logo.dataset.brand = '1';
-      logo.innerHTML = '<span class="brand-mark big">' + SIG + '</span><span class="brand-word">WYRM</span>';
+      logo.innerHTML = '<span class="brand-mark big"><img class="brand-img" src="img/logo.png" alt=""></span><span class="brand-word">WYRM</span>';
     }
 
     /* Auth duvarındaki eski ASCII ejderha yerine sigil */
     const dragon = document.querySelector('.auth-dragon');
     if (dragon && !dragon.dataset.brand) {
       dragon.dataset.brand = '1';
-      dragon.innerHTML = '<span class="brand-mark watermark">' + SIG + '</span>';
+      dragon.innerHTML = '<span class="brand-mark watermark"><img class="brand-img" src="img/logo.png" alt=""></span>';
     }
   }
 
