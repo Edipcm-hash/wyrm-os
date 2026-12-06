@@ -149,7 +149,7 @@
     wrap.id = 'v5open';
     wrap.className = 'v5open';
     wrap.innerHTML = '<div class="v5open-box"><div class="v5open-ts">03:33</div>' +
-      '<div class="v5photo"><span>IMG_0333.JPG</span><small>2.3 MB · 03:33 · kaynak bilinmiyor</small></div>' +
+      '<div class="v5photo"><span>IMG_0333.JPG</span><small>' + tr('v5.photo') + '</small></div>' +
       '<div class="v5open-text"></div>' +
       '<div class="v5open-btns"><button id="v5a">FOTOĞRAFI İNCELE</button><button id="v5b">MESAJI SİL</button></div></div>';
     document.body.appendChild(wrap);
@@ -257,15 +257,15 @@
     body.innerHTML = '';
     const s = st(); const e = cur();
     const wrap = el('div', 'v5');
-    const actNames = ['', 'I. PERDE — FOTOĞRAF', 'II. PERDE — İHANET', 'III. PERDE — SIFIR'];
+    const actNames = ['', tr('v5.act1'), tr('v5.act2'), tr('v5.act3')];
     if (!e || s.phase === 'done') {
-      wrap.innerHTML = '<div class="v5-head"><b>SIFIRINCI GECE</b><span class="muted">final: ' + (s.ending || '—') + '</span></div>' +
+      wrap.innerHTML = '<div class="v5-head"><b>' + tr('app.story') + '</b><span class="muted">final: ' + (s.ending || '—') + '</span></div>' +
         '<div class="v5-body">' + (s.ending ? '<p class="v5-end">Seçtiğin yol: <b>' + s.ending + '</b></p>' : '<p>Hikâye tamamlandı.</p>') +
         cluesHtml(s) + '</div>';
       body.appendChild(wrap);
       return;
     }
-    wrap.innerHTML = '<div class="v5-head"><b>SIFIRINCI GECE</b><span class="muted">' + actNames[e.act] + ' · ' + (s.ep + 1) + '/12 · ipucu ' + s.clues.length + '</span></div>' +
+    wrap.innerHTML = '<div class="v5-head"><b>' + tr('app.story') + '</b><span class="muted">' + actNames[e.act] + ' · ' + (s.ep + 1) + '/12 · ' + tr('v5.clues') + ' ' + s.clues.length + '</span></div>' +
       '<div class="v5-body"><h3>' + e.title + '</h3><p>' + e.brief + '</p>' +
       '<div class="v5-intel">' + (s.intel ? e.intel : '<button id="v5intel">İSTİHBARAT TOPLA</button>') + '</div>' +
       '<div class="v5-appr">' + Object.keys(APPROACH).map(k =>
@@ -289,7 +289,7 @@
   }
   function cluesHtml(s) {
     if (!s.clues.length) return '';
-    return '<div class="v5-clues">ipuçları: ' + s.clues.join(' · ') + '</div>';
+    return '<div class="v5-clues">' + tr('v5.clues') + ': ' + s.clues.join(' · ') + '</div>';
   }
 
   /* ---------------- komutlar ---------------- */
