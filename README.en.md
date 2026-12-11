@@ -12,6 +12,13 @@ WYRM OS is a fictional operating-system experience: it boots like a real machine
 
 📖 **[How to play — detailed guide](docs/HOW-TO-PLAY.md)**
 
+## 6.0 — Depth
+
+- **Operation 2.0**: 9 operations, 3 approaches, deterministic checks.
+- **60 storylets**, 3 branch points across 12 chapters.
+- District control, crew assignment, court, antagonist profile.
+- Save v6, full TR/EN.
+
 ## 5.0 — Night Zero
 
 - **Cold open**: 03:33, a photo of your desk, 72 hours.

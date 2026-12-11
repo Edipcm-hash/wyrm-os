@@ -12,6 +12,13 @@ WYRM OS, kurgusal bir işletim sistemi deneyimidir: gerçek bir makine gibi aç�
 
 📖 **[Nasıl oynanır? — detaylı kılavuz](docs/NASIL-OYNANIR.md)**
 
+## 6.0 — Derinlik
+
+- **Operasyon 2.0**: 9 operasyon, 3 yol, deterministik kontrol.
+- **60 storylet**, 12 bölümde 3 dallanma.
+- Bölge kontrolü, ekip atama, mahkeme, antagonist profili.
+- Save v6, TR/EN tam.
+
 ## 5.0 — Sıfırıncı Gece
 
 - **Soğuk açılış**: 03:33, kendi masanın fotoğrafı, 72 saat.
