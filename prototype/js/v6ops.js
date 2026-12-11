@@ -125,6 +125,7 @@
     s.done[op.id] = Date.now();
     s.current = null; s.phase = 'idle'; s.intel = false; s.approach = null; s.rep++;
     try { if (window.WYRM_V6) WYRM_V6.onOp(op, s.approach, pay); } catch (e) {}
+    try { if (window.WYRM_STORYLET) WYRM_STORYLET.trigger(); } catch (e) {}
     news(op.news);
     if (S.city) {
       const c = S.city.companies.find(x => x.name.toLowerCase().includes(op.target.split(' ')[0].toLowerCase()));
