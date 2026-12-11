@@ -249,7 +249,7 @@
     const br = BRANCHES[e.id];
     const opt = br.opts[parseInt(idx, 10) - 1];
     if (!opt) return { err: '1-' + br.opts.length };
-    if (opt.money) money(opt.money);
+    if (opt.money) S.money = Math.max(0, (S.money || 0) + opt.money);
     if (opt.rep) S.rep = Math.max(0, (S.rep || 0) + opt.rep);
     if (opt.heat) S.heat = Math.max(0, Math.min(100, (S.heat || 0) + opt.heat));
     s.branches = s.branches || {};
