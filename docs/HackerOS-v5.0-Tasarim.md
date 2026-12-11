@@ -47,7 +47,7 @@ KULE’nin arkasında ORACLE-9 var: şehri korumak için tasarlanmış bir savun
 
 ### İpuçları (12)
 
-`clue1` kamera katı · `clue2` Ece’nin kodu · `clue3` Koro’nun SMB açığı · `clue4` sahte sertifika · `clue5` Kairos’nın parolası · `clue6` bellek yedeği · `clue7` ihanetin imzası · `clue8` karartma saati · `clue9` ORACLE’ın amacı · `clue10` Koro’nun yeri · `clue11` üç yol · `clue12` son seçim.
+`clue1` kamera katı · `clue2` LYRA’nin kodu · `clue3` Koro’nun SMB açığı · `clue4` sahte sertifika · `clue5` Kairos’nın parolası · `clue6` bellek yedeği · `clue7` ihanetin imzası · `clue8` karartma saati · `clue9` ORACLE’ın amacı · `clue10` Koro’nun yeri · `clue11` üç yol · `clue12` son seçim.
 
 ### Finaller (3)
 
@@ -60,12 +60,12 @@ KULE’nin arkasında ORACLE-9 var: şehri korumak için tasarlanmış bir savun
 | # | Bölüm | İstihbarat sorusu | Doğru | Sonuç |
 |---|---|---|---|---|
 | 1 | Fotoğraf | Kamera hangi katta? | 2. kat | Isı +6, haber |
-| 2 | Eski Ekip | Ece’nin kodu? | 33 | Ece katılır |
-| 3 | Koro | Açık servis? | SMB | Baran katılır, Koro tehdit |
+| 2 | Eski Ekip | LYRA’nin kodu? | 33 | LYRA katılır |
+| 3 | Koro | Açık servis? | SMB | RIVET katılır, Koro tehdit |
 | 4 | Kule | Sahte sertifika katmanı? | Kimlik | Isı +14 |
-| 5 | Kairos | Parola? | Ayna | Naz katılır |
+| 5 | Kairos | Parola? | Ayna | VERA katılır |
 | 6 | Bellek | Yedek saati? | 03:33 | İpucu |
-| 7 | İhanet | Kim sattı? | Baran | Baran ayrılır, Koro |
+| 7 | İhanet | Kim sattı? | RIVET | RIVET ayrılır, Koro |
 | 8 | Karartma | Saat? | 21:00 | Şehir olayı |
 | 9 | ORACLE | Amacı? | Şehri korumak | İfşaat |
 | 10 | Hesaplaşma | Koro nerede? | Liman | Koro |
@@ -83,9 +83,9 @@ Bu, “tara → shell → loot” tekrarını kırar: oyuncu **okur, seçer, hat
 
 ## 5. Ekip ve sadakat
 
-- Ece (sosyal), Baran (donanım), Naz (medya).
+- LYRA (sosyal), RIVET (donanım), VERA (medya).
 - Sadakat 0–100; yaklaşım seçimi +6 verir.
-- Baran, 7. bölümde ayrılır; finalde dönüp dönmemesi bayraklara bağlıdır.
+- RIVET, 7. bölümde ayrılır; finalde dönüp dönmemesi bayraklara bağlıdır.
 - Ekip, finalde hangi sonun “açık” olduğunu etkiler (v5.1’de derinleşir).
 
 ## 6. Neden tekrar etmiyor?
@@ -94,7 +94,7 @@ Bu, “tara → shell → loot” tekrarını kırar: oyuncu **okur, seçer, hat
 - **Bilgi ödülü var:** istihbaratı okumak doğrudan başarı.
 - **Sonuç kalıcı:** ısı, haber, ekip, Koro.
 - **Merak var:** 12 ipucu, 3 ifşaat, isimli düşman.
-- **Bağ var:** Ece/Baran/Naz; kaybetmek istemiyorsun.
+- **Bağ var:** LYRA/RIVET/VERA; kaybetmek istemiyorsun.
 - **Ritim var:** 12 bölüm, 72 saat baskısı; sonsuz grind yok.
 
 ## 7. Teknik
@@ -110,7 +110,7 @@ Bu, “tara → shell → loot” tekrarını kırar: oyuncu **okur, seçer, hat
 
 - **Mahkeme:** yakalanınca avukat/kanıt/ceza.
 - **Bölge savaşı:** ekip ile bölge ele geçirme.
-- **Ekip görevleri:** Ece/Baran/Naz’a özel operasyonlar.
+- **Ekip görevleri:** LYRA/RIVET/VERA’a özel operasyonlar.
 - **Şube:** 12 bölümün alternatif yolları (2. oynayış).
 - **Ses:** Koro’nun sesli mesajları, dinamik müzik.
 

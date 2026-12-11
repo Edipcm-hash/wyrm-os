@@ -37,7 +37,7 @@ Monitör kendi kendine açılır. Ekranda **senin masanın fotoğrafı** vardır
 |---|---|
 | **Soğuk açılış** | 20 saniyede oyuncuyu içine çeken sahne; 2 seçim |
 | **12 bölüm** | İstihbarat → yaklaşım (teknik/sosyal/fiziksel) → sınav → sonuç |
-| **Ekip** | Ece (sosyal), Baran (donanım), Naz (medya); sadakat ve ayrılık |
+| **Ekip** | LYRA (sosyal), RIVET (donanım), VERA (medya); sadakat ve ayrılık |
 | **3 final** | Hatırla · Sil · Devral |
 | **Kalıcı sonuç** | Isı, haber, ipucu, dünya durumu, Koro’nun tepkisi |
 | **27 uygulama** | + Sıfırıncı Gece, Kırmızı Şehir, Karanlık Ağ, Script, Üs 2.0 |
@@ -49,7 +49,7 @@ Hikâyenin altında v4’ün tüm sistemleri duruyor: canlı şehir (40 şirket/
 | | |
 |---|---|
 | ![Açılış](docs/screenshots/v5-open-v5.png) | ![Sıfırıncı Gece](docs/screenshots/v5-story-v5.png) |
-| ![Kırmızı Şehir](docs/screenshots/city-v5.png) | ![Karanlık Ağ](docs/screenshots/dark-v5.png) |
+| ![Kırmızı Şehir](docs/screenshots/city-global.png) | ![Karanlık Ağ](docs/screenshots/dark-global.png) |
 
 ## İndir
 

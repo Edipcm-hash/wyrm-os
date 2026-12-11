@@ -31,9 +31,9 @@ Doğru cevap istihbaratta yazar; okumayan yanılır, ısı +8 alır.
 
 ## 3. Ekip ve sonuçlar
 
-- **Ece** (sosyal), **Baran** (donanım), **Naz** (medya) katılır.
+- **LYRA** (sosyal), **RIVET** (donanım), **VERA** (medya) katılır.
 - Yaklaşım seçimi sadakati değiştirir.
-- **Baran** 7. bölümde ayrılır; Koro seni hedef alır.
+- **RIVET** 7. bölümde ayrılır; Koro seni hedef alır.
 - Isı, haber, ipucu ve dünya durumu kalıcı.
 
 ## 4. Üç final
@@ -56,7 +56,7 @@ Doğru cevap istihbaratta yazar; okumayan yanılır, ısı +8 alır.
 | Açılış overlay + 2 seçim | ✅ |
 | Bölüm 1–3 ilerleme | ✅ |
 | Yanlış cevap: ısı +8, bölüm durur | ✅ |
-| Ece/Baran katılımı | ✅ |
+| LYRA/RIVET katılımı | ✅ |
 | 3 final (takeover test edildi) | ✅ |
 | 27 uygulama, ikon | ✅ |
 | `alpha_bot` / `fuzz_bot` | 11/11 · 0 ihlal |

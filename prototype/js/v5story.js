@@ -14,9 +14,9 @@
     },
     {
       id: 'e02', act: 1, title: 'Eski Ekip',
-      brief: 'Ece’yi bul. Son üç günü hatırlamıyorsun; o hatırlıyor.',
-      intel: 'Ece, Liman’daki kafede. Ona "33" kodunu söyle.',
-      q: 'Ece’ye hangi kodu söyleyeceksin?', opts: ['33', '72', '0'], c: 0,
+      brief: 'LYRA’yı bul. Son üç günü hatırlamıyorsun; o hatırlıyor.',
+      intel: 'LYRA, Liman’daki kafede. Ona "33" kodunu söyle.',
+      q: 'LYRA’ya hangi kodu söyleyeceksin?', opts: ['33', '72', '0'], c: 0,
       heat: 4, news: 'Liman’da eski bir yüz görüldü.', clue: 'clue2', crew: 'ece'
     },
     {
@@ -50,8 +50,8 @@
     {
       id: 'e07', act: 2, title: 'İhanet',
       brief: 'Ekibinden biri seni sattı. Loglar konuşuyor.',
-      intel: 'Loglar: Baran’ın imzası Koro’nun sunucusunda.',
-      q: 'İhanet eden kim?', opts: ['Ece', 'Baran', 'Naz'], c: 1,
+      intel: 'Loglar: RIVET’ın imzası Koro’nun sunucusunda.',
+      q: 'İhanet eden kim?', opts: ['LYRA', 'RIVET', 'VERA'], c: 1,
       heat: 8, news: 'Ekipte çatlak.', clue: 'clue7', crew: null, lose: 'baran'
     },
     {
@@ -92,15 +92,15 @@
   ];
 
   const CREW = {
-    ece: { name: 'Ece', role: 'sosyal mühendis', loyalty: 60 },
-    baran: { name: 'Baran', role: 'donanım', loyalty: 55 },
-    naz: { name: 'Naz', role: 'gazeteci', loyalty: 50 }
+    ece: { name: 'LYRA', role: 'sosyal mühendis', loyalty: 60 },
+    baran: { name: 'RIVET', role: 'donanım', loyalty: 55 },
+    naz: { name: 'VERA', role: 'gazeteci', loyalty: 50 }
   };
 
   const APPROACH = {
-    teknik: { label: 'Ağdan gir', desc: 'sessiz ama teknik; Naz’ı memnun eder', crew: 'naz' },
-    sosyal: { label: 'İnsanı kullan', desc: 'iz bırakmaz; Ece’yi memnun eder', crew: 'ece' },
-    fiziksel: { label: 'Yaklaş', desc: 'hızlı ama gürültülü; Baran’ı memnun eder', crew: 'baran' }
+    teknik: { label: 'Ağdan gir', desc: 'sessiz ama teknik; VERA’yı memnun eder', crew: 'naz' },
+    sosyal: { label: 'İnsanı kullan', desc: 'iz bırakmaz; LYRA’yı memnun eder', crew: 'ece' },
+    fiziksel: { label: 'Yaklaş', desc: 'hızlı ama gürültülü; RIVET’ı memnun eder', crew: 'baran' }
   };
 
   function st() {
@@ -242,7 +242,7 @@
     joinCrew(e.crew);
     if (e.lose) leaveCrew(e.lose);
     if (e.id === 'e03') koro('Liman’daki düğümüme dokundun. Karşılığını göreceksin.');
-    if (e.id === 'e07') koro('Baran benim. Sen yalnızsın.');
+    if (e.id === 'e07') koro('RIVET benim. Sen yalnızsın.');
     if (e.id === 'e10') koro('Bu gece biter.');
     addClue(e.clue);
     s.log.unshift(e.title + ' tamamlandı.');

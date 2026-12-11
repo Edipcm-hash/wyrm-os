@@ -6,6 +6,10 @@
   const EXT = window.EXT || (window.EXT = {});
   let ready = false;
 
+  function asciiName(str) {
+    const m = { 'ç': 'c', 'ğ': 'g', 'ı': 'i', 'İ': 'I', 'ö': 'o', 'ş': 's', 'ü': 'u', 'Ç': 'C', 'Ğ': 'G', 'Ö': 'O', 'Ş': 'S', 'Ü': 'U' };
+    return String(str || '').replace(/[çğıİöşüÇĞÖŞÜ]/g, x => m[x] || x);
+  }
   function H() { return typeof hackState === 'function' ? hackState() : (window.hackState ? hackState() : {}); }
 
   function init() {
@@ -41,6 +45,16 @@
       WIKI.push({ id: 'base4', cat: 'Şehir', title: 'Üs 2.0', body: '<h3>Üs 2.0</h3><p>6×4 ızgara. <code>base build power 0</code> güç verir; sunucu tüketir. Enerji aşılırsa madencilik durur. <code>base raid</code> savunmayı test eder.</p>' });
       WIKI.push({ id: 'script4', cat: 'Şehir', title: 'WYRM Script', body: '<h3>WYRM Script</h3><p><code>let ip = "10.20.4.11"</code>, <code>scan(ip)</code>, <code>ssh(ip)</code>, <code>exfil("dosya")</code>, <code>log("x")</code>. Script uygulamasından kaydet ve çalıştır.</p>' });
       WIKI.push({ id: 'season4', cat: 'Sezon', title: 'Sezon ve Final', body: '<h3>Sezon</h3><p>8 haftalık döngü, dünya tohumu, mutator. 5 final: publish, deal, clean, faction, savior.</p>' });
+    } catch (e) {}
+    try {
+      if (S.city) {
+        S.city.companies.forEach(c => { c.name = asciiName(c.name); });
+        S.city.npcs.forEach(n => { n.name = asciiName(n.name); });
+        const dmap = {};
+        (D.DISTRICTS || []).forEach(d => { dmap[d.id] = d.name; });
+        S.city.districts.forEach(d => { if (dmap[d.id]) d.name = dmap[d.id]; });
+      }
+      if (S.player && S.player.faction === 'suç') S.player.faction = 'crime';
     } catch (e) {}
     ready = true;
     save();
@@ -252,7 +266,7 @@
     if (!S.dark.vpn) return { err: 'VPN kapalı' };
     const it = D.MARKET.find(x => x.id === itemId);
     if (!it) return { err: 'ürün yok' };
-    const price = Math.round(it.price * (fac() === 'suç' ? 0.9 : 1));
+    const price = Math.round(it.price * (fac() === 'crime' ? 0.9 : 1));
     if ((S.money || 0) < price) return { err: 'yetersiz bakiye' };
     money(-price);
     S.dark.buys++;
@@ -420,7 +434,7 @@
         const old = list.find(r => r.id === 'ghost');
         if (old) list.splice(list.indexOf(old), 1);
         list.push({ id: 'ghost', name: 'ghost-' + g.nick, ip: '10.66.0.99', host: 'ghost-node', sec: 4,
-          wallet: Math.max(1500, g.score * 5), faction: 'suç', aggression: 0.6, caution: 0.5,
+          wallet: Math.max(1500, g.score * 5), faction: 'crime', aggression: 0.6, caution: 0.5,
           files: [{ id: 'ghost-1', name: 'ghost.log', desc: 'eski sen', content: 'nick: ' + g.nick + '\nskor: ' + g.score }] });
       }
     } catch (e) {}

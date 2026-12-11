@@ -16,7 +16,7 @@ WYRM OS, kurgusal bir işletim sistemi deneyimidir: gerçek bir makine gibi aç�
 
 - **Soğuk açılış**: 03:33, kendi masanın fotoğrafı, 72 saat.
 - **12 bölüm**, 3 perde, 3 final (hatırla/sil/devral).
-- **Ekip**: Ece, Baran, Naz; sadakat ve ihanet.
+- **Ekip**: LYRA, RIVET, VERA; sadakat ve ihanet.
 - **Seçim**: istihbarat → yaklaşım → sınav → sonuç.
 
 ## 4.0 — Kırmızı Şehir
@@ -58,8 +58,8 @@ WYRM OS, kurgusal bir işletim sistemi deneyimidir: gerçek bir makine gibi aç�
 | | |
 |---|---|
 | ![Masaüstü](docs/screenshots/desktop-v5.png) | ![Giriş](docs/screenshots/auth-v5.png) |
-| ![Sıfırıncı Gece](docs/screenshots/v5-story-v5.png) | ![Kırmızı Şehir](docs/screenshots/city-v5.png) |
-| ![Karanlık Ağ](docs/screenshots/dark-v5.png) | ![Üs 2.0](docs/screenshots/base-v5.png) |
+| ![Sıfırıncı Gece](docs/screenshots/v5-story-v5.png) | ![Kırmızı Şehir](docs/screenshots/city-global.png) |
+| ![Karanlık Ağ](docs/screenshots/dark-global.png) | ![Üs 2.0](docs/screenshots/base-global.png) |
 
 ## İndir
 

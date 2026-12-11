@@ -16,7 +16,7 @@ WYRM OS is a fictional operating-system experience: it boots like a real machine
 
 - **Cold open**: 03:33, a photo of your desk, 72 hours.
 - **12 episodes**, 3 acts, 3 endings (remember/erase/takeover).
-- **Crew**: Ece, Baran, Naz; loyalty and betrayal.
+- **Crew**: LYRA, RIVET, VERA; loyalty and betrayal.
 - **Choice**: intel → approach → trial → consequence.
 
 ## 4.0 — Red City
@@ -58,8 +58,8 @@ WYRM OS is a fictional operating-system experience: it boots like a real machine
 | | |
 |---|---|
 | ![Desktop](docs/screenshots/desktop-v5.png) | ![Login](docs/screenshots/auth-v5.png) |
-| ![Night Zero](docs/screenshots/v5-story-v5.png) | ![Red City](docs/screenshots/city-v5.png) |
-| ![Dark Web](docs/screenshots/dark-v5.png) | ![Base 2.0](docs/screenshots/base-v5.png) |
+| ![Night Zero](docs/screenshots/v5-story-v5.png) | ![Red City](docs/screenshots/city-global.png) |
+| ![Dark Web](docs/screenshots/dark-global.png) | ![Base 2.0](docs/screenshots/base-global.png) |
 
 ## Download
 
