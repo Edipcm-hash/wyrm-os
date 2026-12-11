@@ -49,6 +49,7 @@
   }
 
   function caught() {
+    try { if (window.WYRM_V6) WYRM_V6.openCourt('trace'); } catch (e) {}
     const t = traceState();
     const repPenalty = window.repPenalty ? window.repPenalty() : 300;
     S.money = Math.max(0, Math.round(S.money * 0.7));

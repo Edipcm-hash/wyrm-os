@@ -14,9 +14,9 @@
     },
     {
       id: 'e02', act: 1, title: 'Eski Ekip',
-      brief: 'Ece’yi bul. Son üç günü hatırlamıyorsun; o hatırlıyor.',
-      intel: 'Ece, Liman’daki kafede. Ona "33" kodunu söyle.',
-      q: 'Ece’ye hangi kodu söyleyeceksin?', opts: ['33', '72', '0'], c: 0,
+      brief: 'LYRA’yı bul. Son üç günü hatırlamıyorsun; o hatırlıyor.',
+      intel: 'LYRA, Liman’daki kafede. Ona "33" kodunu söyle.',
+      q: 'LYRA’ya hangi kodu söyleyeceksin?', opts: ['33', '72', '0'], c: 0,
       heat: 4, news: 'Liman’da eski bir yüz görüldü.', clue: 'clue2', crew: 'ece'
     },
     {
@@ -50,8 +50,8 @@
     {
       id: 'e07', act: 2, title: 'İhanet',
       brief: 'Ekibinden biri seni sattı. Loglar konuşuyor.',
-      intel: 'Loglar: Baran’ın imzası Koro’nun sunucusunda.',
-      q: 'İhanet eden kim?', opts: ['Ece', 'Baran', 'Naz'], c: 1,
+      intel: 'Loglar: RIVET’ın imzası Koro’nun sunucusunda.',
+      q: 'İhanet eden kim?', opts: ['LYRA', 'RIVET', 'VERA'], c: 1,
       heat: 8, news: 'Ekipte çatlak.', clue: 'clue7', crew: null, lose: 'baran'
     },
     {
@@ -92,15 +92,31 @@
   ];
 
   const CREW = {
-    ece: { name: 'Ece', role: 'sosyal mühendis', loyalty: 60 },
-    baran: { name: 'Baran', role: 'donanım', loyalty: 55 },
-    naz: { name: 'Naz', role: 'gazeteci', loyalty: 50 }
+    ece: { name: 'LYRA', role: 'sosyal mühendis', loyalty: 60 },
+    baran: { name: 'RIVET', role: 'donanım', loyalty: 55 },
+    naz: { name: 'VERA', role: 'gazeteci', loyalty: 50 }
+  };
+
+
+  const BRANCHES = {
+    e05: { q: 'KAIROS’un teklifi: kabul mü, ret mi?', opts: [
+      { label: 'Kabul et', flag: 'kairos_deal', money: 2000, rep: -50 },
+      { label: 'Reddet', flag: 'kairos_refuse', rep: 80, heat: 5 }
+    ] },
+    e07: { q: 'RIVET ihanet etti. Affet mi, sürgün mü?', opts: [
+      { label: 'Affet', flag: 'forgive', rep: 30 },
+      { label: 'Sürgün et', flag: 'exile', rep: 60, heat: 5 }
+    ] },
+    e10: { q: 'KORO karşında. Ne yapacaksın?', opts: [
+      { label: 'Yok et', flag: 'kill', rep: 40, heat: 20 },
+      { label: 'Teslim et', flag: 'handover', rep: 100, heat: -10 }
+    ] }
   };
 
   const APPROACH = {
-    teknik: { label: 'Ağdan gir', desc: 'sessiz ama teknik; Naz’ı memnun eder', crew: 'naz' },
-    sosyal: { label: 'İnsanı kullan', desc: 'iz bırakmaz; Ece’yi memnun eder', crew: 'ece' },
-    fiziksel: { label: 'Yaklaş', desc: 'hızlı ama gürültülü; Baran’ı memnun eder', crew: 'baran' }
+    teknik: { label: 'Ağdan gir', desc: 'sessiz ama teknik; VERA’yı memnun eder', crew: 'naz' },
+    sosyal: { label: 'İnsanı kullan', desc: 'iz bırakmaz; LYRA’yı memnun eder', crew: 'ece' },
+    fiziksel: { label: 'Yaklaş', desc: 'hızlı ama gürültülü; RIVET’ı memnun eder', crew: 'baran' }
   };
 
   function st() {
@@ -110,6 +126,7 @@
         flags: {}, crew: {}, log: [], ending: null, koro: 0
       };
     }
+    if (Array.isArray(S.story.log)) S.story.log = S.story.log.map(x => String(x).replace(/SIRÇA|Sırça/g, 'KAIROS'));
     return S.story;
   }
   function cur() { const s = st(); return EPS[s.ep] || null; }
@@ -214,6 +231,34 @@
     save();
     return { ok: APPROACH[id] };
   }
+
+  function finish(e) {
+    const s = st();
+    addClue(e.clue);
+    s.log.unshift(e.title + ' tamamlandı.');
+    s.ep = Math.min(EPS.length - 1, s.ep + 1);
+    s.intel = false; s.approach = null;
+    if (s.ep >= EPS.length) s.phase = 'done';
+    save(); renderStatus();
+    return { ok: true, next: cur() };
+  }
+
+  function doBranch(idx) {
+    const s = st(); const e = cur();
+    if (!s.pendingBranch || !e || s.pendingBranch !== e.id) return { err: 'bekleyen seçim yok' };
+    const br = BRANCHES[e.id];
+    const opt = br.opts[parseInt(idx, 10) - 1];
+    if (!opt) return { err: '1-' + br.opts.length };
+    if (opt.money) S.money = Math.max(0, (S.money || 0) + opt.money);
+    if (opt.rep) S.rep = Math.max(0, (S.rep || 0) + opt.rep);
+    if (opt.heat) S.heat = Math.max(0, Math.min(100, (S.heat || 0) + opt.heat));
+    s.branches = s.branches || {};
+    s.branches[e.id] = opt.flag;
+    s.pendingBranch = null;
+    save();
+    return finish(e);
+  }
+
   function doAnswer(idx) {
     const s = st(); const e = cur();
     if (!e) return { err: 'bölüm yok' };
@@ -241,15 +286,15 @@
     joinCrew(e.crew);
     if (e.lose) leaveCrew(e.lose);
     if (e.id === 'e03') koro('Liman’daki düğümüme dokundun. Karşılığını göreceksin.');
-    if (e.id === 'e07') koro('Baran benim. Sen yalnızsın.');
+    if (e.id === 'e07') koro('RIVET benim. Sen yalnızsın.');
     if (e.id === 'e10') koro('Bu gece biter.');
-    addClue(e.clue);
-    s.log.unshift(e.title + ' tamamlandı.');
-    s.ep = Math.min(EPS.length - 1, s.ep + 1);
-    s.intel = false; s.approach = null;
-    if (s.ep >= EPS.length) s.phase = 'done';
-    save(); renderStatus();
-    return { ok: true, next: cur() };
+    const br = BRANCHES[e.id];
+    if (br && !(s.branches && s.branches[e.id])) {
+      s.pendingBranch = e.id; s.intel = false; s.approach = null;
+      save();
+      return { ok: true, branch: true, item: e, opts: br.opts };
+    }
+    return finish(e);
   }
 
   /* ---------------- UI ---------------- */
@@ -267,6 +312,8 @@
     }
     wrap.innerHTML = '<div class="v5-head"><b>' + tr('app.story') + '</b><span class="muted">' + actNames[e.act] + ' · ' + (s.ep + 1) + '/12 · ' + tr('v5.clues') + ' ' + s.clues.length + '</span></div>' +
       '<div class="v5-body"><h3>' + e.title + '</h3><p>' + e.brief + '</p>' +
+      (s.pendingBranch ? '<div class="v5-q v5-branch"><b>' + BRANCHES[e.id].q + '</b><div class="v5-opts">' +
+        BRANCHES[e.id].opts.map((o, i) => '<button data-br="' + (i + 1) + '">' + (i + 1) + ') ' + o.label + '</button>').join('') + '</div></div>' : '') +
       '<div class="v5-intel">' + (s.intel ? e.intel : '<button id="v5intel">İSTİHBARAT TOPLA</button>') + '</div>' +
       '<div class="v5-appr">' + Object.keys(APPROACH).map(k =>
         '<button class="v5-approach' + (s.approach === k ? ' on' : '') + '" data-a="' + k + '">' + APPROACH[k].label + '<small>' + APPROACH[k].desc + '</small></button>').join('') + '</div>' +
@@ -279,6 +326,11 @@
     wrap.querySelectorAll('[data-a]').forEach(b => b.addEventListener('click', () => {
       const r = doApproach(b.dataset.a);
       toast(r.err || ('yaklaşım: ' + r.ok.label));
+      renderStory(body);
+    }));
+    wrap.querySelectorAll('[data-br]').forEach(b => b.addEventListener('click', () => {
+      const r = doBranch(b.dataset.br);
+      toast(r.err || ('seçim: ' + r.ok ? 'kaydedildi' : 'kaydedildi'));
       renderStory(body);
     }));
     wrap.querySelectorAll('[data-q]').forEach(b => b.addEventListener('click', () => {
@@ -304,6 +356,11 @@
     if (sub === 'approach') {
       const r = doApproach(ctx.a1);
       ctx.print(r.err ? '[!] ' + r.err : '[+] yaklaşım: ' + r.ok.label, r.err ? 'err' : 'ok');
+      return;
+    }
+    if (sub === 'branch') {
+      const r = doBranch(ctx.a1);
+      ctx.print(r.err ? '[!] ' + r.err : '[+] seçim kaydedildi', r.err ? 'err' : 'ok');
       return;
     }
     if (sub === 'answer') {
@@ -333,5 +390,5 @@
     try { if (typeof renderDeskIcons === 'function') renderDeskIcons(); } catch (e) {}
   }
 
-  window.WYRM_V5 = { EPS, CREW, APPROACH, st, doIntel, doApproach, doAnswer, showOpening, renderStory };
+  window.WYRM_V5 = { EPS, CREW, APPROACH, BRANCHES, st, doIntel, doApproach, doAnswer, doBranch, showOpening, renderStory };
 })();
