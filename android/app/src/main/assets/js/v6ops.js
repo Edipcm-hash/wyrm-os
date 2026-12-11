@@ -144,19 +144,19 @@
     const op = byId(s.current);
     const wrap = el('div', 'v6');
     if (!op) {
-      wrap.innerHTML = '<div class="v6-head"><b>OPERASYONLAR</b><span class="muted">tamamlanan ' + Object.keys(s.done).length + '/3</span></div>' +
+      wrap.innerHTML = '<div class="v6-head"><b>' + tr('ops.title') + '</b><span class="muted">' + tr('ops.done') + ' ' + Object.keys(s.done).length + '/9</span></div>' +
         OPS.map(o => '<div class="v6-row"><span><b>' + o.name + '</b> · ' + o.target + '<br><small>' + o.brief + '</small></span>' +
           (s.done[o.id] ? '<b class="ok">✔</b>' : '<button class="mini" data-op="' + o.id + '">BAŞLAT</button>') + '</div>').join('');
       body.appendChild(wrap);
       wrap.querySelectorAll('[data-op]').forEach(b => b.addEventListener('click', () => { start(b.dataset.op); renderOps(body); }));
       return;
     }
-    wrap.innerHTML = '<div class="v6-head"><b>' + op.name + '</b><span class="muted">' + op.target + ' · ' + s.phase + '</span></div>' +
-      '<p class="v6-brief">' + op.brief + '</p>' +
-      '<div class="v6-intel">' + (s.intel ? op.intel : '<button id="v6i">İSTİHBARAT TOPLA</button>') + '</div>' +
+    wrap.innerHTML = '<div class="v6-head"><b>' + tr(op.name) + '</b><span class="muted">' + tr(op.target) + ' · ' + s.phase + '</span></div>' +
+      '<p class="v6-brief">' + tr(op.brief) + '</p>' +
+      '<div class="v6-intel">' + (s.intel ? tr(op.intel) : '<button id="v6i">İSTİHBARAT TOPLA</button>') + '</div>' +
       '<div class="v6-approaches">' + Object.keys(APPROACH).map(k =>
         '<button class="v6-a' + (s.approach === k ? ' on' : '') + '" data-plan="' + k + '">' + APPROACH[k].label + '<small>' + APPROACH[k].desc + '</small></button>').join('') + '</div>' +
-      (s.phase === 'run' ? '<div class="v6-q"><b>' + op.q + '</b><div class="v6-opts">' +
+      (s.phase === 'run' ? '<div class="v6-q"><b>' + tr(op.q) + '</b><div class="v6-opts">' +
         op.opts.map((o, i) => '<button data-ans="' + (i + 1) + '">' + o + '</button>').join('') + '</div></div>' :
         '<div class="v6-note">istihbarat → plan → uygulama</div>') +
       '<button class="mini" id="v6abort">VAZGEÇ</button>';

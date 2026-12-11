@@ -121,15 +121,15 @@
     const a = active();
     const wrap = el('div', 'v6');
     if (!a) {
-      wrap.innerHTML = '<div class="v6-head"><b>OLAYLAR</b><span class="muted">' + Object.keys(sl().done).length + '/60</span></div>' +
-        '<div class="v6-note">Yeni olay tetiklemek için aşağıdaki düğme.</div><button class="mini" id="evNext">SONRAKİ OLAY</button>';
+      wrap.innerHTML = '<div class="v6-head"><b>' + tr('events.title') + '</b><span class="muted">' + Object.keys(sl().done).length + '/60</span></div>' +
+        '<div class="v6-note">' + tr('events.hint') + '</div><button class="mini" id="evNext">' + tr('events.next') + '</button>';
       body.appendChild(wrap);
       wrap.querySelector('#evNext').addEventListener('click', () => { trigger(); renderEvents(body); });
       return;
     }
-    wrap.innerHTML = '<div class="v6-head"><b>' + a.title + '</b><span class="muted">olay</span></div>' +
-      '<p class="v6-brief">' + a.text + '</p>' +
-      a.ch.map((c, i) => '<button class="mini" data-ch="' + (i + 1) + '">' + (i + 1) + ') ' + c[0] + '</button>').join(' ');
+    wrap.innerHTML = '<div class="v6-head"><b>' + tr(a.title) + '</b><span class="muted">' + tr('events.one') + '</span></div>' +
+      '<p class="v6-brief">' + tr(a.text) + '</p>' +
+      a.ch.map((c, i) => '<button class="mini" data-ch="' + (i + 1) + '">' + (i + 1) + ') ' + tr(c[0]) + '</button>').join(' ');
     body.appendChild(wrap);
     wrap.querySelectorAll('[data-ch]').forEach(b => b.addEventListener('click', () => {
       const r = choose(b.dataset.ch); toast(r.err || ('seçim: ' + r.label)); renderEvents(body);
