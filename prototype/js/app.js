@@ -33,9 +33,9 @@ function applyI18n(root = document) {
 }
 
 /* ------------------------------------------------------------------ kayıt */
-const SAVE_KEY = 'wyrm.save.v5';
-const LEGACY_KEYS = ['wyrm.save.v4', 'wyrm.save.v3', 'wyrm.save.v2', 'wyrm.save.v1'];
-const SAVE_VERSION = 5;
+const SAVE_KEY = 'wyrm.save.v6';
+const LEGACY_KEYS = ['wyrm.save.v5', 'wyrm.save.v4', 'wyrm.save.v3', 'wyrm.save.v2', 'wyrm.save.v1'];
+const SAVE_VERSION = 6;
 const DEFAULT_SAVE = {
   schema: SAVE_VERSION, nick: '', pass: '', created: 0,
   level: 1, rep: 0, money: 0, heat: 0, missions: 0,
