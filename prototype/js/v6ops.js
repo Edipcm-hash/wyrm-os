@@ -24,6 +24,48 @@
       intel: 'Yedek 7. katta. Sahte sertifika kimlik katmanında. Saat 03:33.',
       q: 'Yedek hangi katta?', opts: ['3', '7', '9'], c: 1,
       reward: 6400, heat: 14, news: 'KULE arşivinde yetkisiz erişim.'
+    },
+    {
+      id: 'op4', name: 'Nova Health', target: 'Nova Health',
+      brief: 'Hasta kayıtlarını al; katı ve VPN açığını doğru bil.',
+      intel: 'Kayıtlar 3. katta. VPN zafiyeti var. Gece vardiyası.',
+      q: 'Kayıtlar hangi katta?', opts: ['2', '3', '5'], c: 1,
+      reward: 5200, heat: 10, news: 'Nova Health kayıtları sızdı.'
+    },
+    {
+      id: 'op5', name: 'City Hall', target: 'City Hall',
+      brief: 'İhale dosyasını al; doğru odayı bul.',
+      intel: 'Dosya oda 12’de. Memur parolası 2026. Kamera yok.',
+      q: 'Dosya hangi odada?', opts: ['12', '4', '9'], c: 0,
+      reward: 4800, heat: 8, news: 'Belediye ihale dosyası kayıp.'
+    },
+    {
+      id: 'op6', name: 'Port Authority', target: 'Port Authority',
+      brief: 'Rıhtım kayıtlarını al; konteyneri doğrula.',
+      intel: 'Konteyner 44, rıhtım 2. Kameralar kapalı.',
+      q: 'Hangi rıhtım?', opts: ['1', '2', '4'], c: 1,
+      reward: 5600, heat: 11, news: 'Liman kayıtlarında oynama.'
+    },
+    {
+      id: 'op7', name: 'Campus Leak', target: 'University',
+      brief: 'Öğrenci veritabanını al; .git açığını kullan.',
+      intel: 'Veritabanı B binasında. .git açığı var.',
+      q: 'Hangi bina?', opts: ['A', 'B', 'C'], c: 1,
+      reward: 4400, heat: 7, news: 'Kampüs veritabanı ihlali.'
+    },
+    {
+      id: 'op8', name: 'Grid Blackout', target: 'Energy Grid',
+      brief: 'SCADA erişimini kanıtla; karartma saatini bil.',
+      intel: 'Karartma 21:00. Alt istasyon 3. Jeneratör açık.',
+      q: 'Karartma saati?', opts: ['18:00', '21:00', '03:00'], c: 1,
+      reward: 6200, heat: 15, news: 'Enerji şebekesinde yetkisiz erişim.'
+    },
+    {
+      id: 'op9', name: 'Media Hub', target: 'Media Hub',
+      brief: 'Yayın sunucusuna gir; kanalı doğru seç.',
+      intel: 'Canlı yayın 20:00. Kanal 7. Sunucu zayıf.',
+      q: 'Hangi kanal?', opts: ['7', '2', '9'], c: 0,
+      reward: 6800, heat: 16, news: 'Medya sunucusunda kesinti.'
     }
   ];
   const APPROACH = {
@@ -75,12 +117,14 @@
       return { err: 'yanlış · ısı +15' };
     }
     const a = APPROACH[s.approach];
-    const pay = Math.round(op.reward * (s.approach === 'sosyal' ? 1.15 : s.approach === 'fiziksel' ? 1.25 : 1));
+    const bonus = window.WYRM_V6 ? WYRM_V6.opBonus() : 0;
+    const pay = Math.round(op.reward * (s.approach === 'sosyal' ? 1.15 : s.approach === 'fiziksel' ? 1.25 : 1) * (1 + bonus));
     S.money += pay;
     S.rep += Math.round(pay / 6);
     S.heat = Math.min(100, (S.heat || 0) + a.heat);
     s.done[op.id] = Date.now();
     s.current = null; s.phase = 'idle'; s.intel = false; s.approach = null; s.rep++;
+    try { if (window.WYRM_V6) WYRM_V6.onOp(op, s.approach, pay); } catch (e) {}
     news(op.news);
     if (S.city) {
       const c = S.city.companies.find(x => x.name.toLowerCase().includes(op.target.split(' ')[0].toLowerCase()));
