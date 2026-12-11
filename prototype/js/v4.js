@@ -391,7 +391,8 @@
   function baseRaid() {
     const st = baseStats();
     const atk = 15 + Math.floor(Math.random() * 30);
-    if (st.def + Math.floor(Math.random() * 10) >= atk) {
+    const crewDef = (window.WYRM_V6 && WYRM_V6.baseBonus) ? WYRM_V6.baseBonus() : 0;
+    if (st.def + crewDef + Math.floor(Math.random() * 10) >= atk) {
       S.hide2.raidWins++;
       money(400);
       save(); renderStatus();

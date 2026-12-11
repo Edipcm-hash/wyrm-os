@@ -87,6 +87,7 @@
     if (s.done[id]) return { err: 'operasyon tamamlandı' };
     const op = byId(id);
     if (!op) return { err: 'operasyon yok' };
+    try { if (window.WYRM_V4 && WYRM_V4.baseStats().over) return { err: 'üs enerji aşımı · önce güç/soğutma' }; } catch (e) {}
     s.current = id; s.phase = 'intel'; s.intel = false; s.approach = null;
     save(); return { ok: op };
   }
