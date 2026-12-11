@@ -3,31 +3,31 @@
 
 (function () {
   const DISTRICTS = [
-    { id: 'merkez', name: 'Merkez', x: 2, y: 0 },
-    { id: 'liman', name: 'Liman', x: 0, y: 1 },
-    { id: 'sanayi', name: 'Sanayi', x: 1, y: 1 },
-    { id: 'kampus', name: 'Üniversite', x: 2, y: 1 },
-    { id: 'banliyo', name: 'Banliyö', x: 0, y: 2 },
-    { id: 'eskisehir', name: 'Eski Şehir', x: 2, y: 2 }
+    { id: 'merkez', name: 'Central', x: 2, y: 0 },
+    { id: 'liman', name: 'Harbor', x: 0, y: 1 },
+    { id: 'sanayi', name: 'Industry', x: 1, y: 1 },
+    { id: 'kampus', name: 'University', x: 2, y: 1 },
+    { id: 'banliyo', name: 'Suburbs', x: 0, y: 2 },
+    { id: 'eskisehir', name: 'Old Town', x: 2, y: 2 }
   ];
 
   const SECTORS = ['lojistik', 'finans', 'sağlık', 'kamu', 'teknoloji', 'enerji', 'medya', 'eğitim'];
-  const CO_A = ['Ak', 'Kara', 'Mavi', 'Demir', 'Yıldız', 'Gümüş', 'Kızıl', 'Kuzey', 'Güney', 'Doğu', 'Batı', 'Orta', 'Yeni', 'Eski', 'Ulu'];
-  const CO_B = ['tek', 'net', 'soft', 'line', 'port', 'bank', 'sağlık', 'enerji', 'medya', 'lojistik', 'group', 'holdings', 'sistem', 'veri', 'iletişim'];
-  const F_NAMES = ['Deniz', 'Ece', 'Mert', 'Zeynep', 'Kerem', 'Selin', 'Arda', 'Derya', 'Can', 'İrem', 'Bora', 'Sude', 'Efe', 'Naz', 'Kaan', 'Elif', 'Ozan', 'Yaz', 'Umut', 'Aylin'];
-  const L_NAMES = ['Yılmaz', 'Kaya', 'Demir', 'Şahin', 'Çelik', 'Aydın', 'Arslan', 'Doğan', 'Kılıç', 'Aslan', 'Çetin', 'Kurt', 'Öztürk', 'Erdem', 'Polat', 'Tekin', 'Acar', 'Güneş'];
+  const CO_A = ['Nova','Vertex','Helix','Orion','Atlas','Vanta','Quant','Lumen','Cobalt','Astra','Nexus','Vireo','Zephyr','Onyx','Kite'];
+  const CO_B = ['tech','net','soft','line','port','bank','health','energy','media','logistics','group','holdings','systems','data','comms'];
+  const F_NAMES = ['Vesper','Rook','Nova','Cipher','Onyx','Kite','Drift','Lynx','Mako','Quill','Wraith','Sable','Echo','Ghost','Viper','Rune','Flint','Ash','Crow','Jinx','Nyx','Hex','Zero','Pixel','Neon','Void','Storm','Frost','Blade','Riot','Saint','Wolf','Owl','Hawk','Fox','Raven','Ember','Slate','Orion','Vega'];
+  const L_NAMES = ['01','02','03','04','05','06','07','08','09','10','11','12','13','14','15','16','17','18','19','20'];
   const ROLES = ['sysadmin', 'muhasebe', 'CEO', 'güvenlik', 'stajyer', 'gazeteci', 'avukat', 'teknik', 'depo', 'müşteri'];
   const INTERESTS = ['para', 'kargo', 'oyun', 'sağlık', 'haber', 'eğitim', 'kariyer'];
 
   const FACTIONS = [
-    { id: 'sirket', name: 'Şirket Bloku', bonus: 'hisse geliri +%10' },
-    { id: 'devlet', name: 'Devlet Dairesi', bonus: 'polis ısısı −%15' },
-    { id: 'aktivist', name: 'Aktivist Kollektif', bonus: 'ifşa rep +%20' },
-    { id: 'suç', name: 'Karanlık Sendika', bonus: 'kara borsa fiyat −%10' }
+    { id: 'sirket', name: 'Corporate Bloc', bonus: 'hisse geliri +%10' },
+    { id: 'devlet', name: 'State Bureau', bonus: 'polis ısısı −%15' },
+    { id: 'aktivist', name: 'Activist Collective', bonus: 'ifşa rep +%20' },
+    { id: 'crime', name: 'Dark Syndicate', bonus: 'kara borsa fiyat −%10' }
   ];
 
   const RIVAL_NAMES = ['hex', 'nyx', 'c0re', 'vanta', 'kira', 'r0ot', 'echo', 'sable', 'null', 'grit'];
-  const RIVAL_FACTIONS = ['suç', 'aktivist', 'sirket', 'devlet', 'suç', 'aktivist', 'sirket', 'devlet', 'suç', 'aktivist'];
+  const RIVAL_FACTIONS = ['crime', 'aktivist', 'sirket', 'devlet', 'crime', 'aktivist', 'sirket', 'devlet', 'crime', 'aktivist'];
   const RIVAL_FILES = [
     { id: 'scanner', name: 'hex-scanner.tool', desc: 'tarama aracı', content: 'module: scan\nthreads: 64' },
     { id: 'proxy', name: 'nyx-proxy.bin', desc: 'proxy zinciri', content: 'chain: 4 hop\nexit: NL' },
@@ -87,7 +87,7 @@
       const c = companies[Math.floor(r() * companies.length)];
       npcs.push({
         id: 'n' + (i + 1),
-        name: F_NAMES[Math.floor(r() * F_NAMES.length)] + ' ' + L_NAMES[Math.floor(r() * L_NAMES.length)],
+        name: F_NAMES[Math.floor(r() * F_NAMES.length)] + '-' + L_NAMES[Math.floor(r() * L_NAMES.length)],
         role: ROLES[Math.floor(r() * ROLES.length)],
         company: c.id,
         interest: INTERESTS[Math.floor(r() * INTERESTS.length)],
