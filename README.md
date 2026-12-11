@@ -77,6 +77,8 @@ cd win && pnpm install && pnpm exec electron-builder --win --x64
 
 Mimari, modüller, save şeması, test matrisi ve derleme: **[docs/GELISTIRME.md](docs/GELISTIRME.md)**.
 
+Yeni sürüm planı: **[docs/HackerOS-v6.0-Plan.md](docs/HackerOS-v6.0-Plan.md)**.
+
 ## Test
 
 `test_v5`, `test_v4`, `alpha_bot` 11/11 · `fuzz_bot` 0 ihlal · Android 36 cihaz testi · Windows `--smoke`.
